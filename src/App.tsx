@@ -104,7 +104,7 @@ export const App: React.FC = () => {
     <Router>
       <LanguageProvider>
         <ScrollToTop />
-        <div className="flex flex-col min-h-screen bg-white text-slate-800 font-sans selection:bg-teal-600 selection:text-white">
+        <div className="flex flex-col min-h-screen bg-white text-slate-800 font-sans selection:bg-teal-700 selection:text-white">
           {/* Navigation Bar */}
           <Navbar onOpenConsultation={() => handleOpenConsultation()} />
 

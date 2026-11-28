@@ -75,7 +75,7 @@ export const Treatments: React.FC<TreatmentsProps> = ({ onOpenConsultation }) =>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row gap-4 items-center justify-between">
             <div className="relative w-full sm:w-96">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 id="treatments-search"
                 name="treatmentSearch"
@@ -126,7 +126,7 @@ export const Treatments: React.FC<TreatmentsProps> = ({ onOpenConsultation }) =>
             <div className="text-center py-16 bg-slate-50 rounded-3xl border border-dashed border-slate-300">
               <Activity className="w-12 h-12 text-slate-300 mx-auto mb-3" />
               <h3 className="text-base font-bold text-slate-800">{t("treatmentsPage.noFound", "No Specialties Found")}</h3>
-              <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+              <p className="text-xs text-slate-700 mt-1 max-w-sm mx-auto">
                 {t("treatmentsPage.noFoundDesc", "No treatments matched your search. You can also send custom medical inquiries directly.")}
               </p>
               <button
@@ -134,7 +134,7 @@ export const Treatments: React.FC<TreatmentsProps> = ({ onOpenConsultation }) =>
                   setSearchQuery("");
                   setSelectedTag("All");
                 }}
-                className="mt-4 px-4 py-2 rounded-full bg-teal-600 text-white font-bold text-xs"
+                className="mt-4 px-4 py-2 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs cursor-pointer transition-colors"
               >
                 {t("treatmentsPage.resetSearch", "Reset Search")}
               </button>

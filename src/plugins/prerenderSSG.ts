@@ -124,7 +124,7 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
             <a href="${prefix}/blog" class="hover:text-teal-300 transition-colors">${isAr ? 'المدونة' : isFr ? 'Blog' : isRu ? 'Блог' : 'Blog'}</a>
           </nav>
           <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <a href="${prefix}/treatments" class="px-3.5 py-1.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors">
+            <a href="${prefix}/treatments" class="px-3.5 py-1.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors">
               ${ctaConsult}
             </a>
           </div>
@@ -147,7 +147,7 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
               ${subText}
             </p>
             <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-              <a href="${prefix}/treatments" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-600/25">
+              <a href="${prefix}/treatments" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-600/25">
                 <span>${cta1}</span>
               </a>
               <a href="${prefix}/treatments" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white border border-slate-300 text-slate-800 font-bold text-sm sm:text-base shadow-sm">
@@ -218,8 +218,8 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
                       </p>
                     </div>
                     <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-                      <span class="text-slate-500 font-medium">${isAr ? 'الإقامة المقترحة:' : isFr ? 'Séjour :' : isRu ? 'Пребывание:' : 'Stay:'} ${treat.recommendedStay}</span>
-                      <a href="${prefix}/treatments/${treat.slug}" class="font-bold text-teal-600 hover:text-teal-700">
+                      <span class="text-slate-700 font-medium">${isAr ? 'الإقامة المقترحة:' : isFr ? 'Séjour :' : isRu ? 'Пребывание:' : 'Stay:'} ${treat.recommendedStay}</span>
+                      <a href="${prefix}/treatments/${treat.slug}" class="font-bold text-teal-700 hover:text-teal-800">
                         ${isAr ? 'التفاصيل ←' : isFr ? 'Détails →' : isRu ? 'Подробнее →' : 'View Details →'}
                       </a>
                     </div>
@@ -287,7 +287,7 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
             }).join('')}
           </div>
           <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="${prefix}/hospitals" class="px-8 py-3.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-md">
+            <a href="${prefix}/hospitals" class="px-8 py-3.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-md">
               ${isAr ? 'عرض جميع مستشفيات دلهي إن سي آر' : isFr ? 'Voir tous les hôpitaux de Delhi NCR' : isRu ? 'Все клиники Дели NCR' : 'Explore All Delhi NCR Hospitals'}
             </a>
             <a href="${prefix}/blog/top-nabh-jci-accredited-hospitals-delhi-ncr" class="px-6 py-3.5 rounded-full bg-white border border-slate-300 text-slate-800 hover:text-teal-700 font-bold text-xs sm:text-sm shadow-xs">
@@ -338,7 +338,7 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
                         <a href="${prefix}/doctors/${doc.slug}" class="hover:text-teal-600 transition-colors">${doc.name}</a>
                       </h3>
                       <p class="text-xs font-semibold text-teal-700 mb-1">${locDoc.designation}</p>
-                      <p class="text-xs text-slate-500 mb-3">${doc.hospitalName} • ${doc.experienceYears}+ ${isAr ? 'سنوات خبرة' : isFr ? 'ans d\'expérience' : isRu ? 'лет опыта' : 'Years Experience'}</p>
+                      <p class="text-xs text-slate-700 mb-3">${doc.hospitalName} • ${doc.experienceYears}+ ${isAr ? 'سنوات خبرة' : isFr ? 'ans d\'expérience' : isRu ? 'лет опыта' : 'Years Experience'}</p>
                       <p class="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed mb-4">
                         ${doc.bio}
                       </p>
@@ -373,13 +373,13 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
               return `
                 <article class="p-6 rounded-3xl bg-white border border-slate-200 shadow-2xs flex flex-col justify-between">
                   <div>
-                    <span class="w-8 h-8 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center text-xs mb-4">
+                    <span class="w-8 h-8 rounded-full bg-teal-700 text-white font-bold flex items-center justify-center text-xs mb-4">
                       ${s.step}
                     </span>
                     <h3 class="text-base font-bold text-slate-900 mb-2">${locStep.title}</h3>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">${locStep.shortDesc}</p>
                   </div>
-                  <ul class="text-[11px] text-slate-500 space-y-1 list-disc list-inside">
+                  <ul class="text-[11px] text-slate-700 space-y-1 list-disc list-inside">
                     ${locStep.detailedProcess.slice(0, 2).map(p => `<li>${p}</li>`).join('')}
                   </ul>
                 </article>
@@ -415,7 +415,7 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
                     <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-3">${locStory.summaryTitle}</h3>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">${locStory.patientNarrative}</p>
                   </div>
-                  <div class="pt-4 border-t border-slate-200/80 text-xs text-slate-500 flex items-center justify-between">
+                  <div class="pt-4 border-t border-slate-200/80 text-xs text-slate-700 flex items-center justify-between">
                     <span>${story.hospitalName}</span>
                     <span class="font-bold text-teal-700">${story.lengthOfStay}</span>
                   </div>
@@ -468,7 +468,7 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
         </div>
         <p class="font-semibold text-slate-200">Nadwa Healthcare (NHC) • Official International Patient Coordination Desk</p>
         <p class="text-slate-400"><a href="https://maps.google.com/?q=28.6139,77.2090" target="_blank" rel="noopener noreferrer" class="hover:text-teal-300 transition-colors">New Delhi, Delhi NCR, India</a> • 24/7 Helpline: +91 96485 78320 • info@nadwahealthcare.com</p>
-        <p class="text-slate-500 text-[11px]">Independent medical tourism facilitation. Hospital opinions, visa invitation letters, and quotation services provided at zero service fees.</p>
+        <p class="text-slate-400 text-[11px]">Independent medical tourism facilitation. Hospital opinions, visa invitation letters, and quotation services provided at zero service fees.</p>
       </div>
     </footer>
   </div>`;
@@ -535,7 +535,7 @@ function getCriticalTreatmentsHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
             <a href="${prefix}/blog" class="hover:text-teal-300 transition-colors">${isAr ? 'المدونة' : isFr ? 'Blog' : isRu ? 'Блог' : 'Blog'}</a>
           </nav>
           <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <a href="${prefix}/contact" class="px-3.5 py-1.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors">
+            <a href="${prefix}/contact" class="px-3.5 py-1.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors">
               ${ctaConsult}
             </a>
           </div>
@@ -598,7 +598,7 @@ function getCriticalTreatmentsHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
                       <p class="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed mb-4">
                         ${loc.shortDesc}
                       </p>
-                      <div class="text-xs text-slate-500 mb-4 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                      <div class="text-xs text-slate-700 mb-4 bg-slate-50 p-3 rounded-xl border border-slate-100">
                         <strong class="text-slate-800">${isAr ? 'الإقامة المقترحة:' : isFr ? 'Séjour :' : isRu ? 'Пребывание:' : 'Recommended Stay:'}</strong> ${treat.recommendedStay}
                       </div>
                     </div>
@@ -658,7 +658,7 @@ function getCriticalTreatmentsHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
         </div>
         <p class="font-semibold text-slate-200">Nadwa Healthcare (NHC) • Official International Patient Coordination Desk</p>
         <p class="text-slate-400"><a href="https://maps.google.com/?q=28.6139,77.2090" target="_blank" rel="noopener noreferrer" class="hover:text-teal-300 transition-colors">New Delhi, Delhi NCR, India</a> • 24/7 Helpline: +91 96485 78320 • info@nadwahealthcare.com</p>
-        <p class="text-slate-500 text-[11px]">Comprehensive clinical procedures across JCI/NABH hospitals with 100% free second opinions and visa assistance.</p>
+        <p class="text-slate-400 text-[11px]">Comprehensive clinical procedures across JCI/NABH hospitals with 100% free second opinions and visa assistance.</p>
       </div>
     </footer>
   </div>`;
@@ -735,7 +735,7 @@ function getCriticalAboutHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
             <span class="text-base sm:text-xl font-black text-white tracking-tight">Nadwa <span class="text-teal-400">Healthcare</span></span>
           </a>
           <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <a href="${prefix}/treatments" class="px-3.5 py-1.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm hover:bg-teal-400 transition-colors">
+            <a href="${prefix}/treatments" class="px-3.5 py-1.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-sm hover:bg-teal-400 transition-colors">
               ${ctaConsult}
             </a>
           </div>
@@ -774,7 +774,7 @@ function getCriticalAboutHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
               <div class="bg-teal-50/50 rounded-3xl p-8 border border-teal-200 space-y-4">
-                <div class="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center font-bold">
+                <div class="w-12 h-12 rounded-2xl bg-teal-700 text-white flex items-center justify-center font-bold">
                   <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="2"></circle><circle cx="12" cy="12" r="6" stroke-width="2"></circle><circle cx="12" cy="12" r="2" stroke-width="2"></circle></svg>
                 </div>
                 <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${missionTitle}</h2>
@@ -855,7 +855,7 @@ function getCriticalContactHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
             <span class="text-base sm:text-xl font-black text-white tracking-tight">Nadwa <span class="text-teal-400">Healthcare</span></span>
           </a>
           <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <a href="${prefix}/contact" class="px-3.5 py-1.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors">
+            <a href="${prefix}/contact" class="px-3.5 py-1.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors">
               ${ctaConsult}
             </a>
           </div>
@@ -898,7 +898,7 @@ function getCriticalContactHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
                 <p><strong>Geo Coordinates:</strong> 28.6139° N, 77.2090° E</p>
               </div>
             </div>
-            <div class="bg-emerald-600 text-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-emerald-700/20 space-y-3">
+            <div class="bg-emerald-700 text-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-emerald-800/20 space-y-3">
               <h2 class="text-lg font-bold">Fast-Track WhatsApp Desk</h2>
               <p class="text-xs sm:text-sm text-emerald-50">Chat directly with senior coordinators for urgent medical opinions, visa letters, and quotations.</p>
               <a href="https://wa.me/919648578320" target="_blank" rel="noopener noreferrer" class="inline-block py-3 px-5 rounded-xl bg-white text-emerald-900 font-extrabold text-xs sm:text-sm shadow-md">
@@ -912,9 +912,9 @@ function getCriticalContactHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div>
                 <h3 class="text-lg font-bold text-slate-900">${mapHeading}</h3>
-                <p class="text-xs text-slate-500">New Delhi, Delhi NCR, India • Coordinates: 28.6139° N, 77.2090° E</p>
+                <p class="text-xs text-slate-700">New Delhi, Delhi NCR, India • Coordinates: 28.6139° N, 77.2090° E</p>
               </div>
-              <a href="https://maps.google.com/?q=28.6139,77.2090" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition-colors">
+              <a href="https://maps.google.com/?q=28.6139,77.2090" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition-colors">
                 Open in Google Maps
               </a>
             </div>
@@ -944,7 +944,7 @@ function getCriticalContactHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
         </div>
         <p class="font-semibold text-slate-200">Nadwa Healthcare (NHC) • Official International Patient Coordination Desk</p>
         <p class="text-slate-400"><a href="https://maps.google.com/?q=28.6139,77.2090" target="_blank" rel="noopener noreferrer" class="hover:text-teal-300 transition-colors">New Delhi, Delhi NCR, India</a> • 24/7 Helpline: +91 96485 78320 • info@nadwahealthcare.com</p>
-        <p class="text-slate-500 text-[11px]">Independent medical tourism facilitation. Hospital opinions, visa invitation letters, and quotation services provided at zero service fees.</p>
+        <p class="text-slate-400 text-[11px]">Independent medical tourism facilitation. Hospital opinions, visa invitation letters, and quotation services provided at zero service fees.</p>
       </div>
     </footer>
   </div>`;
@@ -1105,7 +1105,7 @@ function getCriticalMedicalDisclaimerHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): stri
             <span class="text-base sm:text-xl font-black text-white tracking-tight">Nadwa <span class="text-teal-400">Healthcare</span></span>
           </a>
           <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <a href="${prefix}/contact" class="px-3.5 py-1.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors">
+            <a href="${prefix}/contact" class="px-3.5 py-1.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors">
               ${ctaConsult}
             </a>
           </div>
@@ -1183,7 +1183,7 @@ function getCriticalMedicalDisclaimerHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): stri
               <p>${sec4P1}</p>
             </section>
 
-            <footer class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-500">
+            <footer class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
               ${footerNote} <a href="mailto:info@nadwahealthcare.com" class="text-teal-600 font-semibold underline">info@nadwahealthcare.com</a>.
             </footer>
           </div>
@@ -1222,18 +1222,18 @@ function getDoctorsExtraHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row gap-4 items-center justify-between">
           <div class="relative w-full lg:w-96">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke-width="2"></circle><path stroke-width="2" d="m21 21-4.3-4.3"></path></svg>
+            <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke-width="2"></circle><path stroke-width="2" d="m21 21-4.3-4.3"></path></svg>
             <input id="ssg-doctors-search" name="doctorSearch" type="text" placeholder="${searchPlaceholder}" class="w-full pl-10 pr-4 py-2.5 rounded-full border border-slate-300 text-xs sm:text-sm bg-white" readonly />
           </div>
           <div class="flex items-center gap-2 w-full lg:w-auto">
-            <span class="text-xs font-bold text-slate-500 flex items-center gap-1 shrink-0">
+            <span class="text-xs font-bold text-slate-700 flex items-center gap-1 shrink-0">
               <svg class="w-3.5 h-3.5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"></path></svg>
               ${specialtyLabel}
             </span>
             <div class="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium text-slate-800 bg-white">${allLabel}</div>
           </div>
           <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
-            <span class="text-xs font-bold text-slate-500 flex items-center gap-1 mr-1">
+            <span class="text-xs font-bold text-slate-700 flex items-center gap-1 mr-1">
               <svg class="w-3.5 h-3.5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3" stroke-width="2"></circle></svg>
               ${cityLabel}
             </span>
@@ -1303,7 +1303,7 @@ function getDoctorsExtraHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
                 <a href="${prefix}/doctors/dr-anant-kumar" class="flex-1 text-center py-2.5 px-3 rounded-xl border border-slate-300 text-xs font-bold text-slate-700">
                   ${viewDoc}
                 </a>
-                <a href="${prefix}/doctors/dr-anant-kumar" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold shadow-sm">
+                <a href="${prefix}/doctors/dr-anant-kumar" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold shadow-sm">
                   <span>${reqCons}</span>
                 </a>
               </div>
@@ -1360,11 +1360,11 @@ function getHospitalsExtraHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row gap-4 items-center justify-between">
           <div class="relative w-full lg:w-96">
-            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke-width="2"></circle><path stroke-width="2" d="m21 21-4.3-4.3"></path></svg>
+            <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke-width="2"></circle><path stroke-width="2" d="m21 21-4.3-4.3"></path></svg>
             <input id="ssg-hospitals-search" name="hospitalSearch" type="text" placeholder="${searchPlaceholder}" class="w-full pl-10 pr-4 py-2.5 rounded-full border border-slate-300 text-xs sm:text-sm bg-white" readonly />
           </div>
           <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
-            <span class="text-xs font-bold text-slate-500 flex items-center gap-1 mr-1">
+            <span class="text-xs font-bold text-slate-700 flex items-center gap-1 mr-1">
               <svg class="w-3.5 h-3.5 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3" stroke-width="2"></circle></svg>
               ${cityLabel}
             </span>
@@ -1406,7 +1406,7 @@ function getHospitalsExtraHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
                 <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-[#08221E]/90 text-teal-300 border border-teal-500/30">
                   ${sanarCity}
                 </span>
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-600 hover:bg-teal-700 text-white">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-700 hover:bg-teal-800 text-white">
                   ${featuredTag}
                 </span>
               </div>
@@ -1437,8 +1437,8 @@ function getHospitalsExtraHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
                     ${sanarName}
                   </h3>
                 </a>
-                <p class="mt-1 text-xs text-slate-500 flex items-center gap-1">
-                  <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3" stroke-width="2"></circle></svg>
+                <p class="mt-1 text-xs text-slate-700 flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3" stroke-width="2"></circle></svg>
                   <span class="truncate">Golf Course Road, Sector 53, Gurugram</span>
                 </p>
                 <p class="mt-3 text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed">
@@ -1449,7 +1449,7 @@ function getHospitalsExtraHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
                 <a href="${prefix}/hospitals/sanar-international-hospital" class="flex-1 text-center py-2.5 px-3 rounded-xl border border-slate-300 text-xs font-bold text-slate-700">
                   ${viewHosp}
                 </a>
-                <a href="${prefix}/hospitals/sanar-international-hospital" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold shadow-sm">
+                <a href="${prefix}/hospitals/sanar-international-hospital" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold shadow-sm">
                   <span>${reqCare}</span>
                 </a>
               </div>
@@ -1500,7 +1500,7 @@ function getCriticalPageHeaderHtml(
             <span class="text-base sm:text-xl font-black text-white tracking-tight">Nadwa <span class="text-teal-400">Healthcare</span></span>
           </a>
           <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <a href="${prefix}/treatments" class="px-3.5 py-1.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm hover:bg-teal-400 transition-colors">
+            <a href="${prefix}/treatments" class="px-3.5 py-1.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-sm hover:bg-teal-400 transition-colors">
               ${ctaConsult}
             </a>
           </div>
@@ -1581,7 +1581,7 @@ function getCriticalTreatmentDetailsHtml(treat: any, lang: 'en' | 'ar' | 'fr' | 
             <span class="text-base sm:text-xl font-black text-white tracking-tight">Nadwa <span class="text-teal-400">Healthcare</span></span>
           </a>
           <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <a href="${prefix}/treatments" class="px-3.5 py-1.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm hover:bg-teal-400 transition-colors">
+            <a href="${prefix}/treatments" class="px-3.5 py-1.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-sm hover:bg-teal-400 transition-colors">
               ${ctaConsult}
             </a>
           </div>
@@ -1603,7 +1603,7 @@ function getCriticalTreatmentDetailsHtml(treat: any, lang: 'en' | 'ar' | 'fr' | 
             </nav>
             <div class="mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div>
-                <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white inline-block mb-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-700 hover:bg-teal-800 text-white inline-block mb-2">
                   ${loc.badge}
                 </span>
                 <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
@@ -1614,10 +1614,10 @@ function getCriticalTreatmentDetailsHtml(treat: any, lang: 'en' | 'ar' | 'fr' | 
                 </p>
               </div>
               <div class="flex flex-wrap items-center gap-3">
-                <a href="${prefix}/treatments" class="px-6 py-3 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-teal-600/25">
+                <a href="${prefix}/treatments" class="px-6 py-3 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-teal-600/25">
                   ${getEstimateText}
                 </a>
-                <span class="px-5 py-3 rounded-full bg-emerald-600 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md">
+                <span class="px-5 py-3 rounded-full bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
                   <span>${waDeskText}</span>
                 </span>
@@ -1695,7 +1695,7 @@ function getCriticalDoctorDetailsHtml(doc: any, lang: 'en' | 'ar' | 'fr' | 'ru')
             <span class="text-base sm:text-xl font-black text-white tracking-tight">Nadwa <span class="text-teal-400">Healthcare</span></span>
           </a>
           <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <a href="${prefix}/doctors" class="px-3.5 py-1.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm hover:bg-teal-400 transition-colors">
+            <a href="${prefix}/doctors" class="px-3.5 py-1.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-sm hover:bg-teal-400 transition-colors">
               ${ctaConsult}
             </a>
           </div>
@@ -1717,7 +1717,7 @@ function getCriticalDoctorDetailsHtml(doc: any, lang: 'en' | 'ar' | 'fr' | 'ru')
             </nav>
             <div class="mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div>
-                <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white inline-block mb-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-700 hover:bg-teal-800 text-white inline-block mb-2">
                   ${loc.specialty}
                 </span>
                 <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
@@ -1732,7 +1732,7 @@ function getCriticalDoctorDetailsHtml(doc: any, lang: 'en' | 'ar' | 'fr' | 'ru')
                 </p>
               </div>
               <div class="flex flex-wrap items-center gap-3">
-                <a href="${prefix}/doctors" class="px-6 py-3 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-teal-600/25">
+                <a href="${prefix}/doctors" class="px-6 py-3 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-teal-600/25">
                   ${consultButton}
                 </a>
               </div>
@@ -1758,10 +1758,10 @@ function getCriticalDoctorDetailsHtml(doc: any, lang: 'en' | 'ar' | 'fr' | 'ru')
                   <div class="space-y-3 flex-1 text-center sm:text-left">
                     <h2 class="text-xl sm:text-2xl font-bold text-slate-900">${doc.name}</h2>
                     <p class="text-xs font-semibold text-teal-700">${loc.designation}</p>
-                    <div class="text-xs text-slate-500">
+                    <div class="text-xs text-slate-700">
                       <strong>${isAr ? 'المؤهلات:' : isFr ? 'Qualifications :' : isRu ? 'Квалификация:' : 'Qualifications:'}</strong> ${doc.qualifications}
                     </div>
-                    <div class="text-xs text-slate-500">
+                    <div class="text-xs text-slate-700">
                       <strong>${isAr ? 'المستشفى:' : isFr ? 'Hôpital :' : isRu ? 'Клиника:' : 'Hospital:'}</strong> ${doc.hospitalName} (${loc.city})
                     </div>
                   </div>
@@ -1772,7 +1772,7 @@ function getCriticalDoctorDetailsHtml(doc: any, lang: 'en' | 'ar' | 'fr' | 'ru')
                     ${loc.highlights.map((h: any) => `
                       <div class="relative p-5 rounded-2xl border border-slate-200/90 bg-white shadow-xs flex flex-col justify-between">
                         <div class="flex items-center justify-end mb-3">
-                          <span class="text-xs font-extrabold text-slate-400 bg-slate-100/80 px-2.5 py-0.5 rounded-full border border-slate-200/60">${h.number}</span>
+                          <span class="text-xs font-black text-teal-900 bg-teal-50 border border-teal-200/80 px-2.5 py-0.5 rounded-full">${h.number}</span>
                         </div>
                         <p class="text-xs sm:text-sm text-slate-700 leading-relaxed font-medium">${h.text}</p>
                       </div>
@@ -1790,7 +1790,7 @@ function getCriticalDoctorDetailsHtml(doc: any, lang: 'en' | 'ar' | 'fr' | 'ru')
                     <h3 class="text-lg font-bold text-slate-900 mb-3">${isAr ? 'التخصص والخبرة السريرية' : isFr ? 'Spécialisations & Expertise' : isRu ? 'Специализация' : 'Specialization And Expertise'}</h3>
                     <div class="flex flex-wrap gap-2">
                       ${doc.expertise.map((exp: string, idx: number) => `
-                        <span class="px-3.5 py-2 rounded-xl text-xs font-semibold ${idx === 0 ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-700 border border-slate-200'}">${exp}</span>
+                        <span class="px-3.5 py-2 rounded-xl text-xs font-semibold ${idx === 0 ? 'bg-teal-700 text-white' : 'bg-slate-100 text-slate-700 border border-slate-200'}">${exp}</span>
                       `).join('')}
                     </div>
                   </div>
@@ -1847,7 +1847,7 @@ function getCriticalDoctorDetailsHtml(doc: any, lang: 'en' | 'ar' | 'fr' | 'ru')
                     <div><strong>${isAr ? 'خطاب التأشيرة الطبية:' : 'Medical Visa Support:'}</strong> ${isAr ? 'مجاني خلال 24–48 ساعة' : '100% Free in 24–48h'}</div>
                   </div>
                   <div class="pt-2">
-                    <a href="https://wa.me/919648578320" class="block w-full text-center py-2.5 px-4 rounded-xl bg-teal-600 text-white font-bold text-xs shadow-sm hover:bg-teal-700">
+                    <a href="https://wa.me/919648578320" class="block w-full text-center py-2.5 px-4 rounded-xl bg-teal-700 text-white font-bold text-xs shadow-sm hover:bg-teal-700">
                       ${isAr ? 'تواصل عبر واتساب' : isFr ? 'Contacter via WhatsApp' : isRu ? 'Связаться в WhatsApp' : 'Contact via WhatsApp'}
                     </a>
                   </div>
@@ -1901,7 +1901,7 @@ function getCriticalHospitalDetailsHtml(hosp: any, lang: 'en' | 'ar' | 'fr' | 'r
             <span class="text-base sm:text-xl font-black text-white tracking-tight">Nadwa <span class="text-teal-400">Healthcare</span></span>
           </a>
           <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <a href="${prefix}/hospitals" class="px-3.5 py-1.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm hover:bg-teal-400 transition-colors">
+            <a href="${prefix}/hospitals" class="px-3.5 py-1.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-sm hover:bg-teal-400 transition-colors">
               ${ctaConsult}
             </a>
           </div>
@@ -1924,7 +1924,7 @@ function getCriticalHospitalDetailsHtml(hosp: any, lang: 'en' | 'ar' | 'fr' | 'r
             <div class="mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div>
                 <div class="flex flex-wrap items-center gap-2 mb-2">
-                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-700 hover:bg-teal-800 text-white">
                     ${loc.city} ${hubSuffix}
                   </span>
                   <span class="text-xs text-teal-300 font-semibold bg-teal-900/60 px-3 py-1 rounded-full border border-teal-800">
@@ -1940,10 +1940,10 @@ function getCriticalHospitalDetailsHtml(hosp: any, lang: 'en' | 'ar' | 'fr' | 'r
                 </p>
               </div>
               <div class="flex flex-wrap items-center gap-3">
-                <a href="${prefix}/hospitals" class="px-6 py-3 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-teal-600/25">
+                <a href="${prefix}/hospitals" class="px-6 py-3 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-teal-600/25">
                   ${requestCare}
                 </a>
-                <span class="px-5 py-3 rounded-full bg-emerald-600 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md">
+                <span class="px-5 py-3 rounded-full bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
                   <span>${waDeskText}</span>
                 </span>
@@ -2035,7 +2035,7 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
             <span class="text-base sm:text-xl font-black text-white tracking-tight">Nadwa <span class="text-teal-400">Healthcare</span></span>
           </a>
           <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <a href="${prefix}/contact" class="px-3.5 py-1.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors">
+            <a href="${prefix}/contact" class="px-3.5 py-1.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors">
               ${ctaConsult}
             </a>
           </div>
@@ -2046,7 +2046,7 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
       <article class="bg-white min-h-screen">
         <header class="bg-slate-50/80 border-b border-slate-200/90 py-8 lg:py-10 text-start">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="py-2 text-xs md:text-sm text-slate-500">
+            <nav aria-label="Breadcrumb" class="py-2 text-xs md:text-sm text-slate-700">
               <ol class="flex items-center flex-wrap gap-1.5">
                 <li><a href="${prefix || '/'}" class="hover:text-teal-700 font-medium">${breadcrumbHome}</a></li>
                 <li><span class="text-slate-400">/</span></li>
@@ -2060,7 +2060,7 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
                 <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-900 border border-teal-200">
                   ${escapeHtml(loc.category || blog.category)}
                 </span>
-                <span class="text-xs text-slate-500 font-medium">
+                <span class="text-xs text-slate-700 font-medium">
                   ${loc.readingTime || blog.readingTime}
                 </span>
               </div>
@@ -2070,7 +2070,7 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
               <p class="mt-4 text-xs sm:text-base text-slate-600 leading-relaxed">
                 ${escapeHtml(loc.summary || blog.summary)}
               </p>
-              <div class="mt-4 text-xs text-slate-500">
+              <div class="mt-4 text-xs text-slate-700">
                 <span>${publishedText}: ${blog.publishDate}</span> • <span>${blog.author}</span>
               </div>
             </div>
@@ -2136,7 +2136,7 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
                         <tr class="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
                           <th class="py-2.5 px-3 text-start">Procedure</th>
                           <th class="py-2.5 px-3 text-start text-teal-800">India Cost (Package)</th>
-                          <th class="py-2.5 px-3 text-start text-slate-500">Western Benchmark</th>
+                          <th class="py-2.5 px-3 text-start text-slate-700 font-bold">Western Benchmark</th>
                           <th class="py-2.5 px-3 text-start text-emerald-700">Savings</th>
                         </tr>
                       </thead>
@@ -2145,7 +2145,7 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
                           <tr>
                             <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(cRow.procedure)}</td>
                             <td class="py-2.5 px-3 font-bold text-teal-700">${escapeHtml(cRow.indiaCostUsd)}</td>
-                            <td class="py-2.5 px-3 text-slate-400 line-through">${escapeHtml(cRow.westernCostUsd)}</td>
+                            <td class="py-2.5 px-3 text-slate-600 font-medium line-through">${escapeHtml(cRow.westernCostUsd)}</td>
                             <td class="py-2.5 px-3 text-emerald-700 font-bold">${escapeHtml(cRow.savingsPercentage)}</td>
                           </tr>
                         `).join('')}
@@ -2212,10 +2212,10 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
                 ${isAr ? 'شارك تقاريرك الطبية مع فريقنا الطبي المعتمد في دلهي إن سي آر وتلقى خطة علاج تفصيلية وتأشيرة علاجية خلال 24-48 ساعة.' : isFr ? 'Envoyez vos rapports médicaux pour recevoir sous 24 à 48h les avis des chefs de service et une lettre d\'invitation visa.' : isRu ? 'Отправьте медицинские выписки для получения планов лечения от ведущих профессоров Дели и визового приглашения.' : 'Share your medical records with our medical board to receive treatment plans from 2-3 senior hospital chairs and official Visa Invitation Letters within 24-48 hours.'}
               </p>
               <div class="flex flex-wrap items-center justify-center gap-3">
-                <a href="${prefix}/contact" class="px-8 py-3.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-teal-600/30">
+                <a href="${prefix}/contact" class="px-8 py-3.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-lg shadow-teal-600/30">
                   ${ctaConsult}
                 </a>
-                <a href="https://wa.me/919648578320" class="px-6 py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm">
+                <a href="https://wa.me/919648578320" class="px-6 py-3.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm">
                   WhatsApp (+91 96485 78320)
                 </a>
               </div>

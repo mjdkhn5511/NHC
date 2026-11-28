@@ -54,7 +54,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                 onClick={() => switchLanguage(code)}
                 className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-teal-600 hover:bg-teal-700 text-white shadow-sm'
+                    ? 'bg-teal-700 hover:bg-teal-800 text-white shadow-sm'
                     : 'bg-[#051714] text-slate-200 hover:bg-teal-900/40 border border-teal-900/60'
                 }`}
               >
@@ -124,7 +124,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
                 <div className="flex items-center gap-2">
                   <span className="text-base">{lang.flag}</span>
                   <span className="font-medium">{lang.nativeName}</span>
-                  <span className="text-[10px] text-slate-400">({lang.name})</span>
+                  <span className="text-[10px] text-slate-300">({lang.name})</span>
                 </div>
                 {isSelected && <Check className="w-3.5 h-3.5 text-teal-400" />}
               </button>

@@ -164,7 +164,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
           <div className="mt-12 text-center">
             <Link
               to={localizeUrl("/treatments")}
-              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-600/25 hover:shadow-teal-600/40 transition-all duration-200 transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-700/25 hover:shadow-teal-700/40 transition-all duration-200 transform hover:-translate-y-0.5"
             >
               <span>{t("homeTreatments.exploreAllBtn", "Explore All 12 Medical Specialties")}</span>
               <ArrowRight className={`w-5 h-5 ${isRTL ? "rotate-180" : ""}`} />
@@ -217,7 +217,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               to={localizeUrl("/hospitals")}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs sm:text-sm tracking-wide shadow-xl shadow-teal-600/25 hover:shadow-teal-600/40 transition-all duration-200 transform hover:-translate-y-0.5"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs sm:text-sm tracking-wide shadow-xl shadow-teal-700/25 hover:shadow-teal-700/40 transition-all duration-200 transform hover:-translate-y-0.5"
             >
               <span>{t("homeHospitals.exploreAllBtn", "Explore All Delhi NCR Hospitals")}</span>
               <ArrowRight className={`w-4 h-4 ${isRTL ? "rotate-180" : ""}`} />
@@ -227,7 +227,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-slate-50 hover:bg-teal-50 border border-slate-300 hover:border-teal-300 text-slate-800 hover:text-teal-900 font-bold text-xs sm:text-sm shadow-sm transition-all"
             >
               <span>Compare Top NABH & JCI Accredited Hospitals in Delhi NCR</span>
-              <ArrowRight className={`w-4 h-4 text-teal-600 ${isRTL ? "rotate-180" : ""}`} />
+              <ArrowRight className={`w-4 h-4 text-teal-700 ${isRTL ? "rotate-180" : ""}`} />
             </Link>
           </div>
         </div>
@@ -274,7 +274,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
           <div className="mt-12 text-center">
             <Link
               to={localizeUrl("/doctors")}
-              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-600/25 hover:shadow-teal-600/40 transition-all duration-200 transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-700/25 hover:shadow-teal-700/40 transition-all duration-200 transform hover:-translate-y-0.5"
             >
               <span>{t("homeDoctors.consultAllBtn", "Consult Leading Specialist Doctors")}</span>
               <ArrowRight className={`w-5 h-5 ${isRTL ? "rotate-180" : ""}`} />
@@ -308,7 +308,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
                   className="bg-[#0b2d26] border border-teal-800/80 rounded-3xl p-6 relative flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-10 h-10 rounded-2xl bg-teal-600 text-white font-black flex items-center justify-center text-sm mb-4">
+                    <div className="w-10 h-10 rounded-2xl bg-teal-700 text-white font-black flex items-center justify-center text-sm mb-4">
                       0{step.step}
                     </div>
                     <h3 className="text-base font-bold text-white mb-2">{step.title}</h3>
@@ -325,7 +325,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
           <div className="mt-10 text-center">
             <Link
               to={localizeUrl("/services")}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-teal-600/25 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-lg shadow-teal-700/25 transition-all"
             >
               <span>{t("homeJourney.exploreAllBtn", "Explore the Complete 11-Step Process")}</span>
               <ArrowRight className={`w-4 h-4 ${isRTL ? "rotate-180" : ""}`} />
@@ -384,16 +384,16 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
                     <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2">
                       {story.summaryTitle}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4">
                       "{story.patientNarrative}"
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+                  <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-700">
                     <span className="font-semibold text-slate-800">
                       {t("patientStoriesPage.hospitalLabel", "Hospital:")} {getLocalizedHospitalName(story.hospitalName.split(",")[0], currentLang)}
                     </span>
-                    <span className="text-teal-700 font-medium bg-teal-50 px-2 py-0.5 rounded">
+                    <span className="text-teal-900 font-bold bg-teal-50 border border-teal-200/60 px-2 py-0.5 rounded">
                       {t("patientStoriesPage.stayLabel", "Stay:")} {story.lengthOfStay}
                     </span>
                   </div>
@@ -406,7 +406,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
           <div className="mt-12 text-center">
             <Link
               to={localizeUrl("/patient-stories")}
-              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-600/25 hover:shadow-teal-600/40 transition-all duration-200 transform hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-700/25 hover:shadow-teal-700/40 transition-all duration-200 transform hover:-translate-y-0.5"
             >
               <span>{t("homeStories.viewAllBtn", "View All Patient Case Studies")}</span>
               <ArrowRight className={`w-5 h-5 ${isRTL ? "rotate-180" : ""}`} />
@@ -420,8 +420,8 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-50 text-teal-700 mb-2 border border-teal-200">
-                <BookOpen className="w-3.5 h-3.5 text-teal-600" />
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-50 text-teal-800 mb-2 border border-teal-200">
+                <BookOpen className="w-3.5 h-3.5 text-teal-700" />
                 <span>{t("homeBlogs.badge", "International Medical Travel Guides")}</span>
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -457,7 +457,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
                   <div className="absolute top-3 left-3">
-                    <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-teal-600 text-white shadow-xs">
+                    <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-teal-700 text-white shadow-xs">
                       {blog.category}
                     </span>
                   </div>
@@ -473,7 +473,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
                         {blog.h1Title}
                       </Link>
                     </h3>
-                    <p className="mt-2 text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed">
+                    <p className="mt-2 text-xs sm:text-sm text-slate-700 line-clamp-2 leading-relaxed">
                       {blog.summary}
                     </p>
                   </div>
@@ -487,7 +487,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
                     </Link>
                     <button
                       onClick={() => onOpenConsultation(blog.h1Title)}
-                      className="text-[11px] font-bold text-slate-500 hover:text-teal-600 bg-slate-100 px-3 py-1 rounded-full cursor-pointer"
+                      className="text-[11px] font-bold text-slate-700 hover:text-teal-800 bg-slate-100 hover:bg-slate-200 px-3 py-1 rounded-full cursor-pointer transition-colors"
                     >
                       {t("homeBlogs.costQuote", "Cost Quote")}
                     </button>

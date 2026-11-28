@@ -40,7 +40,7 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
         </p>
         <Link
           to={localizeUrl("/hospitals")}
-          className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-teal-600 text-white font-bold text-xs"
+          className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs"
         >
           <ArrowLeft className={`w-4 h-4 ${isRTL ? "rotate-180" : ""}`} />
           {t("hospitalsPage.badge", "Hospital Directory")}
@@ -99,7 +99,7 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
           <div className="mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white">
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-teal-700 hover:bg-teal-800 text-white">
                   {localizedHospital.city} {t("hospitalDetails.hubSuffix", "Hub")}
                 </span>
                 <span className="text-xs text-teal-300 font-semibold bg-teal-900/60 px-3 py-1 rounded-full border border-teal-800">
@@ -118,7 +118,7 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
             <div className="flex flex-wrap items-center gap-3">
               <button
                 onClick={() => onOpenConsultation(hospital.name)}
-                className="px-6 py-3 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-teal-600/25 transition-all"
+                className="px-6 py-3 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-teal-700/25 transition-all cursor-pointer"
               >
                 {t("hospitalDetails.requestAssistance", "Request Hospital Assistance")}
               </button>
@@ -126,7 +126,7 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
                 href={getWhatsAppUrl(`Hello NHC, I would like to inquire about admission and doctor consultation at ${hospital.name}.`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md transition-all"
+                className="px-5 py-3 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md transition-all"
               >
                 <MessageSquare className="w-4 h-4" />
                 {t("footer.whatsappDesk", "WhatsApp Desk")}
@@ -294,7 +294,7 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
                             <span className="text-[11px] text-teal-700 font-medium block truncate">
                               {locD.designation}
                             </span>
-                            <span className="text-[10px] text-slate-500 block">
+                            <span className="text-[10px] text-slate-600 block">
                               {doc.experienceYears} • {locD.specialty}
                             </span>
                           </div>
@@ -315,7 +315,7 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
                   formTitle={currentLang === "ar" ? `استشر الأطباء في ${getLocalizedHospitalName(hospital.name, currentLang)}` : currentLang === "fr" ? `Consulter à ${getLocalizedHospitalName(hospital.name, currentLang)}` : currentLang === "ru" ? `Лечение в клинике ${getLocalizedHospitalName(hospital.name, currentLang)}` : `Consult at ${hospital.name}`}
                 />
 
-                <div className="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm space-y-2.5 text-xs text-slate-500">
+                <div className="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm space-y-2.5 text-xs text-slate-700">
                   <div className="flex items-center justify-between">
                     <span>{t("hospitalsPage.cityLabel", "City Location:")}</span>
                     <strong className="text-slate-800">{localizedHospital.city}</strong>
@@ -349,7 +349,7 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
                     <Link to={localizeUrl(`/hospitals/${h.slug}`)} className="block text-sm font-bold text-slate-900 hover:text-teal-600 mt-1">
                       {getLocalizedHospitalName(h.name, currentLang)}
                     </Link>
-                    <p className="text-xs text-slate-500 line-clamp-1 mt-1">{h.hospitalType}</p>
+                    <p className="text-xs text-slate-600 line-clamp-1 mt-1">{h.hospitalType}</p>
                   </div>
                 );
               })}

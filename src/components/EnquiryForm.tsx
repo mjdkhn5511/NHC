@@ -179,27 +179,27 @@ export const EnquiryForm: React.FC<{
   if (submissionSuccess) {
     return (
       <div className="bg-white rounded-2xl p-6 sm:p-8 text-center border border-teal-100 shadow-xl">
-        <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+        <div className="w-16 h-16 bg-emerald-100 text-emerald-800 rounded-full flex items-center justify-center mx-auto mb-4 border border-emerald-200">
           <CheckCircle2 className="w-9 h-9" />
         </div>
-        <span className="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full mb-2">
+        <span className="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-full mb-2">
           Inquiry Successfully Logged
         </span>
         <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
           Thank You, {formData.fullName}!
         </h3>
-        <p className="text-sm text-slate-600 mt-2 max-w-md mx-auto">
+        <p className="text-sm text-slate-700 mt-2 max-w-md mx-auto">
           Your medical assistance enquiry has been registered under Reference ID:
         </p>
 
         <div className="my-4 py-3 px-4 bg-teal-50 border border-teal-200 rounded-xl max-w-xs mx-auto">
-          <span className="text-xs text-teal-700 block font-medium">Inquiry Reference Number</span>
+          <span className="text-xs text-teal-800 block font-bold">Inquiry Reference Number</span>
           <span className="text-lg font-black text-[#08221E] tracking-wider">
             {submissionSuccess.ticketId}
           </span>
         </div>
 
-        <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
+        <p className="text-xs text-slate-700 max-w-md mx-auto leading-relaxed">
           An NHC medical travel coordinator will review your clinical requirements and contact you via{" "}
           <strong>{formData.email}</strong> or WhatsApp (<strong>{formData.callingCode} {formData.phone}</strong>) within 24 hours.
         </p>
@@ -208,7 +208,7 @@ export const EnquiryForm: React.FC<{
         <div className="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row gap-3 justify-center items-center">
           <button
             onClick={handleWhatsAppForward}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-md shadow-emerald-600/20 transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm shadow-md shadow-emerald-700/20 transition-colors"
           >
             <MessageSquare className="w-4 h-4" />
             Fast-Track on WhatsApp Now
@@ -510,7 +510,7 @@ export const EnquiryForm: React.FC<{
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:bg-slate-400 text-white font-bold text-sm tracking-wide shadow-lg shadow-teal-600/25 transition-all duration-200 transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-teal-200"
+          className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:bg-slate-500 text-white font-bold text-sm tracking-wide shadow-lg shadow-teal-700/25 transition-all duration-200 transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-teal-200"
         >
           {isSubmitting ? (
             <>

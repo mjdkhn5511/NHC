@@ -101,12 +101,12 @@ export const PatientStories: React.FC<PatientStoriesProps> = ({ onOpenConsultati
                   </div>
 
                   <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-                    <span className="text-[11px] font-semibold text-slate-400">
+                    <span className="text-[11px] font-semibold text-slate-600">
                       {currentLang === "ar" ? "دراسة حالة علاجية موثقة" : currentLang === "fr" ? "Cas clinique patient documenté" : currentLang === "ru" ? "Задокументированный клинический случай" : story.verificationStatus}
                     </span>
                     <button
                       onClick={() => setSelectedStory(story)}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-teal-600 hover:text-teal-700 transition-colors"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-teal-700 hover:text-teal-800 transition-colors cursor-pointer"
                     >
                       <span>{t("common.exploreDetails", "View Case Summary")}</span>
                       <ArrowRight className={`w-3.5 h-3.5 ${isRTL ? "rotate-180" : ""}`} />
@@ -119,16 +119,16 @@ export const PatientStories: React.FC<PatientStoriesProps> = ({ onOpenConsultati
 
           {/* Submit Your Story / Future Patient Records Section */}
           <div className="mt-16 p-8 rounded-3xl bg-teal-50/60 border border-teal-200 text-center max-w-2xl mx-auto space-y-4">
-            <HeartHandshake className="w-10 h-10 text-teal-600 mx-auto" />
+            <HeartHandshake className="w-10 h-10 text-teal-700 mx-auto" />
             <h3 className="text-lg font-bold text-slate-900">
               {currentLang === "ar" ? "هل تلقيت علاجك في الهند سابقاً عبر ندوة؟" : currentLang === "fr" ? "Avez-vous déjà été soigné en Inde via NadwaHealthcare ?" : currentLang === "ru" ? "Вы проходили лечение в Индии с помощью NadwaHealthcare?" : "Are You a Former Patient Who Received Care in India?"}
             </h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-slate-700 leading-relaxed">
               {currentLang === "ar" ? "إذا تلقيت الرعاية الطبية في أحد مستشفياتنا الشريكة، يمكنك مشاركة تجربتك لمساعدة مرضى آخرين يبحثون عن الأمل والعلاج." : currentLang === "fr" ? "Si NadwaHealthcare vous a accompagné, vous pouvez nous transmettre votre témoignage pour aider d'autres patients dans leur démarche." : currentLang === "ru" ? "Если вы проходили лечение через нашу службу, вы можете оставить отзыв, чтобы помочь другим пациентам сделать правильный выбор." : "If NadwaHealthcare or our partner hospitals assisted your treatment journey, you can voluntarily submit your feedback for our quality committee to publish after verified authorization."}
             </p>
             <button
               onClick={onOpenConsultation}
-              className="px-6 py-2.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-md transition-colors"
+              className="px-6 py-2.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-md transition-colors cursor-pointer"
             >
               {currentLang === "ar" ? "مشاركة تجربة العلاج" : currentLang === "fr" ? "Partager mon expérience" : currentLang === "ru" ? "Поделиться отзывом" : "Share Patient Feedback"}
             </button>
@@ -150,7 +150,7 @@ export const PatientStories: React.FC<PatientStoriesProps> = ({ onOpenConsultati
               </span>
               <button
                 onClick={() => setSelectedStory(null)}
-                className="text-slate-400 hover:text-slate-700 p-1 rounded-lg"
+                className="text-slate-500 hover:text-slate-800 p-1 rounded-lg cursor-pointer"
               >
                 ✕
               </button>
@@ -171,7 +171,7 @@ export const PatientStories: React.FC<PatientStoriesProps> = ({ onOpenConsultati
               <p><strong>{currentLang === "ar" ? "النتيجة والمتابعة:" : currentLang === "fr" ? "Résultat et suivi :" : currentLang === "ru" ? "Результат:" : "Follow-Up:"}</strong> {selectedStory.keyOutcomes}</p>
             </div>
 
-            <p className="text-[11px] text-slate-400 italic">
+            <p className="text-[11px] text-slate-600 font-medium italic">
               {currentLang === "ar" ? "تنويه: تنشر هذه الملخصات لأغراض التثقيف وتوضيح الجدول الزمني للسفر الطبي فقط. النتائج السابقة لا تضمن نتائج مستقبلية متطابقة." : currentLang === "fr" ? "Notice : publié uniquement à des fins d'information sur les délais du parcours de soins. Les résultats passés ne garantissent pas de résultat absolu." : currentLang === "ru" ? "Примечание: опубликовано исключительно для демонстрации сроков организации лечения. Результаты прошлых пациентов индивидуальны." : "Notice: Published solely for educational demonstration of clinical travel coordination timelines. Past outcomes do not guarantee future medical results."}
             </p>
 

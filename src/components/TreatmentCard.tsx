@@ -37,19 +37,19 @@ export const TreatmentCard: React.FC<TreatmentCardProps> = ({ treatment, onConsu
       <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
         <div>
           <Link to={localizeUrl(`/treatments/${treatment.slug}`)}>
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-teal-600 transition-colors line-clamp-1">
+            <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-teal-700 transition-colors line-clamp-1">
               {localizedTreatment.title}
             </h3>
           </Link>
-          <p className="mt-2 text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed">
+          <p className="mt-2 text-xs sm:text-sm text-slate-700 line-clamp-2 leading-relaxed">
             {localizedTreatment.shortDesc}
           </p>
 
-          <div className="mt-3 flex items-center gap-2 text-[11px] text-slate-500">
-            <span className="font-semibold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md">
+          <div className="mt-3 flex items-center gap-2 text-[11px] text-slate-600 font-medium">
+            <span className="font-bold text-teal-800 bg-teal-50 border border-teal-200/60 px-2 py-0.5 rounded-md">
               {t("common.stay", "Stay:")} {localizedTreatment.recommendedStay}
             </span>
-            <span>{t("common.verifiedJci", "• Verified JCI Centers")}</span>
+            <span className="text-slate-600">{t("common.verifiedJci", "• Verified JCI Centers")}</span>
           </div>
         </div>
 
@@ -57,7 +57,7 @@ export const TreatmentCard: React.FC<TreatmentCardProps> = ({ treatment, onConsu
         <div className="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
           <Link
             to={localizeUrl(`/treatments/${treatment.slug}`)}
-            className="flex-1 text-center py-2.5 px-3 rounded-xl border border-slate-300 hover:border-teal-500 text-xs font-bold text-slate-700 hover:text-teal-700 transition-colors"
+            className="flex-1 text-center py-2.5 px-3 rounded-xl border border-slate-300 hover:border-teal-600 text-xs font-bold text-slate-700 hover:text-teal-800 transition-colors"
           >
             {t("common.exploreDetails", "Explore Details")}
           </Link>
@@ -65,7 +65,7 @@ export const TreatmentCard: React.FC<TreatmentCardProps> = ({ treatment, onConsu
           {onConsult && (
             <button
               onClick={() => onConsult(treatment.title)}
-              className="flex-1 inline-flex items-center justify-center gap-1 py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs shadow-sm shadow-teal-600/20 transition-all cursor-pointer"
+              className="flex-1 inline-flex items-center justify-center gap-1 py-2.5 px-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs shadow-sm shadow-teal-700/20 transition-all cursor-pointer"
             >
               <span>{t("common.getEstimate", "Get Estimate")}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />

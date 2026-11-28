@@ -65,7 +65,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
 
         {/* Form Container */}
         <div className="p-6 overflow-y-auto flex-1">
-          <p className="text-xs text-slate-500 mb-5">
+          <p className="text-xs text-slate-700 mb-5">
             {t("form.subtitle", "Submit medical reports for top specialist review and transparent hospital treatment cost estimate within 24 hours.")}
           </p>
           <EnquiryForm

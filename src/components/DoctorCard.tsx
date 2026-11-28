@@ -34,7 +34,7 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor, onRequestConsult
             {localizedDoctor.city}
           </span>
           {doctor.featured && (
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-600 text-white shadow-xs">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-700 text-white shadow-xs">
               {t("common.renownedLeader", "Renowned Leader")}
             </span>
           )}
@@ -50,31 +50,31 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor, onRequestConsult
       {/* Doctor Content */}
       <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-teal-800">
             {localizedDoctor.specialty}
           </span>
 
           <Link to={localizeUrl(`/doctors/${doctor.slug}`)}>
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-teal-600 transition-colors mt-0.5 line-clamp-1">
+            <h3 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-teal-700 transition-colors mt-0.5 line-clamp-1">
               {doctor.name}
             </h3>
           </Link>
 
-          <p className="text-xs text-slate-500 font-medium line-clamp-1 mt-0.5">
+          <p className="text-xs text-slate-600 font-medium line-clamp-1 mt-0.5">
             {localizedDoctor.designation}
           </p>
 
-          <div className="mt-3 flex items-center gap-1.5 text-xs text-slate-600 bg-slate-50 p-2 rounded-xl border border-slate-100">
-            <Building className="w-3.5 h-3.5 text-teal-600 shrink-0" />
+          <div className="mt-3 flex items-center gap-1.5 text-xs text-slate-700 bg-slate-50 p-2 rounded-xl border border-slate-200">
+            <Building className="w-3.5 h-3.5 text-teal-700 shrink-0" />
             <span className="font-semibold text-slate-800 truncate">{getLocalizedHospitalName(doctor.hospitalName, currentLang)}</span>
           </div>
 
-          <div className="mt-2.5 flex items-start gap-1.5 text-[11px] text-slate-500">
-            <Award className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
+          <div className="mt-2.5 flex items-start gap-1.5 text-[11px] text-slate-600 font-medium">
+            <Award className="w-3.5 h-3.5 text-amber-700 shrink-0 mt-0.5" />
             <span className="line-clamp-1">{doctor.qualifications}</span>
           </div>
 
-          <p className="mt-3 text-xs text-slate-600 line-clamp-2 leading-relaxed">
+          <p className="mt-3 text-xs text-slate-700 line-clamp-2 leading-relaxed">
             {localizedDoctor.bio}
           </p>
         </div>
@@ -83,13 +83,13 @@ export const DoctorCard: React.FC<DoctorCardProps> = ({ doctor, onRequestConsult
         <div className="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
           <Link
             to={localizeUrl(`/doctors/${doctor.slug}`)}
-            className="flex-1 text-center py-2.5 px-3 rounded-xl border border-slate-300 hover:border-teal-500 text-xs font-bold text-slate-700 hover:text-teal-700 transition-colors"
+            className="flex-1 text-center py-2.5 px-3 rounded-xl border border-slate-300 hover:border-teal-600 text-xs font-bold text-slate-700 hover:text-teal-800 transition-colors"
           >
             {t("common.viewProfile", "View Profile")}
           </Link>
           <button
             onClick={() => onRequestConsultation(doctor.name)}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold shadow-sm shadow-teal-600/20 transition-all cursor-pointer"
+            className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold shadow-sm shadow-teal-700/20 transition-all cursor-pointer"
           >
             <span>{t("common.consultDoctor", "Consult Doctor")}</span>
             <ArrowRight className={`w-3.5 h-3.5 ${isRTL ? "rotate-180" : ""}`} />

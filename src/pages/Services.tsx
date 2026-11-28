@@ -127,7 +127,7 @@ export const Services: React.FC<ServicesProps> = ({ onOpenConsultation }) => {
                   {/* Card Content */}
                   <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm hover:shadow-lg hover:border-teal-400 transition-all">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                      <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                         {currentLang === "ar" ? `المرحلة: ${catLabel}` : currentLang === "fr" ? `Phase : ${catLabel}` : currentLang === "ru" ? `Этап: ${catLabel}` : `Phase: ${step.category}`}
                       </span>
                       <span
@@ -163,7 +163,7 @@ export const Services: React.FC<ServicesProps> = ({ onOpenConsultation }) => {
                     </div>
 
                     {step.note && (
-                      <p className="mt-3 text-[11px] text-slate-400 italic">
+                      <p className="mt-3 text-[11px] text-slate-600 font-medium italic">
                         * {step.note}
                       </p>
                     )}
@@ -194,7 +194,7 @@ export const Services: React.FC<ServicesProps> = ({ onOpenConsultation }) => {
             {/* Direct NHC Column */}
             <div className="bg-teal-50/50 rounded-3xl p-6 sm:p-8 border border-teal-200">
               <div className="flex items-center gap-3 mb-5">
-                <div className="w-10 h-10 rounded-2xl bg-teal-600 text-white flex items-center justify-center font-bold">
+                <div className="w-10 h-10 rounded-2xl bg-teal-700 text-white flex items-center justify-center font-bold">
                   <UserCheck className="w-5 h-5" />
                 </div>
                 <div>
@@ -210,7 +210,7 @@ export const Services: React.FC<ServicesProps> = ({ onOpenConsultation }) => {
               <ul className="space-y-3 text-xs sm:text-sm text-slate-700">
                 {scopeBreakdown.directNHC.map((item, i) => (
                   <li key={i} className="flex items-start gap-2.5">
-                    <span className="text-teal-600 font-bold">✓</span>
+                    <span className="text-teal-700 font-bold">✓</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -227,7 +227,7 @@ export const Services: React.FC<ServicesProps> = ({ onOpenConsultation }) => {
                   <h3 className="text-base sm:text-lg font-bold text-slate-900">
                     {currentLang === "ar" ? "خدمات المستشفى واللوجستيات" : currentLang === "fr" ? "Logistique hospitalière et partenaires" : currentLang === "ru" ? "Услуги клиник и партнеров" : "Hospital & Partner Logistics"}
                   </h3>
-                  <span className="text-xs text-slate-500 font-medium">
+                  <span className="text-xs text-slate-700 font-medium">
                     {currentLang === "ar" ? "تسدد فواتيرها مباشرة إلى المستشفيات ومقدمي الخدمة" : currentLang === "fr" ? "Payé directement aux établissements hospitaliers" : currentLang === "ru" ? "Оплачивается напрямую в клиники и официальным службам" : "Paid Directly to Providers / Authorities"}
                   </span>
                 </div>
@@ -236,7 +236,7 @@ export const Services: React.FC<ServicesProps> = ({ onOpenConsultation }) => {
               <ul className="space-y-3 text-xs sm:text-sm text-slate-600">
                 {scopeBreakdown.thirdPartyOrInstitutional.map((item, i) => (
                   <li key={i} className="flex items-start gap-2.5">
-                    <span className="text-slate-400 font-bold">•</span>
+                    <span className="text-slate-500 font-bold">•</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -258,7 +258,7 @@ export const Services: React.FC<ServicesProps> = ({ onOpenConsultation }) => {
           <div className="pt-2">
             <button
               onClick={onOpenConsultation}
-              className="px-8 py-3.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-lg shadow-teal-600/25 transition-all inline-flex items-center gap-2"
+              className="px-8 py-3.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-lg shadow-teal-700/25 transition-all inline-flex items-center gap-2 cursor-pointer"
             >
               <span>{t("nav.getQuote", "Get Free Case Evaluation")}</span>
               <ArrowRight className={`w-4 h-4 ${isRTL ? "rotate-180" : ""}`} />

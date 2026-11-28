@@ -40,7 +40,7 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
         <p className="mt-2 text-sm text-slate-600">The requested medical specialty could not be located.</p>
         <Link
           to={localizeUrl("/treatments")}
-          className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-teal-600 text-white font-bold text-xs"
+          className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs"
         >
           <ArrowLeft className={`w-4 h-4 ${isRTL ? "rotate-180" : ""}`} />
           Back to All Specialties
@@ -92,7 +92,7 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
 
           <div className="mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div>
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white inline-block mb-2">
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-teal-700 hover:bg-teal-800 text-white inline-block mb-2">
                 {localizedTreatment.badge}
               </span>
               <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
@@ -106,7 +106,7 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
             <div className="flex flex-wrap items-center gap-3">
               <button
                 onClick={() => onOpenConsultation(localizedTreatment.title)}
-                className="px-6 py-3 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-teal-600/25 transition-all cursor-pointer"
+                className="px-6 py-3 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-teal-700/25 transition-all cursor-pointer"
               >
                 {t("treatmentDetails.getEstimate", "Get Treatment Estimate")}
               </button>
@@ -114,7 +114,7 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
                 href={getWhatsAppUrl(`Hello NHC, I need consultation guidance for ${treatment.title}.`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-5 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md transition-all"
+                className="px-5 py-3 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md transition-all"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>{t("common.whatsappDesk", "WhatsApp Desk")}</span>
@@ -263,13 +263,13 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
                           className="p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-500 transition-colors flex items-center justify-between group"
                         >
                           <div>
-                            <span className="text-[10px] font-bold text-teal-600 uppercase">{locH.city}</span>
-                            <h4 className="text-sm font-bold text-slate-900 group-hover:text-teal-600 transition-colors">
+                            <span className="text-[10px] font-bold text-teal-700 uppercase">{locH.city}</span>
+                            <h4 className="text-sm font-bold text-slate-900 group-hover:text-teal-700 transition-colors">
                               {getLocalizedHospitalName(h.name, currentLang)}
                             </h4>
-                            <span className="text-xs text-slate-500">{locH.bedCapacity}</span>
+                            <span className="text-xs text-slate-600">{locH.bedCapacity}</span>
                           </div>
-                          <ArrowRight className={`w-4 h-4 text-slate-400 group-hover:text-teal-600 transition-transform group-hover:translate-x-1 ${isRTL ? "rotate-180" : ""}`} />
+                          <ArrowRight className={`w-4 h-4 text-slate-500 group-hover:text-teal-700 transition-transform group-hover:translate-x-1 ${isRTL ? "rotate-180" : ""}`} />
                         </Link>
                       );
                     })}
@@ -304,11 +304,11 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
                             className="w-12 h-12 rounded-xl object-cover shrink-0 aspect-square"
                           />
                           <div className="flex-1">
-                            <h4 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-teal-600 transition-colors line-clamp-1">
+                            <h4 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-teal-700 transition-colors line-clamp-1">
                               {d.name}
                             </h4>
-                            <span className="text-[11px] text-teal-700 font-medium block">{locD.experienceFormatted}</span>
-                            <span className="text-[11px] text-slate-500 block truncate">{getLocalizedHospitalName(d.hospitalName, currentLang)}</span>
+                            <span className="text-[11px] text-teal-800 font-bold block">{locD.experienceFormatted}</span>
+                            <span className="text-[11px] text-slate-600 block truncate">{getLocalizedHospitalName(d.hospitalName, currentLang)}</span>
                           </div>
                         </Link>
                       );
@@ -333,13 +333,13 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
                             className="w-full text-start p-4 flex items-center justify-between gap-3 hover:bg-slate-50 cursor-pointer"
                           >
                             <span className="text-xs sm:text-sm font-bold text-slate-800 flex items-center gap-2">
-                              <HelpCircle className="w-4 h-4 text-teal-600 shrink-0" />
+                              <HelpCircle className="w-4 h-4 text-teal-700 shrink-0" />
                               {faq.question}
                             </span>
-                            <ChevronDown className={`w-4 h-4 text-slate-400 shrink-0 ${isOpen ? "rotate-180" : ""}`} />
+                            <ChevronDown className={`w-4 h-4 text-slate-500 shrink-0 ${isOpen ? "rotate-180" : ""}`} />
                           </button>
                           {isOpen && (
-                            <div className="p-4 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/50">
+                            <div className="p-4 pt-1 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-100 bg-slate-50/50">
                               {faq.answer}
                             </div>
                           )}
@@ -369,7 +369,7 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
                   formTitle={t("treatmentDetails.getEstimateFor", "Get an Estimate for") + " " + localizedTreatment.title}
                 />
 
-                <div className="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm space-y-2.5 text-xs text-slate-500">
+                <div className="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm space-y-2.5 text-xs text-slate-700">
                   <div className="flex items-center justify-between">
                     <span>{t("treatmentDetails.zeroCharges", "Coordination Fee:")}</span>
                     <strong className="text-emerald-700 font-bold">{t("treatmentDetails.freeConsultation", "100% Free")}</strong>
@@ -409,7 +409,7 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
                     <h4 className="text-sm font-bold text-slate-900 group-hover:text-teal-600 transition-colors mt-1">
                       {locOther.title}
                     </h4>
-                    <p className="text-xs text-slate-500 line-clamp-1 mt-1">{locOther.shortDesc}</p>
+                    <p className="text-xs text-slate-600 line-clamp-1 mt-1">{locOther.shortDesc}</p>
                   </Link>
                 );
               })}

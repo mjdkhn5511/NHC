@@ -55,13 +55,13 @@ export const About: React.FC<AboutProps> = ({ onOpenConsultation }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             {/* Mission */}
             <div className="bg-teal-50/50 rounded-3xl p-8 border border-teal-200 space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center font-bold">
+              <div className="w-12 h-12 rounded-2xl bg-teal-700 text-white flex items-center justify-center font-bold">
                 <Target className="w-6 h-6" />
               </div>
               <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
                 {t("aboutPage.missionTitle", "Our Mission")}
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                 {t("aboutPage.missionDesc", "To simplify and humanize international medical travel for patients facing complex health conditions. We provide direct, unbiased bridge-building between patients worldwide and India's premier accredited healthcare specialists, ensuring every patient is treated with dignity, transparency, and clinical diligence.")}
               </p>
             </div>
@@ -156,7 +156,7 @@ export const About: React.FC<AboutProps> = ({ onOpenConsultation }) => {
           <div className="pt-4">
             <button
               onClick={onOpenConsultation}
-              className="px-8 py-3.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-md transition-all inline-flex items-center gap-2"
+              className="px-8 py-3.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-md transition-all inline-flex items-center gap-2 cursor-pointer"
             >
               <span>{t("nav.getQuote", "Speak with a Patient Coordinator")}</span>
               <ArrowRight className={`w-4 h-4 ${isRTL ? "rotate-180" : ""}`} />

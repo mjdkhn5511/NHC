@@ -79,7 +79,7 @@ export const FAQs: React.FC<FAQsProps> = ({ onOpenConsultation }) => {
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={onOpenConsultation}
-              className="px-6 py-3 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-md transition-all inline-flex items-center gap-2"
+              className="px-6 py-3 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-md transition-all inline-flex items-center gap-2 cursor-pointer"
             >
               <span>{t("nav.getQuote", "Submit Case Details")}</span>
               <ArrowRight className={`w-4 h-4 ${isRTL ? "rotate-180" : ""}`} />
@@ -88,7 +88,7 @@ export const FAQs: React.FC<FAQsProps> = ({ onOpenConsultation }) => {
               href={getWhatsAppUrl("Hello NHC, I have a specific question about medical travel to India.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-md transition-all inline-flex items-center gap-2"
+              className="px-6 py-3 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-md transition-all inline-flex items-center gap-2"
             >
               <MessageSquare className="w-4 h-4" />
               <span>{t("footer.whatsappDesk", "Ask on WhatsApp")}</span>

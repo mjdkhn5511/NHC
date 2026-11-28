@@ -120,7 +120,7 @@ export const Blogs: React.FC<BlogsProps> = ({ onOpenConsultation }) => {
             <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
               {/* Search Box with proper RTL mirror */}
               <div className="relative w-full md:w-96">
-                <Search className={`w-4 h-4 text-slate-400 absolute ${isRTL ? "right-3.5" : "left-3.5"} top-1/2 -translate-y-1/2`} />
+                <Search className={`w-4 h-4 text-slate-500 absolute ${isRTL ? "right-3.5" : "left-3.5"} top-1/2 -translate-y-1/2`} />
                 <input
                   id="blogs-search"
                   name="blogSearch"
@@ -134,8 +134,8 @@ export const Blogs: React.FC<BlogsProps> = ({ onOpenConsultation }) => {
 
               {/* Category Dropdown (Mobile & Desktop) */}
               <div className="w-full md:w-auto flex items-center gap-2 overflow-x-auto pb-2 md:pb-0">
-                <label htmlFor="blogs-category" className="text-xs font-bold text-slate-500 flex items-center gap-1.5 shrink-0">
-                  <Filter className="w-3.5 h-3.5" />
+                <label htmlFor="blogs-category" className="text-xs font-bold text-slate-700 flex items-center gap-1.5 shrink-0">
+                  <Filter className="w-3.5 h-3.5 text-teal-700" />
                   <span>{t("blogsPage.filterLabel", "Filter:")}</span>
                 </label>
                 <select
@@ -162,12 +162,12 @@ export const Blogs: React.FC<BlogsProps> = ({ onOpenConsultation }) => {
               <h3 className="text-lg font-bold text-slate-800">
                 {t("blogsPage.noBlogsTitle", "No medical guides found")}
               </h3>
-              <p className="text-sm text-slate-500 mt-1">
+              <p className="text-sm text-slate-700 mt-1">
                 {t("blogsPage.noBlogsDesc", "Try searching with a different keyword or resetting your filter.")}
               </p>
               <button
                 onClick={() => { setSearchQuery(""); setSelectedCategory("All"); }}
-                className="mt-4 px-4 py-2 rounded-full bg-teal-600 text-white font-bold text-xs hover:bg-teal-700 transition-colors"
+                className="mt-4 px-4 py-2 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs cursor-pointer transition-colors"
               >
                 {t("blogsPage.clearFilters", "Clear Filters")}
               </button>
@@ -195,7 +195,7 @@ export const Blogs: React.FC<BlogsProps> = ({ onOpenConsultation }) => {
                       
                       {/* Top Badges */}
                       <div className="absolute top-3 inset-x-3 flex items-center justify-between">
-                        <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-teal-600 text-white shadow-sm">
+                        <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-teal-700 text-white shadow-sm">
                           {localized.category}
                         </span>
                         <span className="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-black/60 text-white backdrop-blur-xs">

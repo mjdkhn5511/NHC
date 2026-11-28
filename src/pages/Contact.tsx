@@ -55,7 +55,7 @@ export const Contact: React.FC = () => {
             {/* Left 5 Cols: Contact Channels & Delhi NCR Office */}
             <div className="lg:col-span-5 space-y-6">
               {/* WhatsApp Quick Connect Card */}
-              <div className="bg-emerald-600 text-white rounded-3xl p-6 sm:p-7 shadow-xl shadow-emerald-700/20 space-y-4">
+              <div className="bg-emerald-700 text-white rounded-3xl p-6 sm:p-7 shadow-xl shadow-emerald-800/20 space-y-4">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center">
                     <MessageCircle className="w-7 h-7 text-white" />
@@ -136,8 +136,8 @@ export const Contact: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
-                  <Plane className="w-4 h-4 text-teal-600 shrink-0" />
+                <div className="pt-4 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-600">
+                  <Plane className="w-4 h-4 text-teal-700 shrink-0" />
                   <span>
                     {currentLang === "ar" ? "على بعد حوالي 20 دقيقة من مطار أنديرا غاندي الدولي (DEL)" : currentLang === "fr" ? "Env. 20 minutes de l'aéroport international de Delhi (DEL)" : currentLang === "ru" ? "Около 20 минут от международного аэропорта Дели (DEL)" : "Approx. 20 minutes from Indira Gandhi International Airport (DEL)"}
                   </span>
@@ -172,7 +172,7 @@ export const Contact: React.FC = () => {
                   <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
                     {t("form.title", "Submit Medical Enquiry & Reports")}
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                  <p className="text-xs sm:text-sm text-slate-700 mt-1">
                     {t("form.subtitle", "Fill in your details and required treatment. We will gather verified opinions from Delhi NCR specialists without any upfront fee.")}
                   </p>
                 </div>
@@ -187,13 +187,13 @@ export const Contact: React.FC = () => {
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-5">
               <div>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-50 text-teal-800 border border-teal-200">
-                  <MapPin className="w-3.5 h-3.5 text-teal-600" />
+                  <MapPin className="w-3.5 h-3.5 text-teal-700" />
                   {currentLang === "ar" ? "موقع المكتب الرئيسي في دلهي" : currentLang === "fr" ? "Bureau central de Delhi NCR" : currentLang === "ru" ? "Центральный офис в Дели NCR" : "Delhi NCR Central Coordination Office"}
                 </span>
                 <h3 className="text-lg sm:text-xl font-bold text-slate-900 mt-2">
                   {currentLang === "ar" ? "خريطة الموقع الجغرافي – ندوة للرعاية الصحية" : currentLang === "fr" ? "Localisation géographique – Nadwa Healthcare" : currentLang === "ru" ? "Географическое расположение – Nadwa Healthcare" : "Office Location & Regional Map – New Delhi, Delhi NCR, India"}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                <p className="text-xs sm:text-sm text-slate-700 mt-1">
                   Level 4, Jasola District Centre, Shaheen Bagh, New Delhi, Delhi NCR, India • Coordinates: 28.6139° N, 77.2090° E
                 </p>
               </div>
@@ -201,7 +201,7 @@ export const Contact: React.FC = () => {
                 href="https://maps.google.com/?q=28.6139,77.2090"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-sm transition-colors shrink-0"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-sm transition-colors shrink-0"
               >
                 <span>{currentLang === "ar" ? "فتح في خرائط Google" : currentLang === "fr" ? "Ouvrir dans Google Maps" : currentLang === "ru" ? "Открыть в Google Maps" : "Open in Google Maps"}</span>
                 <ExternalLink className="w-3.5 h-3.5" />

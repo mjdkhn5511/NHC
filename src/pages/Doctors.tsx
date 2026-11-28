@@ -81,7 +81,7 @@ export const Doctors: React.FC<DoctorsProps> = ({ onOpenConsultation }) => {
           <div className="flex flex-col lg:flex-row gap-4 items-center justify-between">
             {/* Search Input */}
             <div className="relative w-full lg:w-96">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 id="doctors-search"
                 name="doctorSearch"
@@ -95,8 +95,8 @@ export const Doctors: React.FC<DoctorsProps> = ({ onOpenConsultation }) => {
 
             {/* Specialty Filter Dropdown */}
             <div className="flex items-center gap-2 w-full lg:w-auto">
-              <label htmlFor="doctors-specialty" className="text-xs font-bold text-slate-500 flex items-center gap-1 shrink-0">
-                <Filter className="w-3.5 h-3.5 text-teal-600" /> {t("doctorsPage.specialtyLabel", "Specialty:")}
+              <label htmlFor="doctors-specialty" className="text-xs font-bold text-slate-700 flex items-center gap-1 shrink-0">
+                <Filter className="w-3.5 h-3.5 text-teal-700" /> {t("doctorsPage.specialtyLabel", "Specialty:")}
               </label>
               <select
                 id="doctors-specialty"
@@ -118,8 +118,8 @@ export const Doctors: React.FC<DoctorsProps> = ({ onOpenConsultation }) => {
 
             {/* City Filter Pills */}
             <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
-              <span className="text-xs font-bold text-slate-500 flex items-center gap-1 mr-1">
-                <MapPin className="w-3.5 h-3.5 text-teal-600" /> {t("doctorsPage.cityLabel", "City:")}
+              <span className="text-xs font-bold text-slate-700 flex items-center gap-1 mr-1">
+                <MapPin className="w-3.5 h-3.5 text-teal-700" /> {t("doctorsPage.cityLabel", "City:")}
               </span>
               {cities.map((city) => {
                 const label = city === "All" ? t("faqsPage.catAll", "All") : (CITY_TRANSLATIONS[city]?.[currentLang] || city);
@@ -159,7 +159,7 @@ export const Doctors: React.FC<DoctorsProps> = ({ onOpenConsultation }) => {
             <div className="text-center py-16 bg-slate-50 rounded-3xl border border-dashed border-slate-300">
               <Stethoscope className="w-12 h-12 text-slate-300 mx-auto mb-3" />
               <h3 className="text-base font-bold text-slate-800">{t("doctorsPage.noFound", "No Specialists Found")}</h3>
-              <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+              <p className="text-xs text-slate-700 mt-1 max-w-sm mx-auto">
                 {t("doctorsPage.noFoundDesc", "No doctors matched your current filter criteria. You can submit custom medical requirements directly.")}
               </p>
               <button
@@ -168,7 +168,7 @@ export const Doctors: React.FC<DoctorsProps> = ({ onOpenConsultation }) => {
                   setSelectedCity("All");
                   setSearchQuery("");
                 }}
-                className="mt-4 px-4 py-2 rounded-full bg-teal-600 text-white font-bold text-xs"
+                className="mt-4 px-4 py-2 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs cursor-pointer transition-colors"
               >
                 {t("doctorsPage.resetFilters", "Reset Filters")}
               </button>

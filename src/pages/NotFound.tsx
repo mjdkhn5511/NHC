@@ -20,7 +20,7 @@ export const NotFound: React.FC = () => {
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
             Page Not Found
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
             The page you are looking for may have been relocated, renamed, or is temporarily unavailable.
           </p>
         </div>
@@ -31,14 +31,14 @@ export const NotFound: React.FC = () => {
             to="/hospitals"
             className="p-3 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-400 transition-colors flex items-center gap-2 text-xs font-semibold text-slate-800"
           >
-            <Hospital className="w-4 h-4 text-teal-600 shrink-0" />
+            <Hospital className="w-4 h-4 text-teal-700 shrink-0" />
             <span>Hospitals in Delhi NCR</span>
           </Link>
           <Link
             to="/doctors"
             className="p-3 rounded-2xl bg-slate-50 border border-slate-200 hover:border-teal-400 transition-colors flex items-center gap-2 text-xs font-semibold text-slate-800"
           >
-            <Stethoscope className="w-4 h-4 text-teal-600 shrink-0" />
+            <Stethoscope className="w-4 h-4 text-teal-700 shrink-0" />
             <span>Specialist Doctors</span>
           </Link>
         </div>
@@ -46,7 +46,7 @@ export const NotFound: React.FC = () => {
         <div>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-md transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-md transition-all"
           >
             <Home className="w-4 h-4" />
             <span>Return to Homepage</span>

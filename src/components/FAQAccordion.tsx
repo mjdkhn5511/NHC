@@ -47,7 +47,7 @@ export const FAQAccordion: React.FC<{ limit?: number; showSearch?: boolean }> = 
       {showSearch && (
         <div className="mb-8 space-y-4">
           <div className="relative max-w-md mx-auto">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               id="faq-search"
               name="faqSearch"
@@ -55,7 +55,7 @@ export const FAQAccordion: React.FC<{ limit?: number; showSearch?: boolean }> = 
               placeholder={t("faqsPage.searchPlaceholder", "Search medical travel questions...")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-full border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-xs sm:text-sm bg-white"
+              className="w-full pl-10 pr-4 py-2.5 rounded-full border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 placeholder:text-slate-500 text-xs sm:text-sm bg-white"
             />
           </div>
 
@@ -69,7 +69,7 @@ export const FAQAccordion: React.FC<{ limit?: number; showSearch?: boolean }> = 
                   className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
                     selectedCategory === cat
                       ? "bg-[#08221E] text-teal-300 shadow-sm"
-                      : "bg-slate-100 hover:bg-slate-200 text-slate-600"
+                      : "bg-slate-100 hover:bg-slate-200 text-slate-700"
                   }`}
                 >
                   {label}
@@ -84,7 +84,7 @@ export const FAQAccordion: React.FC<{ limit?: number; showSearch?: boolean }> = 
       <div className="space-y-3 max-w-3xl mx-auto">
         {displayFaqs.length === 0 ? (
           <div className="text-center py-10 bg-slate-50 rounded-2xl border border-slate-200">
-            <p className="text-sm text-slate-500">{t("treatmentsPage.noFound", "No matching questions found.")}</p>
+            <p className="text-sm text-slate-700">{t("treatmentsPage.noFound", "No matching questions found.")}</p>
           </div>
         ) : (
           displayFaqs.map((faq) => {
@@ -102,20 +102,20 @@ export const FAQAccordion: React.FC<{ limit?: number; showSearch?: boolean }> = 
                   className="w-full text-start p-4 sm:p-5 flex items-center justify-between gap-4 hover:bg-slate-50/80 transition-colors"
                 >
                   <span className="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-slate-900">
-                    <HelpCircle className="w-4 h-4 text-teal-600 shrink-0" />
+                    <HelpCircle className="w-4 h-4 text-teal-700 shrink-0" />
                     {loc.question}
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-teal-600" : ""
+                    className={`w-4 h-4 text-slate-500 shrink-0 transition-transform duration-200 ${
+                      isOpen ? "rotate-180 text-teal-700" : ""
                     }`}
                   />
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 bg-slate-50/40 animate-in fade-in duration-200">
+                  <div className="px-5 sm:px-6 pb-5 pt-1 text-xs sm:text-sm text-slate-700 leading-relaxed border-t border-slate-100 bg-slate-50/40 animate-in fade-in duration-200">
                     <p>{loc.answer}</p>
-                    <span className="inline-block mt-3 text-[10px] font-semibold uppercase tracking-wider text-teal-700 bg-teal-50 px-2 py-0.5 rounded">
+                    <span className="inline-block mt-3 text-[10px] font-bold uppercase tracking-wider text-teal-900 bg-teal-50 border border-teal-200/60 px-2 py-0.5 rounded">
                       {catLabel}
                     </span>
                   </div>

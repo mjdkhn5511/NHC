@@ -195,9 +195,9 @@ export const MedicalDisclaimer: React.FC = () => {
             <p>{c.sec4P1}</p>
           </section>
 
-          <footer className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-500">
+          <footer className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
             {c.footerNote}{" "}
-            <a href={`mailto:${siteConfig.email}`} className="text-teal-600 font-semibold underline">
+            <a href={`mailto:${siteConfig.email}`} className="text-teal-700 font-bold underline">
               {siteConfig.email}
             </a>.
           </footer>

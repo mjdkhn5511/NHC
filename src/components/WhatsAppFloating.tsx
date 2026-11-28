@@ -85,15 +85,15 @@ export const WhatsAppFloating: React.FC = () => {
             </div>
 
             <div className="space-y-1.5">
-              <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">{t("whatsapp.quickInquiries", "Quick Inquiries:")}</p>
+              <p className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">{t("whatsapp.quickInquiries", "Quick Inquiries:")}</p>
               {quickMessages.map((msg, i) => (
                 <button
                   key={i}
                   onClick={() => handleQuickSelect(msg)}
-                  className="w-full text-left text-xs bg-white hover:bg-teal-50 hover:text-teal-900 border border-slate-200 hover:border-teal-300 px-3 py-2 rounded-lg transition-all text-slate-700 flex items-center justify-between group"
+                  className="w-full text-left text-xs bg-white hover:bg-teal-50 hover:text-teal-900 border border-slate-200 hover:border-teal-300 px-3 py-2 rounded-lg transition-all text-slate-700 flex items-center justify-between group cursor-pointer"
                 >
                   <span className="line-clamp-1">{msg}</span>
-                  <Send className={`w-3 h-3 text-slate-400 group-hover:text-teal-600 shrink-0 ml-1 ${isRTL ? "rotate-180" : ""}`} />
+                  <Send className={`w-3 h-3 text-slate-500 group-hover:text-teal-700 shrink-0 ml-1 ${isRTL ? "rotate-180" : ""}`} />
                 </button>
               ))}
             </div>
@@ -111,16 +111,16 @@ export const WhatsAppFloating: React.FC = () => {
               />
               <button
                 type="submit"
-                className="bg-teal-600 hover:bg-teal-700 text-white p-2 rounded-xl transition-colors shrink-0"
+                className="bg-teal-700 hover:bg-teal-800 text-white p-2 rounded-xl transition-colors shrink-0 cursor-pointer"
                 aria-label="Send via WhatsApp"
               >
                 <Send className={`w-4 h-4 ${isRTL ? "rotate-180" : ""}`} />
               </button>
             </form>
 
-            <div className="flex items-center justify-between text-[10px] text-slate-500 px-1 pt-1">
+            <div className="flex items-center justify-between text-[10px] text-slate-700 px-1 pt-1 font-medium">
               <span>{t("whatsapp.directWa", "Direct WhatsApp:")} <bdi dir="ltr">{siteConfig.whatsappDisplay}</bdi></span>
-              <span className="text-emerald-700 font-semibold">{t("whatsapp.repliesQuickly", "● Usually replies in 15 mins")}</span>
+              <span className="text-emerald-800 font-bold">{t("whatsapp.repliesQuickly", "● Usually replies in 15 mins")}</span>
             </div>
           </div>
         </div>
@@ -130,13 +130,13 @@ export const WhatsAppFloating: React.FC = () => {
       <div className="flex items-center gap-2">
         {!isOpen && (
           <div className="hidden sm:flex items-center gap-1.5 bg-white/95 backdrop-blur-sm shadow-lg border border-slate-200/80 text-xs font-semibold text-slate-800 px-3.5 py-1.5 rounded-full">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            <span className="w-2 h-2 rounded-full bg-emerald-600" />
             {t("whatsapp.chatCoordinator", "Chat with Medical Coordinator")}
           </div>
         )}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="relative group flex items-center justify-center w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-xl hover:shadow-emerald-500/40 transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-4 focus:ring-emerald-300"
+          className="relative group flex items-center justify-center w-14 h-14 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white shadow-xl hover:shadow-emerald-700/40 transition-all duration-300 hover:scale-105 focus:outline-none focus:ring-4 focus:ring-emerald-300 cursor-pointer"
           aria-label="Open WhatsApp conversation"
         >
           <MessageCircle className="w-7 h-7 fill-white/20 stroke-white" />

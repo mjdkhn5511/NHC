@@ -273,7 +273,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation }) => {
 
               <button
                 onClick={onOpenConsultation}
-                className="inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-xs xl:text-sm tracking-wide shadow-md shadow-teal-600/20 hover:shadow-teal-600/40 transition-all duration-200 group transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs xl:text-sm tracking-wide shadow-md shadow-teal-700/20 hover:shadow-teal-700/40 transition-all duration-200 group transform hover:-translate-y-0.5"
               >
                 <span>{t("nav.getQuote", "Get Free Consultation")}</span>
                 <ArrowRight className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${isRTL ? "rotate-180" : ""}`} />
@@ -284,7 +284,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation }) => {
             <div className="flex lg:hidden items-center gap-1.5 sm:gap-2.5 shrink-0">
               <button
                 onClick={onOpenConsultation}
-                className="px-2.5 sm:px-4 py-1.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-sm transition-colors whitespace-nowrap shrink-0"
+                className="px-2.5 sm:px-4 py-1.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-sm transition-colors whitespace-nowrap shrink-0"
               >
                 <span className="sm:hidden">{t("nav.consultShort", "Consult")}</span>
                 <span className="hidden sm:inline">{t("nav.getQuote", "Get Free Consultation")}</span>
@@ -343,7 +343,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation }) => {
                   setMobileMenuOpen(false);
                   onOpenConsultation();
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-md"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-md"
               >
                 <span>{t("nav.getQuote", "Get Free Consultation")}</span>
                 <ArrowRight className={`w-4 h-4 ${isRTL ? "rotate-180" : ""}`} />
@@ -353,7 +353,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation }) => {
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm shadow-md"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm shadow-md transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>{t("common.whatsappDesk", "Chat on WhatsApp")} (<bdi dir="ltr">{siteConfig.whatsappDisplay}</bdi>)</span>

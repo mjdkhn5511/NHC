@@ -64,7 +64,7 @@ export const Footer: React.FC = () => {
               href={getWhatsAppUrl("Hello NHC, I would like to request an urgent medical review.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-700/30 transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-700/30 transition-all"
             >
               <MessageCircle className="w-4 h-4" />
               {t("footer.whatsappDesk", "WhatsApp International Desk")}

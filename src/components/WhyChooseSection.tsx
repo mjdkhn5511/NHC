@@ -84,13 +84,13 @@ export const WhyChooseSection: React.FC<{ onConsult: () => void }> = ({ onConsul
                 className="bg-white rounded-3xl p-6 border border-slate-200/90 hover:border-teal-400 shadow-sm hover:shadow-xl hover:shadow-teal-900/5 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 group-hover:bg-teal-500 group-hover:text-white transition-all duration-300 flex items-center justify-center mb-4">
+                  <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-800 border border-teal-200/80 group-hover:bg-teal-700 group-hover:text-white transition-all duration-300 flex items-center justify-center mb-4">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 mb-2 group-hover:text-teal-700 transition-colors">
+                  <h3 className="text-base font-bold text-slate-900 mb-2 group-hover:text-teal-800 transition-colors">
                     {r.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                     {r.desc}
                   </p>
                 </div>
@@ -103,7 +103,7 @@ export const WhyChooseSection: React.FC<{ onConsult: () => void }> = ({ onConsul
         <div className="mt-12 text-center">
           <button
             onClick={onConsult}
-            className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-600/25 hover:shadow-teal-600/40 transition-all duration-200 transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-700/25 hover:shadow-teal-700/40 transition-all duration-200 transform hover:-translate-y-0.5"
           >
             <span>{t("whyChoose.ctaButton", "Get Free Assistance from NHC")}</span>
             <HeartHandshake className="w-5 h-5" />
@@ -116,13 +116,13 @@ export const WhyChooseSection: React.FC<{ onConsult: () => void }> = ({ onConsul
             <h4 className="text-sm font-bold text-slate-900">
               {t("whyChoose.pledgeTitle", "Our Ethical Patient Pledge")}
             </h4>
-            <p className="text-xs text-slate-500 max-w-xl">
+            <p className="text-xs text-slate-700 max-w-xl">
               {t("whyChoose.pledgeDesc", "NHC adheres to responsible medical travel ethics: we never promise guaranteed clinical outcomes, guaranteed visas, or unrealistic fee reductions. All clinical choices remain strictly between you and your licensed surgeon.")}
             </p>
           </div>
           <button
             onClick={onConsult}
-            className="px-5 py-2.5 rounded-full bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-md shadow-teal-600/20 shrink-0 transition-colors cursor-pointer"
+            className="px-5 py-2.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs shadow-md shadow-teal-700/20 shrink-0 transition-colors cursor-pointer"
           >
             {t("whyChoose.speakAdvisor", "Speak with an Advisor")}
           </button>
