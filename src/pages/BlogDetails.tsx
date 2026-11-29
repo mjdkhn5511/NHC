@@ -295,7 +295,7 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
         schemaData={schemaData}
       />
 
-      <article className="bg-white min-h-screen">
+      <article className="bg-white min-h-screen w-full max-w-full overflow-x-hidden min-w-0">
         {/* ================= EDITORIAL LIGHT HEADER ================= */}
         <header className="bg-slate-50/80 border-b border-slate-200/90 py-8 lg:py-10 text-start">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -571,7 +571,7 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
                           <span>{t("blogDetails.hospitalTableTitle", "Best Accredited Hospitals in Delhi NCR (Comparison)")}</span>
                           <span className="text-teal-400 text-xs font-semibold">{t("blogDetails.hospitalTableBadge", "JCI & NABH")}</span>
                         </div>
-                        <div className="overflow-x-auto">
+                        <div className="w-full overflow-x-auto">
                           <table className="w-full text-start border-collapse text-xs sm:text-sm">
                             <thead>
                               <tr className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
@@ -609,7 +609,7 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
                           <span>{t("blogDetails.tableProcedureEstimate", "Procedure & Surgical Estimate")}</span>
                           <span className="text-teal-400 text-xs font-semibold">{t("blogDetails.tableCostUsd", "Estimated Costs in USD ($)")}</span>
                         </div>
-                        <div className="overflow-x-auto">
+                        <div className="w-full overflow-x-auto">
                           <table className="w-full text-start border-collapse text-xs sm:text-sm">
                             <thead>
                               <tr className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
@@ -645,7 +645,7 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
                           <span>{t("blogDetails.visaTableTitle", "Indian Medical Visa Categories (Comparison)")}</span>
                           <span className="text-teal-400 text-xs font-semibold">{t("blogDetails.visaTableBadge", "MED & MED-X")}</span>
                         </div>
-                        <div className="overflow-x-auto">
+                        <div className="w-full overflow-x-auto">
                           <table className="w-full text-start border-collapse text-xs sm:text-sm">
                             <thead>
                               <tr className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">

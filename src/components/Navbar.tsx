@@ -119,7 +119,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation }) => {
   return (
     <>
       {/* Top Micro Emergency & Multilingual Bar */}
-      <div className="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
+      <div className="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80 w-full max-w-full overflow-x-hidden">
         <div className="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
           <div className="flex items-center gap-3 shrink-0">
             <span className="flex items-center gap-1.5 text-teal-400 font-medium">
@@ -154,14 +154,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation }) => {
 
       {/* Main Sticky Navbar */}
       <header
-        className={`sticky top-0 z-40 transition-all duration-300 bg-[#08221E] ${
+        className={`sticky top-0 z-40 transition-all duration-300 bg-[#08221E] w-full max-w-full overflow-x-hidden ${
           isScrolled
             ? "shadow-xl shadow-black/20 border-b border-teal-900/40 py-2.5"
             : "border-b border-teal-900/30 py-3.5"
         }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center justify-between gap-2 sm:gap-4 min-w-0">
             {/* Left: Brand Logo */}
             <BrandLogo variant="light" className="shrink-0" />
 
@@ -302,7 +302,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenConsultation }) => {
 
         {/* Mobile Slide-Down Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#0a2c26] border-b border-teal-800/80 px-4 pt-3 pb-6 max-h-[80vh] overflow-y-auto animate-in slide-in-from-top duration-200">
+          <div className="lg:hidden bg-[#0a2c26] border-b border-teal-800/80 px-4 pt-3 pb-6 max-h-[80vh] overflow-y-auto w-full max-w-full overflow-x-hidden animate-in slide-in-from-top duration-200">
             {/* Mobile Language Switcher */}
             <div className="mb-4">
               <LanguageSelector variant="mobile" />

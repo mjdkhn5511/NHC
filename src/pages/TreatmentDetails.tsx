@@ -71,7 +71,7 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
     : `https://www.nadwahealthcare.com/${currentLang}/treatments/${treatment.slug}`;
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-white min-h-screen w-full max-w-full overflow-x-hidden min-w-0">
       <SEOHead
         title={`${localizedTreatment.title} ${t("treatmentDetails.inIndia", "in India")} | Nadwa Healthcare`}
         description={`${localizedTreatment.shortDesc} - JCI/NABH Delhi NCR Hospitals.`}
@@ -91,11 +91,11 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
           />
 
           <div className="mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div>
+            <div className="min-w-0 flex-1">
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-teal-700 hover:bg-teal-800 text-white inline-block mb-2">
                 {localizedTreatment.badge}
               </span>
-              <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight break-words">
                 {localizedTreatment.title} {t("treatmentDetails.inIndia", "in India")}
               </h1>
               <p className="mt-2 text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">

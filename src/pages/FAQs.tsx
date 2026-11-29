@@ -28,7 +28,7 @@ export const FAQs: React.FC<FAQsProps> = ({ onOpenConsultation }) => {
   };
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-white min-h-screen w-full max-w-full overflow-x-hidden min-w-0">
       <SEOHead
         title={`${t("faqsPage.title", "Frequently Asked")} ${t("faqsPage.titleHighlight", "Questions")} | Nadwa Healthcare`}
         description={t("faqsPage.desc", "Clear, honest answers about medical travel, costs, and visa processes in India.")}

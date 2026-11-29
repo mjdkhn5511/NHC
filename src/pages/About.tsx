@@ -22,7 +22,7 @@ export const About: React.FC<AboutProps> = ({ onOpenConsultation }) => {
   const { currentLang, t, localizeUrl, isRTL } = useLanguage();
 
   return (
-    <main className="bg-white min-h-screen">
+    <main className="bg-white min-h-screen w-full max-w-full overflow-x-hidden min-w-0">
       <SEOHead
         title="About Nadwa Healthcare | Medical Tourism Partner in India"
         description={t("aboutPage.desc", "Empowering international patients with transparent access, independent medical coordination, and compassionate bedside assistance across Delhi NCR and India.")}

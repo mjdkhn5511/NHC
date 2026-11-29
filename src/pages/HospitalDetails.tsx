@@ -77,7 +77,7 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
     : `https://www.nadwahealthcare.com/${currentLang}/hospitals/${hospital.slug}`;
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-white min-h-screen w-full max-w-full overflow-x-hidden min-w-0">
       <SEOHead
         title={`${hospital.name} - ${localizedHospital.city} | Nadwa Healthcare`}
         description={`${hospital.name} in ${hospital.locationDetail}. Accreditations: ${hospital.accreditation.join(", ")}. Bed capacity: ${localizedHospital.bedCapacity}.`}
@@ -97,7 +97,7 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
           />
 
           <div className="mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div>
+            <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <span className="px-3 py-1 rounded-full text-xs font-bold bg-teal-700 hover:bg-teal-800 text-white">
                   {localizedHospital.city} {t("hospitalDetails.hubSuffix", "Hub")}
@@ -106,7 +106,7 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
                   {hospital.hospitalType}
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight break-words">
                 {getLocalizedHospitalName(hospital.name, currentLang)}
               </h1>
               <p className="mt-2 text-xs sm:text-sm text-slate-300 flex items-center gap-2">

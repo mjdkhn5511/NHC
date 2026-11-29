@@ -5,7 +5,7 @@ import { SEOHead } from "../components/SEOHead";
 
 export const NotFound: React.FC = () => {
   return (
-    <div className="bg-white min-h-[70vh] flex items-center justify-center py-20 px-4">
+    <div className="bg-white min-h-[70vh] flex items-center justify-center py-20 px-4 w-full max-w-full overflow-x-hidden min-w-0">
       <SEOHead
         title="Page Not Found (404) | NadwaHealthcare"
         description="The requested page could not be found. Navigate back to NadwaHealthcare home or explore our hospital and doctor directories."

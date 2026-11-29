@@ -109,7 +109,7 @@ export const DoctorDetails: React.FC<DoctorDetailsProps> = ({ onOpenConsultation
       };
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-white min-h-screen w-full max-w-full overflow-x-hidden min-w-0">
       <SEOHead
         title={seoTitle}
         description={seoDesc}
@@ -129,11 +129,11 @@ export const DoctorDetails: React.FC<DoctorDetailsProps> = ({ onOpenConsultation
           />
 
           <div className="mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div>
+            <div className="min-w-0 flex-1">
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-teal-700 hover:bg-teal-800 text-white inline-block mb-2">
                 {localizedDoctor.specialty}
               </span>
-              <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight break-words">
                 {doctor.name}
               </h1>
               <p className="mt-2 text-xs sm:text-sm text-teal-300 font-medium">

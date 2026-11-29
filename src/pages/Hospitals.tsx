@@ -45,7 +45,7 @@ export const Hospitals: React.FC<HospitalsProps> = ({ onOpenConsultation }) => {
   });
 
   return (
-    <main className="bg-white min-h-screen">
+    <main className="bg-white min-h-screen w-full max-w-full overflow-x-hidden min-w-0">
       <SEOHead
         title="Top JCI & NABH Hospitals in Delhi NCR | Nadwa Healthcare"
         description={t("hospitalsPage.desc", "Explore leading quaternary medical centers across New Delhi, Gurugram, Noida, and Faridabad.")}

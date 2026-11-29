@@ -21,7 +21,7 @@ export const Contact: React.FC = () => {
   const { currentLang, t, localizeUrl } = useLanguage();
 
   return (
-    <main className="bg-white min-h-screen">
+    <main className="bg-white min-h-screen w-full max-w-full overflow-x-hidden min-w-0">
       <SEOHead
         title="Contact 24/7 International Patient Desk | Nadwa Healthcare"
         description={t("contactPage.desc", "We assist international patients seeking medical treatment across Delhi NCR, India. Reach us via WhatsApp, email, or enquiry form.")}

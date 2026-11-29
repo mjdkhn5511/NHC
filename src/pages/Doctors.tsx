@@ -48,7 +48,7 @@ export const Doctors: React.FC<DoctorsProps> = ({ onOpenConsultation }) => {
   });
 
   return (
-    <main className="bg-white min-h-screen">
+    <main className="bg-white min-h-screen w-full max-w-full overflow-x-hidden min-w-0">
       <SEOHead
         title="Best Doctors & Top Surgeons in India | Nadwa Healthcare"
         description={t("doctorsPage.desc", "Consult renowned Indian medical specialists and surgeons across Delhi NCR.")}

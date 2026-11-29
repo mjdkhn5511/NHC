@@ -16,9 +16,9 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({ items }) => {
   const { t, localizeUrl, isRTL } = useLanguage();
 
   return (
-    <nav aria-label="Breadcrumb" className="py-3 text-xs md:text-sm text-slate-300">
-      <ol className="flex items-center flex-wrap gap-1.5">
-        <li>
+    <nav aria-label="Breadcrumb" className="py-3 text-xs md:text-sm text-slate-300 w-full max-w-full overflow-hidden">
+      <ol className="flex items-center flex-wrap gap-1.5 min-w-0">
+        <li className="shrink-0">
           <Link
             to={localizeUrl("/")}
             className="flex items-center gap-1 text-slate-300 hover:text-teal-300 transition-colors font-medium"
@@ -31,18 +31,18 @@ export const Breadcrumb: React.FC<BreadcrumbProps> = ({ items }) => {
           const isLast = index === items.length - 1;
           return (
             <React.Fragment key={index}>
-              <li>
+              <li className="shrink-0">
                 <ChevronRight className={`w-3.5 h-3.5 text-slate-400 ${isRTL ? "rotate-180" : ""}`} aria-hidden="true" />
               </li>
-              <li>
+              <li className="min-w-0 max-w-full">
                 {isLast || !item.href ? (
-                  <span className="font-semibold text-white" aria-current="page">
+                  <span className="font-semibold text-white break-words" aria-current="page">
                     {item.label}
                   </span>
                 ) : (
                   <Link
                     to={localizeUrl(item.href)}
-                    className="hover:text-teal-300 transition-colors font-medium text-slate-300"
+                    className="hover:text-teal-300 transition-colors font-medium text-slate-300 break-words"
                   >
                     {item.label}
                   </Link>

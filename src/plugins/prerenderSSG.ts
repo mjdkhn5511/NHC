@@ -93,7 +93,7 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
   const patientStories = patientStoriesData.slice(0, 2);
 
   return `
-  <div class="min-h-screen flex flex-col bg-white">
+  <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
     <!-- Top Micro Bar -->
     <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
@@ -109,7 +109,7 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
     </div>
 
     <!-- Header Navigation -->
-    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg">
+    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg w-full max-w-full overflow-x-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 sm:h-20">
           <a href="${prefix || '/'}" class="flex items-center gap-2 sm:gap-2.5">
@@ -132,7 +132,7 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
       </div>
     </header>
 
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
       <!-- 1. Hero Section -->
       <section class="relative overflow-hidden bg-white pt-8 pb-16 lg:pt-14 lg:pb-24 bg-medical-dots">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -460,7 +460,7 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
     </main>
 
     <!-- Semantic Footer -->
-    <footer class="bg-[#051714] text-slate-300 py-12 border-t border-teal-950">
+    <footer class="bg-[#051714] text-slate-300 py-12 border-t border-teal-950 w-full max-w-full overflow-x-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs space-y-4">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-900/40 border border-teal-500/30 text-teal-300 text-xs font-semibold">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -554,7 +554,7 @@ function getCriticalBlogsHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
   }).join('');
 
   return `
-  <div class="min-h-screen flex flex-col bg-white">
+  <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
     <!-- Top Micro Bar -->
     <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
@@ -570,7 +570,7 @@ function getCriticalBlogsHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
     </div>
 
     <!-- Header Navigation -->
-    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg">
+    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg w-full max-w-full overflow-x-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 sm:h-20">
           <a href="${prefix || '/'}" class="flex items-center gap-2 sm:gap-2.5">
@@ -586,7 +586,7 @@ function getCriticalBlogsHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
       </div>
     </header>
 
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
       <div class="bg-white min-h-screen">
         <header class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60 relative overflow-hidden">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-start">
@@ -622,7 +622,7 @@ function getCriticalBlogsHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
     </main>
 
     <!-- Semantic Footer -->
-    <footer class="bg-[#051714] text-slate-300 py-12 border-t border-teal-950">
+    <footer class="bg-[#051714] text-slate-300 py-12 border-t border-teal-950 w-full max-w-full overflow-x-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs space-y-4">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-900/40 border border-teal-500/30 text-teal-300 text-xs font-semibold">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -666,7 +666,7 @@ function getCriticalTreatmentsHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
   const treatmentsSeo = TREATMENTS_SEO_OVERVIEW[lang] || TREATMENTS_SEO_OVERVIEW.en;
 
   return `
-  <div class="min-h-screen flex flex-col bg-white">
+  <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
     <!-- Top Micro Bar -->
     <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
@@ -682,7 +682,7 @@ function getCriticalTreatmentsHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
     </div>
 
     <!-- Header Navigation -->
-    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg">
+    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg w-full max-w-full overflow-x-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 sm:h-20">
           <a href="${prefix || '/'}" class="flex items-center gap-2 sm:gap-2.5">
@@ -705,7 +705,7 @@ function getCriticalTreatmentsHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
       </div>
     </header>
 
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
       <!-- Header Banner -->
       <section class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -812,7 +812,7 @@ function getCriticalTreatmentsHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
     </main>
 
     <!-- Semantic Footer -->
-    <footer class="bg-[#051714] text-slate-300 py-12 border-t border-teal-950">
+    <footer class="bg-[#051714] text-slate-300 py-12 border-t border-teal-950 w-full max-w-full overflow-x-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs space-y-4">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-900/40 border border-teal-500/30 text-teal-300 text-xs font-semibold">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -876,7 +876,7 @@ function getCriticalAboutHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
     : 'To be the most trusted healthcare navigation partner in India, renowned for uncompromising ethical standards, clear pricing disclosure, multilingual empathy, and seamless coordination.';
 
   return `
-  <div class="min-h-screen flex flex-col bg-white">
+  <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
     <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
         <div class="flex items-center gap-3 shrink-0">
@@ -889,7 +889,7 @@ function getCriticalAboutHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
         </div>
       </div>
     </div>
-    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg">
+    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg w-full max-w-full overflow-x-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 sm:h-20">
           <a href="${prefix || '/'}" class="flex items-center gap-2 sm:gap-2.5">
@@ -904,7 +904,7 @@ function getCriticalAboutHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
         </div>
       </div>
     </header>
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
       <div class="bg-white min-h-screen">
         <section class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -993,7 +993,7 @@ function getCriticalContactHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
     : 'Office Location & Regional Map – New Delhi, Delhi NCR, India';
 
   return `
-  <div class="min-h-screen flex flex-col bg-white">
+  <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
     <!-- Top Micro Bar -->
     <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
@@ -1009,7 +1009,7 @@ function getCriticalContactHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
     </div>
 
     <!-- Header Navigation -->
-    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg">
+    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg w-full max-w-full overflow-x-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 sm:h-20">
           <a href="${prefix || '/'}" class="flex items-center gap-2 sm:gap-2.5">
@@ -1025,7 +1025,7 @@ function getCriticalContactHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
       </div>
     </header>
 
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
       <!-- Header Banner -->
       <header class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1098,7 +1098,7 @@ function getCriticalContactHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
     </main>
 
     <!-- Semantic Footer -->
-    <footer class="bg-[#051714] text-slate-300 py-12 border-t border-teal-950">
+    <footer class="bg-[#051714] text-slate-300 py-12 border-t border-teal-950 w-full max-w-full overflow-x-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs space-y-4">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-900/40 border border-teal-500/30 text-teal-300 text-xs font-semibold">
           <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -1246,7 +1246,7 @@ function getCriticalMedicalDisclaimerHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): stri
     : 'For further clarification on our operational structure, please write to our legal desk at';
 
   return `
-  <div class="min-h-screen flex flex-col bg-white">
+  <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
     <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
         <div class="flex items-center gap-3 shrink-0">
@@ -1259,7 +1259,7 @@ function getCriticalMedicalDisclaimerHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): stri
         </div>
       </div>
     </div>
-    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg">
+    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg w-full max-w-full overflow-x-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 sm:h-20">
           <a href="${prefix || '/'}" class="flex items-center gap-2 sm:gap-2.5">
@@ -1274,7 +1274,7 @@ function getCriticalMedicalDisclaimerHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): stri
         </div>
       </div>
     </header>
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
       <div class="bg-white min-h-screen">
         <header class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
           <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1641,7 +1641,7 @@ function getCriticalPageHeaderHtml(
   const breadcrumbHome = isAr ? 'الرئيسية' : isFr ? 'Accueil' : isRu ? 'Главная' : 'Home';
 
   return `
-  <div class="min-h-screen flex flex-col bg-white">
+  <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
     <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
         <div class="flex items-center gap-3 shrink-0">
@@ -1654,7 +1654,7 @@ function getCriticalPageHeaderHtml(
         </div>
       </div>
     </div>
-    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg">
+    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg w-full max-w-full overflow-x-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 sm:h-20">
           <a href="${prefix || '/'}" class="flex items-center gap-2 sm:gap-2.5">
@@ -1669,7 +1669,7 @@ function getCriticalPageHeaderHtml(
         </div>
       </div>
     </header>
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
       <div class="bg-white min-h-screen">
         <section class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1722,7 +1722,7 @@ function getCriticalTreatmentDetailsHtml(treat: any, lang: 'en' | 'ar' | 'fr' | 
   const recoveryLabel = isAr ? 'التعافي:' : isFr ? 'Récupération :' : isRu ? 'Восстановление:' : 'Recovery:';
 
   return `
-  <div class="min-h-screen flex flex-col bg-white">
+  <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
     <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
         <div class="flex items-center gap-3 shrink-0">
@@ -1735,7 +1735,7 @@ function getCriticalTreatmentDetailsHtml(treat: any, lang: 'en' | 'ar' | 'fr' | 
         </div>
       </div>
     </div>
-    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg">
+    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg w-full max-w-full overflow-x-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 sm:h-20">
           <a href="${prefix || '/'}" class="flex items-center gap-2 sm:gap-2.5">
@@ -1750,7 +1750,7 @@ function getCriticalTreatmentDetailsHtml(treat: any, lang: 'en' | 'ar' | 'fr' | 
         </div>
       </div>
     </header>
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
       <div class="bg-white min-h-screen">
         <section class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1836,7 +1836,7 @@ function getCriticalDoctorDetailsHtml(doc: any, lang: 'en' | 'ar' | 'fr' | 'ru')
   const consultButton = isAr ? 'استشر الأخصائي' : isFr ? 'Consulter le spécialiste' : isRu ? 'Консультация врача' : 'Consult Specialist';
 
   return `
-  <div class="min-h-screen flex flex-col bg-white">
+  <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
     <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
         <div class="flex items-center gap-3 shrink-0">
@@ -1849,7 +1849,7 @@ function getCriticalDoctorDetailsHtml(doc: any, lang: 'en' | 'ar' | 'fr' | 'ru')
         </div>
       </div>
     </div>
-    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg">
+    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg w-full max-w-full overflow-x-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 sm:h-20">
           <a href="${prefix || '/'}" class="flex items-center gap-2 sm:gap-2.5">
@@ -1864,7 +1864,7 @@ function getCriticalDoctorDetailsHtml(doc: any, lang: 'en' | 'ar' | 'fr' | 'ru')
         </div>
       </div>
     </header>
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
       <div class="bg-white min-h-screen">
         <section class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2042,7 +2042,7 @@ function getCriticalHospitalDetailsHtml(hosp: any, lang: 'en' | 'ar' | 'fr' | 'r
   const capacityLabel = isAr ? 'سعة المستشفى:' : isFr ? 'Capacité :' : isRu ? 'Коечный фонд:' : 'Capacity:';
 
   return `
-  <div class="min-h-screen flex flex-col bg-white">
+  <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
     <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
         <div class="flex items-center gap-3 shrink-0">
@@ -2055,7 +2055,7 @@ function getCriticalHospitalDetailsHtml(hosp: any, lang: 'en' | 'ar' | 'fr' | 'r
         </div>
       </div>
     </div>
-    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg">
+    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg w-full max-w-full overflow-x-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 sm:h-20">
           <a href="${prefix || '/'}" class="flex items-center gap-2 sm:gap-2.5">
@@ -2070,7 +2070,7 @@ function getCriticalHospitalDetailsHtml(hosp: any, lang: 'en' | 'ar' | 'fr' | 'r
         </div>
       </div>
     </header>
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
       <div class="bg-white min-h-screen">
         <section class="bg-[#08221E] text-white py-10 lg:py-14 bg-dark-dots border-b border-teal-900/60">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2176,7 +2176,7 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
   const faqTitle = isAr ? 'الأسئلة الشائعة' : isFr ? 'Foire Aux Questions (FAQ)' : isRu ? 'Часто задаваемые вопросы (FAQ)' : 'Frequently Asked Questions (FAQs)';
 
   return `
-  <div class="min-h-screen flex flex-col bg-white">
+  <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
     <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
         <div class="flex items-center gap-3 shrink-0">
@@ -2189,7 +2189,7 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
         </div>
       </div>
     </div>
-    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg">
+    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg w-full max-w-full overflow-x-hidden">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16 sm:h-20">
           <a href="${prefix || '/'}" class="flex items-center gap-2 sm:gap-2.5">
@@ -2204,7 +2204,7 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
         </div>
       </div>
     </header>
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
       <article class="bg-white min-h-screen">
         <header class="bg-slate-50/80 border-b border-slate-200/90 py-8 lg:py-10 text-start">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2266,7 +2266,8 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
 
                 ${sec.hospitalTable && sec.hospitalTable.length > 0 ? `
                   <div class="my-6 overflow-hidden rounded-xl border border-slate-200">
-                    <table class="w-full text-start border-collapse text-xs sm:text-sm">
+                      <div class="w-full overflow-x-auto">
+                      <table class="w-full text-start border-collapse text-xs sm:text-sm">
                       <thead>
                         <tr class="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
                           <th class="py-2.5 px-3 text-start">Hospital Name</th>
@@ -2289,11 +2290,13 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
                       </tbody>
                     </table>
                   </div>
+                    </div>
                 ` : ''}
 
                 ${sec.costTable && sec.costTable.length > 0 ? `
                   <div class="my-6 overflow-hidden rounded-xl border border-slate-200">
-                    <table class="w-full text-start border-collapse text-xs sm:text-sm">
+                      <div class="w-full overflow-x-auto">
+                      <table class="w-full text-start border-collapse text-xs sm:text-sm">
                       <thead>
                         <tr class="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
                           <th class="py-2.5 px-3 text-start">Procedure</th>
@@ -2314,6 +2317,7 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
                       </tbody>
                     </table>
                   </div>
+                    </div>
                 ` : ''}
 
                 ${sec.visaTable && sec.visaTable.length > 0 ? `
@@ -2535,13 +2539,13 @@ function renderHtml(templateHtml: string, meta: PageMetadata): string {
 
   if (cleanRoutePrefix === '/') {
     const criticalHtml = getCriticalHomeHtml(lang as 'en' | 'ar' | 'fr' | 'ru');
-    html = html.replace('<div id="root"></div>', `<div id="root">${criticalHtml}</div>`);
+    html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${criticalHtml}</div>`);
   } else if (cleanRoutePrefix === '/about') {
     const criticalAboutHtml = getCriticalAboutHtml(lang as 'en' | 'ar' | 'fr' | 'ru');
-    html = html.replace('<div id="root"></div>', `<div id="root">${criticalAboutHtml}</div>`);
+    html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${criticalAboutHtml}</div>`);
   } else if (cleanRoutePrefix === '/contact') {
     const criticalContactHtml = getCriticalContactHtml(lang as 'en' | 'ar' | 'fr' | 'ru');
-    html = html.replace('<div id="root"></div>', `<div id="root">${criticalContactHtml}</div>`);
+    html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${criticalContactHtml}</div>`);
   } else if (cleanRoutePrefix === '/doctors') {
     const bLabel = lang === 'ar' ? 'الأطباء' : lang === 'fr' ? 'Médecins' : lang === 'ru' ? 'Врачи' : 'Doctors';
     const bBadge = lang === 'ar' ? 'نخبة من كبار الأطباء الجراحين' : lang === 'fr' ? 'Médecins experts vérifiés' : lang === 'ru' ? 'Ведущие врачи и профессора' : 'Verified Medical Leaders';
@@ -2562,7 +2566,7 @@ function renderHtml(templateHtml: string, meta: PageMetadata): string {
     injectEarlyPreload(`<link rel="preload" as="image" href="/images/doctors/dr-anant-kumar.webp" type="image/webp" fetchpriority="high" />`);
     const doctorsExtra = getDoctorsExtraHtml(lang as 'en' | 'ar' | 'fr' | 'ru');
     const criticalDoctorsHtml = getCriticalPageHeaderHtml(lang as 'en' | 'ar' | 'fr' | 'ru', bLabel, bBadge, bTitle, bDesc, doctorsExtra);
-    html = html.replace('<div id="root"></div>', `<div id="root">${criticalDoctorsHtml}</div>`);
+    html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${criticalDoctorsHtml}</div>`);
   } else if (cleanRoutePrefix === '/hospitals') {
     const bLabel = lang === 'ar' ? 'المستشفيات' : lang === 'fr' ? 'Hôpitaux' : lang === 'ru' ? 'Клиники' : 'Hospitals';
     const bBadge = lang === 'ar' ? 'مستشفيات معتمدة دولياً' : lang === 'fr' ? 'Hôpitaux accrédités JCI & NABH' : lang === 'ru' ? 'Аккредитованные клиники JCI' : 'JCI & NABH Accredited Centers';
@@ -2583,20 +2587,20 @@ function renderHtml(templateHtml: string, meta: PageMetadata): string {
     injectEarlyPreload(`<link rel="preload" as="image" href="/images/hospitals/sanar-international-hospital.webp" type="image/webp" fetchpriority="high" />`);
     const hospitalsExtra = getHospitalsExtraHtml(lang as 'en' | 'ar' | 'fr' | 'ru');
     const criticalHospitalsHtml = getCriticalPageHeaderHtml(lang as 'en' | 'ar' | 'fr' | 'ru', bLabel, bBadge, bTitle, bDesc, hospitalsExtra);
-    html = html.replace('<div id="root"></div>', `<div id="root">${criticalHospitalsHtml}</div>`);
+    html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${criticalHospitalsHtml}</div>`);
   } else if (cleanRoutePrefix === '/blog') {
     const criticalBlogsHtml = getCriticalBlogsHtml(lang as 'en' | 'ar' | 'fr' | 'ru');
-    html = html.replace('<div id="root"></div>', `<div id="root">${criticalBlogsHtml}</div>`);
+    html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${criticalBlogsHtml}</div>`);
   } else if (cleanRoutePrefix === '/treatments') {
     const criticalTreatmentsHtml = getCriticalTreatmentsHtml(lang as 'en' | 'ar' | 'fr' | 'ru');
-    html = html.replace('<div id="root"></div>', `<div id="root">${criticalTreatmentsHtml}</div>`);
+    html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${criticalTreatmentsHtml}</div>`);
   } else if (cleanRoutePrefix.startsWith('/treatments/')) {
     const slug = cleanRoutePrefix.replace('/treatments/', '');
     const treat = treatmentsData.find(t => t.slug === slug);
     if (treat) {
       injectEarlyPreload(`<link rel="preload" as="image" href="${treat.image}" type="image/webp" fetchpriority="high" />`);
       const criticalHtml = getCriticalTreatmentDetailsHtml(treat, lang as 'en' | 'ar' | 'fr' | 'ru');
-      html = html.replace('<div id="root"></div>', `<div id="root">${criticalHtml}</div>`);
+      html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${criticalHtml}</div>`);
     }
   } else if (cleanRoutePrefix.startsWith('/doctors/')) {
     const slug = cleanRoutePrefix.replace('/doctors/', '');
@@ -2604,7 +2608,7 @@ function renderHtml(templateHtml: string, meta: PageMetadata): string {
     if (doc) {
       injectEarlyPreload(`<link rel="preload" as="image" href="${doc.image}" type="image/webp" fetchpriority="high" />`);
       const criticalHtml = getCriticalDoctorDetailsHtml(doc, lang as 'en' | 'ar' | 'fr' | 'ru');
-      html = html.replace('<div id="root"></div>', `<div id="root">${criticalHtml}</div>`);
+      html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${criticalHtml}</div>`);
     }
   } else if (cleanRoutePrefix.startsWith('/hospitals/')) {
     const slug = cleanRoutePrefix.replace('/hospitals/', '');
@@ -2612,7 +2616,7 @@ function renderHtml(templateHtml: string, meta: PageMetadata): string {
     if (hosp) {
       injectEarlyPreload(`<link rel="preload" as="image" href="${hosp.image}" type="image/webp" fetchpriority="high" />`);
       const criticalHtml = getCriticalHospitalDetailsHtml(hosp, lang as 'en' | 'ar' | 'fr' | 'ru');
-      html = html.replace('<div id="root"></div>', `<div id="root">${criticalHtml}</div>`);
+      html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${criticalHtml}</div>`);
     }
   } else if (cleanRoutePrefix.startsWith('/blog/')) {
     const slug = cleanRoutePrefix.replace('/blog/', '');
@@ -2620,11 +2624,11 @@ function renderHtml(templateHtml: string, meta: PageMetadata): string {
     if (blog) {
       injectEarlyPreload(`<link rel="preload" as="image" href="${blog.coverImage}" type="image/webp" fetchpriority="high" />`);
       const criticalHtml = getCriticalBlogDetailsHtml(blog, lang as 'en' | 'ar' | 'fr' | 'ru');
-      html = html.replace('<div id="root"></div>', `<div id="root">${criticalHtml}</div>`);
+      html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${criticalHtml}</div>`);
     }
   } else if (cleanRoutePrefix === '/medical-disclaimer') {
     const criticalHtml = getCriticalMedicalDisclaimerHtml(lang as 'en' | 'ar' | 'fr' | 'ru');
-    html = html.replace('<div id="root"></div>', `<div id="root">${criticalHtml}</div>`);
+    html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${criticalHtml}</div>`);
   }
 
   return html;

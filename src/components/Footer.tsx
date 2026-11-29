@@ -45,9 +45,9 @@ const getFooterHospitalName = (name: string, lang: string) => FOOTER_HOSPITALS[n
 export const Footer: React.FC = () => {
   const { t, localizeUrl, currentLang, isRTL } = useLanguage();
   return (
-    <footer className="bg-[#061B18] text-slate-300 border-t border-teal-950 content-auto">
+    <footer className="bg-[#061B18] text-slate-300 border-t border-teal-950 content-auto w-full max-w-full overflow-x-hidden">
       {/* Top Pre-Footer Banner */}
-      <div className="bg-[#0a2c26] border-b border-teal-900/60 py-8 px-4 sm:px-6 lg:px-8">
+      <div className="bg-[#0a2c26] border-b border-teal-900/60 py-8 px-4 sm:px-6 lg:px-8 w-full max-w-full overflow-x-hidden">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center md:text-left">
             <h3 className="text-lg sm:text-xl font-bold text-white flex items-center justify-center md:justify-start gap-2">
@@ -104,7 +104,7 @@ export const Footer: React.FC = () => {
                   href="https://maps.google.com/?q=28.6139,77.2090"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-teal-400 transition-colors"
+                  className="hover:text-teal-400 transition-colors break-words"
                 >
                   New Delhi, Delhi NCR, India (Level 4, Jasola District Centre, Shaheen Bagh, 110001)
                 </a>
@@ -116,9 +116,9 @@ export const Footer: React.FC = () => {
                   <bdi dir="ltr">+91 96485 78320</bdi>
                 </a>
               </div>
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2.5 flex-wrap">
                 <Mail className="w-4 h-4 text-teal-400 shrink-0" />
-                <span>Email: <a href="mailto:info@nadwahealthcare.com" className="hover:text-teal-400 transition-colors">info@nadwahealthcare.com</a></span>
+                <span className="break-all">Email: <a href="mailto:info@nadwahealthcare.com" className="hover:text-teal-400 transition-colors break-all">info@nadwahealthcare.com</a></span>
               </div>
             </div>
 
