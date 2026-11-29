@@ -132,7 +132,7 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
       </div>
     </header>
 
-    <main class="flex-grow">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
       <!-- 1. Hero Section -->
       <section class="relative overflow-hidden bg-white pt-8 pb-16 lg:pt-14 lg:pb-24 bg-medical-dots">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -474,6 +474,168 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
   </div>`;
 }
 
+function getCriticalBlogsHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
+  const isAr = lang === 'ar';
+  const isFr = lang === 'fr';
+  const isRu = lang === 'ru';
+  const prefix = isAr ? '/ar' : isFr ? '/fr' : isRu ? '/ru' : '';
+
+  const deskTitle = isAr ? 'مكتب السياحة العلاجية' : isFr ? 'Bureau tourisme médical' : isRu ? 'Международный отдел' : 'Medical Tourism Desk';
+  const emergencyText = isAr ? 'مكتب الطوارئ 24/7: <bdi dir="ltr">+91 96485 78320</bdi>' : isFr ? 'Urgences 24/7 : +91 96485 78320' : isRu ? 'Экстренно 24/7: +91 96485 78320' : 'Emergency 24/7: +91 96485 78320';
+  const ctaConsult = isAr ? 'استشارة مجانية' : isFr ? 'Consultation' : isRu ? 'Консультация' : 'Get Free Consultation';
+  const breadcrumbHome = isAr ? 'الرئيسية' : isFr ? 'Accueil' : isRu ? 'Главная' : 'Home';
+  const breadcrumbBlogs = isAr ? 'الأدلة الطبية والمقالات' : isFr ? 'Guides médicaux et articles' : isRu ? 'Медицинские гиды и статьи' : 'Medical Travel Guides & Blogs';
+  const bBadge = isAr ? 'مركز المعرفة للمرضى الدوليين' : isFr ? 'Centre d\'information patients internationaux' : isRu ? 'Информационный центр для иностранных пациентов' : 'International Patient Knowledge Hub';
+  const bTitle = isAr
+    ? `أدلة العلاج، مقارنات التكلفة والسياحة الطبية في <span class="text-teal-400">الهند</span>`
+    : isFr
+    ? `Guides de soins, estimations des coûts et tourisme médical en <span class="text-teal-400">Inde</span>`
+    : isRu
+    ? `Медицинские гиды, сравнение стоимости и лечение в <span class="text-teal-400">Индии</span>`
+    : `Treatment Guides, Cost Breakdowns & Medical Travel in <span class="text-teal-400">India</span>`;
+  const bDesc = isAr
+    ? 'أدلة إكلينيكية موثقة ومراجعة طبياً للمرضى القادمين من دول الخليج وروسيا وآسيا الوسطى إلى دلهي إن سي آر.'
+    : isFr
+    ? 'Guides cliniques revus médicalement pour les patients internationaux se rendant à Delhi NCR.'
+    : isRu
+    ? 'Клинические обзоры и проверенная медицинская информация для пациентов, приезжающих в Дели NCR.'
+    : 'Researched and medically reviewed clinical guides for patients traveling from the UAE, Saudi Arabia, Oman, Qatar, Kuwait, Russia, Uzbekistan and worldwide to Delhi NCR.';
+
+  const renderedCards = blogsData.map((blog, idx) => {
+    const loc = getLocalizedBlog(blog, lang);
+    return `
+    <article class="bg-white rounded-3xl border border-slate-200/90 shadow-xs hover:shadow-xl hover:border-teal-400 transition-all duration-300 flex flex-col overflow-hidden group">
+      <div class="relative h-48 sm:h-52 overflow-hidden bg-slate-100 aspect-[16/9]">
+        <img
+          src="${blog.coverImage}"
+          alt="${loc.h1Title}"
+          width="600"
+          height="338"
+          loading="${idx < 3 ? 'eager' : 'lazy'}"
+          ${idx < 3 ? 'fetchpriority="high"' : ''}
+          decoding="${idx < 3 ? 'sync' : 'async'}"
+          style="aspect-ratio: 16 / 9;"
+          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 aspect-[16/9]"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+        <div class="absolute top-3 inset-x-3 flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-teal-700 text-white shadow-sm">${loc.category}</span>
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-black/60 text-white backdrop-blur-xs">${loc.badge}</span>
+        </div>
+        <div class="absolute bottom-3 left-3 flex items-center gap-2 text-white text-[11px] font-medium">
+          <span>${loc.readingTime}</span>
+          <span>•</span>
+          <span>${blog.publishDate}</span>
+        </div>
+      </div>
+      <div class="p-6 flex-1 flex flex-col justify-between text-start">
+        <div>
+          <div class="inline-block px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-800 text-[10px] font-bold tracking-wide uppercase border border-teal-200/80 mb-2.5">
+            ${blog.primaryKeyword}
+          </div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-teal-700 transition-colors line-clamp-2 leading-snug">
+            <a href="${prefix}/blog/${blog.slug}">${loc.h1Title}</a>
+          </h2>
+          <p class="mt-2.5 text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
+            ${blog.summary}
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+          <a href="${prefix}/blog/${blog.slug}" class="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 hover:text-teal-800 transition-colors">
+            <span>${isAr ? 'قراءة الدليل' : isFr ? 'Lire le guide' : isRu ? 'Читать гид' : 'Read Full Clinical Guide'}</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </a>
+          <a href="${prefix}/contact" class="text-[11px] font-bold text-slate-700 hover:text-teal-800 bg-slate-100 hover:bg-slate-200 px-3 py-1 rounded-full cursor-pointer transition-colors">
+            ${isAr ? 'طلب التكلفة' : isFr ? 'Estimation' : isRu ? 'Расчет стоимости' : 'Get Cost Quote'}
+          </a>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+
+  return `
+  <div class="min-h-screen flex flex-col bg-white">
+    <!-- Top Micro Bar -->
+    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
+      <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
+        <div class="flex items-center gap-3 shrink-0">
+          <span class="inline-flex items-center gap-1.5 text-teal-300 font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            ${deskTitle}
+          </span>
+          <span class="hidden md:inline text-slate-400">|</span>
+          <a href="tel:+919648578320" class="hover:text-teal-300 transition-colors">${emergencyText}</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 sm:h-20">
+          <a href="${prefix || '/'}" class="flex items-center gap-2 sm:gap-2.5">
+            <span class="px-2 py-0.5 rounded-md bg-teal-500/20 text-teal-300 border border-teal-500/30 font-black text-xs">NHC</span>
+            <span class="text-base sm:text-xl font-black text-white tracking-tight">Nadwa <span class="text-teal-400">Healthcare</span></span>
+          </a>
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <a href="${prefix}/contact" class="px-3.5 py-1.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors">
+              ${ctaConsult}
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
+      <div class="bg-white min-h-screen">
+        <header class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60 relative overflow-hidden">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-start">
+            <nav aria-label="Breadcrumb" class="py-3 text-xs md:text-sm text-slate-300">
+              <ol class="flex items-center flex-wrap gap-1.5">
+                <li><a href="${prefix || '/'}" class="text-slate-300 hover:text-teal-300 font-medium">${breadcrumbHome}</a></li>
+                <li><span class="text-slate-400">/</span></li>
+                <li><span class="font-semibold text-white" aria-current="page">${breadcrumbBlogs}</span></li>
+              </ol>
+            </nav>
+            <div class="mt-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-500/20 text-teal-300 border border-teal-500/30 mb-3">
+                ${bBadge}
+              </span>
+              <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                ${bTitle}
+              </h1>
+              <p class="mt-2 text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+                ${bDesc}
+              </p>
+            </div>
+          </div>
+        </header>
+
+        <section class="py-12 lg:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              ${renderedCards}
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Semantic Footer -->
+    <footer class="bg-[#051714] text-slate-300 py-12 border-t border-teal-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-900/40 border border-teal-500/30 text-teal-300 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Serving International Patients Worldwide</span>
+        </div>
+        <p class="font-semibold text-slate-200">Nadwa Healthcare (NHC) • Official International Patient Coordination Desk</p>
+        <p class="text-slate-400"><a href="https://maps.google.com/?q=28.6139,77.2090" target="_blank" rel="noopener noreferrer" class="hover:text-teal-300 transition-colors">New Delhi, Delhi NCR, India</a> • 24/7 Helpline: +91 96485 78320 • info@nadwahealthcare.com</p>
+        <p class="text-slate-400 text-[11px]">Independent medical tourism facilitation. Hospital opinions, visa invitation letters, and quotation services provided at zero service fees.</p>
+      </div>
+    </footer>
+  </div>`;
+}
+
 function getCriticalTreatmentsHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
   const isAr = lang === 'ar';
   const isFr = lang === 'fr';
@@ -543,7 +705,7 @@ function getCriticalTreatmentsHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
       </div>
     </header>
 
-    <main class="flex-grow">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
       <!-- Header Banner -->
       <section class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -742,7 +904,7 @@ function getCriticalAboutHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
         </div>
       </div>
     </header>
-    <main class="flex-grow">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
       <div class="bg-white min-h-screen">
         <section class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -863,7 +1025,7 @@ function getCriticalContactHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
       </div>
     </header>
 
-    <main class="flex-grow">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
       <!-- Header Banner -->
       <header class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1112,7 +1274,7 @@ function getCriticalMedicalDisclaimerHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): stri
         </div>
       </div>
     </header>
-    <main class="flex-grow">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
       <div class="bg-white min-h-screen">
         <header class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
           <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1507,7 +1669,7 @@ function getCriticalPageHeaderHtml(
         </div>
       </div>
     </header>
-    <main class="flex-grow">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
       <div class="bg-white min-h-screen">
         <section class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1588,7 +1750,7 @@ function getCriticalTreatmentDetailsHtml(treat: any, lang: 'en' | 'ar' | 'fr' | 
         </div>
       </div>
     </header>
-    <main class="flex-grow">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
       <div class="bg-white min-h-screen">
         <section class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1702,7 +1864,7 @@ function getCriticalDoctorDetailsHtml(doc: any, lang: 'en' | 'ar' | 'fr' | 'ru')
         </div>
       </div>
     </header>
-    <main class="flex-grow">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
       <div class="bg-white min-h-screen">
         <section class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1908,7 +2070,7 @@ function getCriticalHospitalDetailsHtml(hosp: any, lang: 'en' | 'ar' | 'fr' | 'r
         </div>
       </div>
     </header>
-    <main class="flex-grow">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
       <div class="bg-white min-h-screen">
         <section class="bg-[#08221E] text-white py-10 lg:py-14 bg-dark-dots border-b border-teal-900/60">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2042,7 +2204,7 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
         </div>
       </div>
     </header>
-    <main class="flex-grow">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none">
       <article class="bg-white min-h-screen">
         <header class="bg-slate-50/80 border-b border-slate-200/90 py-8 lg:py-10 text-start">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2391,6 +2553,9 @@ function renderHtml(templateHtml: string, meta: PageMetadata): string {
     const hospitalsExtra = getHospitalsExtraHtml(lang as 'en' | 'ar' | 'fr' | 'ru');
     const criticalHospitalsHtml = getCriticalPageHeaderHtml(lang as 'en' | 'ar' | 'fr' | 'ru', bLabel, bBadge, bTitle, bDesc, hospitalsExtra);
     html = html.replace('<div id="root"></div>', `<div id="root">${criticalHospitalsHtml}</div>`);
+  } else if (cleanRoutePrefix === '/blog') {
+    const criticalBlogsHtml = getCriticalBlogsHtml(lang as 'en' | 'ar' | 'fr' | 'ru');
+    html = html.replace('<div id="root"></div>', `<div id="root">${criticalBlogsHtml}</div>`);
   } else if (cleanRoutePrefix === '/treatments') {
     const criticalTreatmentsHtml = getCriticalTreatmentsHtml(lang as 'en' | 'ar' | 'fr' | 'ru');
     html = html.replace('<div id="root"></div>', `<div id="root">${criticalTreatmentsHtml}</div>`);
@@ -2482,7 +2647,7 @@ export function prerenderSSGPlugin(): Plugin {
         {
           route: '/blog',
           title: 'Medical Tourism and Surgery Cost Guides | Nadwa',
-          description: 'Authoritative guides on medical tourism in India, surgery cost comparisons, medical visa application steps, and patient recovery journeys for international medical travelers.',
+          description: 'Explore 2026 medical travel guides for international patients. Compare heart, cancer, orthopedic & transplant costs in India with free visa support.',
           canonicalUrl: 'https://www.nadwahealthcare.com/blog'
         },
         {

@@ -67,7 +67,7 @@ export const Blogs: React.FC<BlogsProps> = ({ onOpenConsultation }) => {
     <>
       <SEOHead
         title={t("blogsPage.metaTitle", "Medical Travel Guides & Treatment Costs in India | Nadwa Healthcare Blogs")}
-        description={t("blogsPage.metaDesc", "Explore in-depth 2026 medical guides for international patients. Compare heart surgery, cancer treatment, knee replacement, and transplant costs in India with free visa support.")}
+        description={t("blogsPage.metaDesc", "Explore 2026 medical travel guides for international patients. Compare heart, cancer, orthopedic & transplant costs in India with free visa support.")}
         canonicalUrl={canonicalUrl}
       />
 
@@ -216,9 +216,9 @@ export const Blogs: React.FC<BlogsProps> = ({ onOpenConsultation }) => {
                     {/* Card Content */}
                     <div className="p-6 flex-1 flex flex-col justify-between text-start">
                       <div>
-                        {/* Primary SEO Keyword Badge */}
+                        {/* Topic Tag Badge */}
                         <div className="inline-block px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-800 text-[10px] font-bold tracking-wide uppercase border border-teal-200/80 mb-2.5">
-                          {t("blogsPage.keywordLabel", "Keyword:")} {blog.primaryKeyword}
+                          {blog.primaryKeyword}
                         </div>
 
                         <h2 className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-teal-700 transition-colors line-clamp-2 leading-snug">

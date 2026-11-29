@@ -105,11 +105,19 @@ export const App: React.FC = () => {
       <LanguageProvider>
         <ScrollToTop />
         <div className="flex flex-col min-h-screen bg-white text-slate-800 font-sans selection:bg-teal-700 selection:text-white">
+          {/* Accessibility Skip Link */}
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-slate-900 focus:text-white focus:rounded-md"
+          >
+            Skip to main content
+          </a>
+
           {/* Navigation Bar */}
           <Navbar onOpenConsultation={() => handleOpenConsultation()} />
 
           {/* Dynamic Route Pages with Suspense */}
-          <main className="flex-grow">
+          <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none">
             <Suspense fallback={<PageLoader />}>
               <AppShell onOpenConsultation={handleOpenConsultation} />
             </Suspense>

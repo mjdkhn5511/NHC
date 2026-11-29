@@ -530,7 +530,7 @@ export const treatmentsData: TreatmentItem[] = [
     title: "General and Laparoscopic Surgery",
     shortDesc: "Minimally invasive laparoscopic and robotic abdominal surgeries for hernias, gallstones, appendicitis, and bariatric weight loss.",
     badge: "Keyhole Surgery",
-    image: "https://images.unsplash.com/photo-1579684453423-f84349ef60b0?auto=format&fit=crop&w=900&q=80",
+    image: "/images/general-laparoscopic-surgery.webp",
     overview: "Advanced laparoscopic and robotic surgical divisions excel in performing complex abdominal wall reconstructions, single-incision laparoscopic surgeries (SILS), and metabolic bariatric interventions with minimal scarring.",
     conditionsTreated: [
       "Symptomatic Gallstones & Cholecystitis",

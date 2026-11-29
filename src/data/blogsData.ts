@@ -723,7 +723,7 @@ export const blogsData: BlogPost[] = [
     readingTime: "6 min read",
     publishDate: "October 2026",
     author: "Nadwa Healthcare Clinical Coordination Desk",
-    coverImage: "https://images.unsplash.com/photo-1579684453423-f84349ef60b0?auto=format&fit=crop&w=900&q=80",
+    coverImage: "/images/general-laparoscopic-surgery.webp",
     targetCountries: ["UAE", "Saudi Arabia", "Oman", "Kuwait", "Uzbekistan", "Russia"],
     summary: "Solve common abdominal conditions with scarless laparoscopic techniques in Delhi NCR, featuring 24 to 48 hour hospital stays and rapid return to everyday activities.",
     medicalTerms: [
@@ -1190,7 +1190,7 @@ export const blogsData: BlogPost[] = [
     treatmentId: "general-surgery",
     badge: "Hospital Comparison Guide",
     readingTime: "8 min read",
-    publishDate: "2026-11-21",
+    publishDate: "November 2026",
     author: "Nadwa Healthcare Clinical Advisory Board",
     coverImage: "/images/delhi-hospitals-guide.webp",
     targetCountries: ["UAE", "Saudi Arabia", "Oman", "Qatar", "Kuwait", "Uzbekistan", "Russia"],
