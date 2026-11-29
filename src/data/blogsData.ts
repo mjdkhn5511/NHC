@@ -23,6 +23,13 @@ export interface BlogHospitalRow {
   distanceAirport: string;
 }
 
+export interface BlogVisaRow {
+  category: string;
+  bestFor: string;
+  validity: string;
+  processingTime: string;
+}
+
 export interface BlogSection {
   h2: string;
   h3List?: {
@@ -35,6 +42,7 @@ export interface BlogSection {
   callout?: string;
   costTable?: BlogCostRow[];
   hospitalTable?: BlogHospitalRow[];
+  visaTable?: BlogVisaRow[];
 }
 
 export interface BlogPost {
@@ -61,6 +69,159 @@ export interface BlogPost {
 }
 
 export const blogsData: BlogPost[] = [
+  // 0. Indian Medical Visa Guide (Featured 2026 Clinical Travel Guide)
+  {
+    id: "indian-medical-visa-guide-documents-invitation-letter",
+    slug: "indian-medical-visa-guide-documents-invitation-letter",
+    h1Title: "How to Get an Indian Medical Visa in 2026: Complete Step-by-Step Guide, Documents & Free Invitation Letter",
+    primaryKeyword: "indian medical visa guide",
+    secondaryKeywords: [
+      "medical visa for india",
+      "indian e-medical visa online",
+      "hospital visa invitation letter india",
+      "medical attendant visa med-x india",
+      "medical visa documents checklist india",
+      "urgent medical visa india",
+      "frro registration medical visa india",
+      "free visa invitation letter delhi ncr"
+    ],
+    searchIntent: "Commercial Investigation & Informational — International patients from UAE, Saudi Arabia, Oman, Qatar, Kuwait, Yemen, Iraq, Uzbekistan, Russia, Sudan seeking medical treatment in India.",
+    metaTitle: "Indian Medical Visa Guide 2026: Steps & Documents",
+    metaDescription: "Complete 2026 guide to applying for an Indian Medical Visa (e-Medical Visa & Regular Visa). Check required documents, fees, processing time & free hospital invitation letters.",
+    category: "Medical Travel & Visa",
+    treatmentId: "services",
+    badge: "Indian Medical Visa Guide",
+    readingTime: "8 min read",
+    publishDate: "November 2026",
+    author: "Nadwa Healthcare International Patient Coordination Desk",
+    coverImage: "/images/medical-visa-guide.webp",
+    targetCountries: [
+      "UAE",
+      "Saudi Arabia",
+      "Oman",
+      "Qatar",
+      "Kuwait",
+      "Yemen",
+      "Iraq",
+      "Uzbekistan",
+      "Russia",
+      "Sudan"
+    ],
+    summary: "Traveling abroad for surgery or specialized medical treatment requires clear, reliable documentation. Learn how international patients secure an Indian Medical Visa (MED) and Medical Attendant Visa (MED-X), prepare mandatory documents, and obtain a 100% free official hospital Visa Invitation Letter (VIL) through Nadwa Healthcare.",
+    medicalTerms: [
+      {
+        term: "Visa Invitation Letter (VIL)",
+        simpleExplanation: "An official letter issued on hospital letterhead by an accredited Indian hospital stating the patient's identity, diagnosis, and recommended treatment plan, legally required by Indian immigration authorities for medical visa approval."
+      },
+      {
+        term: "Medical Attendant Visa (MED-X)",
+        simpleExplanation: "A specialized visa category granted to up to two family members or close relatives accompanying the primary patient to provide personal care and emotional support throughout their treatment in India."
+      },
+      {
+        term: "e-FRRO (Foreigners Regional Registration Office)",
+        simpleExplanation: "The Government of India's official digital portal for foreign visitors to register their arrival (if required) and process visa extensions online without visiting a physical police or immigration station."
+      }
+    ],
+    sections: [
+      {
+        h2: "1. Types of Indian Medical Visas: Which One Should You Apply For?",
+        paragraphs: [
+          "Traveling abroad for surgery or specialized medical treatment requires clear, reliable documentation. Every year, hundreds of thousands of international patients from the UAE, Saudi Arabia, Oman, Qatar, Kuwait, Yemen, Iraq, Uzbekistan, Russia, Sudan, and across the globe travel to Delhi NCR, India for world-class cardiac care, oncology, organ transplants, and orthopedic procedures.",
+          "The most important administrative step before booking your flight is securing an Indian Medical Visa (MED)—and up to two Medical Attendant Visas (MED-X) for family members traveling with you. This 2026 clinical travel guide explains the exact visa types, mandatory documents, processing timelines, and how Nadwa Healthcare (NHC) arranges an official hospital Visa Invitation Letter (VIL) completely free of charge. The Government of India offers two primary pathways for international patients seeking medical treatment in accredited Indian hospitals:"
+        ],
+        visaTable: [
+          {
+            category: "e-Medical Visa (Online)",
+            bestFor: "Planned surgeries, diagnostic evaluations, IVF, dental & orthopedic care (for citizens of 160+ eligible countries)",
+            validity: "60 days from arrival; Triple Entry allowed",
+            processingTime: "3 to 5 working days online"
+          },
+          {
+            category: "Regular Paper Medical Visa",
+            bestFor: "Organ transplants (liver/kidney), long-term cancer therapy (chemotherapy/BMT), or nationalities requiring embassy submission",
+            validity: "Up to 1 year (extendable in India via FRRO); Multiple Entry",
+            processingTime: "5 to 10 working days via Indian Embassy / VFS"
+          },
+          {
+            category: "Medical Attendant Visa (MED-X)",
+            bestFor: "Spouse, parent, child, or blood relative accompanying the primary patient (maximum 2 attendants per patient)",
+            validity: "Co-terminus with the primary patient's Medical Visa",
+            processingTime: "Applied alongside the patient's visa"
+          }
+        ],
+        callout: "Important Rule: Never travel to India for major surgery on a Tourist Visa. Indian JCI and NABH-accredited hospitals are legally required to verify an active Medical Visa (MED) before performing surgical admissions or organ transplant registrations."
+      },
+      {
+        h2: "2. Mandatory Documents Checklist for an Indian Medical Visa",
+        paragraphs: [
+          "To avoid application delays or rejections at the Indian Embassy or e-Visa portal, keep clear digital scans of the following documents ready before beginning your application:"
+        ],
+        bulletPoints: [
+          "Valid Passport: Must have at least 6 months of remaining validity from your planned date of arrival in India and at least 2 blank pages for immigration stamps.",
+          "Recent Passport-Size Photograph: White background, front-facing, without glasses or shadows (JPEG format for e-Visa).",
+          "Medical Reports from Home Country: Recent diagnostic scans (MRI, CT, PET-CT), blood work, biopsy reports, or a doctor's referral note confirming the medical condition.",
+          "Official Hospital Visa Invitation Letter (VIL): A formal letter issued on the letterhead of a recognized Indian hospital (such as Medanta, Apollo, Fortis, or Max) stating the patient's name, passport number, diagnosis, recommended treatment plan, and treating specialist.",
+          "Financial Proof / Bank Statement: Recent bank statement or sponsorship letter confirming sufficient funds for treatment and stay in India.",
+          "Attendant Relationship Proof (If applying for MED-X): Marriage certificate, birth certificate, or passport page showing the family relationship between the patient and attendant."
+        ]
+      },
+      {
+        h2: "3. Step-by-Step Process: How to Apply for Your Medical Visa",
+        paragraphs: [
+          "Securing your visa and preparing for clinical travel to Delhi NCR is straightforward when guided by our experienced medical coordination desk. Follow these four proven steps:"
+        ],
+        h3List: [
+          {
+            h3: "Step 1: Share Your Medical Reports for Free Doctor Evaluation",
+            paragraphs: [
+              "Send your recent diagnostic reports and passport copy to Nadwa Healthcare's International Desk. Within 24 to 48 hours, senior specialists from Delhi NCR's leading NABH and JCI-accredited hospitals review your case and share a formal treatment plan along with an itemized cost estimate."
+            ]
+          },
+          {
+            h3: "Step 2: Receive Your Free Hospital Visa Invitation Letter (VIL)",
+            paragraphs: [
+              "Once you select your preferred hospital and doctor, Nadwa Healthcare coordinates directly with the hospital's International Patient Department to issue your official Visa Invitation Letter (VIL)—with zero service fee. A copy is sent to you and directly transmitted to the Indian Embassy or Consulate in your country if required."
+            ]
+          },
+          {
+            h3: "Step 3: Submit Your Online Visa Application",
+            paragraphs: [
+              "For e-Medical Visa: Apply exclusively through the official Government of India portal (indianvisaonline.gov.in/evisa), upload your passport bio-page, photo, and hospital invitation letter, and pay the government visa fee online.",
+              "For Regular Medical Visa: Complete the online regular visa form, print the application, and submit it with your original passport and VIL at the nearest Indian Embassy, High Commission, or authorized VFS Global center."
+            ]
+          },
+          {
+            h3: "Step 4: Flight Booking, Airport Pickup & FRRO Registration",
+            paragraphs: [
+              "Once your visa is approved, share your flight itinerary with our coordination team. Upon arrival in New Delhi, our representative arranges complimentary airport pickup, hotel/guest house accommodation near the hospital, and FRRO (Foreigners Regional Registration Office) registration assistance within 14 days of arrival if required by your visa stamp."
+            ]
+          }
+        ]
+      },
+      {
+        h2: "4. Need a Free Visa Invitation Letter & Treatment Estimate?",
+        paragraphs: [
+          "Do not navigate international medical travel alone. Nadwa Healthcare provides 100% free international patient support—from reviewing medical scans with Delhi NCR's premier surgeons to issuing official hospital invitation letters and arranging airport transfers.",
+          "Send your medical reports and passport copy to Nadwa Healthcare's 24/7 International Patient Desk on WhatsApp (+91 96485 78320) or email (info@nadwahealthcare.com) to receive your specialist opinion and official hospital invitation letter within 24 hours."
+        ],
+        callout: "Zero Facilitation Fees: Nadwa Healthcare never charges patients for doctor opinions, cost estimations, or visa invitation letters. All medical bills are paid directly to the hospital billing desk upon admission."
+      }
+    ],
+    faqs: [
+      {
+        question: "How fast can I get an urgent Medical Visa for India?",
+        answer: "For emergency cardiac, neurosurgical, or oncology cases, Emergency e-Medical Visas can be processed within 24 to 72 hours once the official hospital Visa Invitation Letter is issued."
+      },
+      {
+        question: "Does Nadwa Healthcare charge any fee for the Visa Invitation Letter?",
+        answer: "No. Nadwa Healthcare provides 100% free medical opinions, itemized hospital cost quotes, and official Visa Invitation Letter coordination for international patients. You pay your hospital bills directly to the hospital counter."
+      },
+      {
+        question: "Can I extend my Indian Medical Visa if my recovery takes longer?",
+        answer: "Yes. If your treating doctor recommends extended post-operative recovery, chemotherapy cycles, or rehabilitation in India, your Medical Visa and Attendant Visas can be extended online through the e-FRRO portal using a medical extension certificate issued by your hospital."
+      }
+    ]
+  },
   // 1. Cardiology and Heart Surgery
   {
     id: "cardiology-heart-surgery-india-cost-guide",

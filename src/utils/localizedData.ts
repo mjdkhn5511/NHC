@@ -4457,11 +4457,35 @@ export const BLOG_LOCALIZATIONS: Record<string, Record<string, {
     paragraphs?: string[];
     bulletPoints?: string[];
     costTable?: Array<{ procedure: string; indiaCostUsd: string; westernCostUsd: string; savingsPercentage: string }>;
+    visaTable?: Array<{ category: string; bestFor: string; validity: string; processingTime: string }>;
     callout?: string;
     h3List?: Array<{ h3: string; paragraphs: string[]; bulletPoints?: string[] }>;
   }>;
   faqs?: Array<{ question: string; answer: string }>;
 }>> = {
+  "indian-medical-visa-guide-documents-invitation-letter": {
+    ar: {
+      h1Title: "دليل الحصول على التأشيرة العلاجية للهند 2026: المستندات، الخطوات وخطاب الدعوة المجاني",
+      category: "السياحة العلاجية والتأشيرات",
+      badge: "دليل التأشيرة الطبية للهند",
+      readingTime: "8 دقائق قراءة",
+      summary: "دليل إرشادي شامل للمرضى الدوليين من الإمارات والسعودية والخليج للحصول على التأشيرة الطبية للهند (MED) وتأشيرة المرافق (MED-X)، المستندات المطلوبة، خطوات التقديم، والحصول على خطاب دعوة مستشفى رسمي مجاناً عبر ندوة للرعاية الصحية."
+    },
+    ru: {
+      h1Title: "Как получить медицинскую визу в Индию в 2026 году: пошаговое руководство, документы и приглашение",
+      category: "Медицинский туризм и визы",
+      badge: "Гид по медицинской визе",
+      readingTime: "8 мин чтения",
+      summary: "Полное руководство для иностранных пациентов по оформлению электронной и регулярной медицинской визы в Индию (MED и MED-X), список документов и бесплатное получение официального визового приглашения из клиники."
+    },
+    fr: {
+      h1Title: "Comment obtenir un visa médical pour l'Inde en 2026 : Guide complet, documents et lettre d'invitation gratuite",
+      category: "Tourisme médical & Visas",
+      badge: "Guide Visa Médical Inde",
+      readingTime: "8 min de lecture",
+      summary: "Guide complet pour les patients internationaux souhaitant obtenir un visa médical indien (e-Medical Visa et MED-X), liste des documents requis, démarches et obtention gratuite de la lettre d'invitation hospitalière via Nadwa Healthcare."
+    }
+  },
   "cardiology-heart-surgery-india-cost-guide": {
     ar: {
       h1Title: "جراحة القلب في الهند: التكاليف، أفضل مستشفيات القلب ودليل التعافي للمرضى الدوليين",

@@ -2316,6 +2316,37 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
                   </div>
                 ` : ''}
 
+                ${sec.visaTable && sec.visaTable.length > 0 ? `
+                  <div class="my-6 overflow-hidden rounded-xl border border-slate-200">
+                    <div class="bg-[#08221E] text-white px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between">
+                      <span>Indian Medical Visa Categories (Comparison)</span>
+                      <span class="text-teal-400 text-xs font-semibold">MED & MED-X</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                      <table class="w-full text-start border-collapse text-xs sm:text-sm">
+                        <thead>
+                          <tr class="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
+                            <th class="py-2.5 px-3 text-start">Visa Category</th>
+                            <th class="py-2.5 px-3 text-start">Best For</th>
+                            <th class="py-2.5 px-3 text-start">Validity & Entries</th>
+                            <th class="py-2.5 px-3 text-start text-teal-800">Processing Time</th>
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                          ${sec.visaTable.map((vRow: any) => `
+                            <tr>
+                              <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(vRow.category)}</td>
+                              <td class="py-2.5 px-3 text-slate-700">${escapeHtml(vRow.bestFor)}</td>
+                              <td class="py-2.5 px-3 text-slate-600 font-medium">${escapeHtml(vRow.validity)}</td>
+                              <td class="py-2.5 px-3 font-semibold text-teal-700">${escapeHtml(vRow.processingTime)}</td>
+                            </tr>
+                          `).join('')}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                ` : ''}
+
                 ${sec.bulletPoints && sec.bulletPoints.length > 0 ? `
                   <ul class="mt-4 space-y-2">
                     ${sec.bulletPoints.map((bp: string) => `
@@ -3232,7 +3263,7 @@ export function prerenderSSGPlugin(): Plugin {
             '@context': 'https://schema.org',
             '@graph': [
               {
-                '@type': 'BlogPosting',
+                '@type': ['BlogPosting', 'Article'],
                 'headline': blog.h1Title,
                 'description': blog.metaDescription,
                 'author': {

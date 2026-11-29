@@ -20,6 +20,7 @@ export const Blogs: React.FC<BlogsProps> = ({ onOpenConsultation }) => {
 
   const categories = [
     { key: "All", label: t("blogsPage.categories.all", "All Categories") },
+    { key: "Medical Travel & Visa", label: t("blogsPage.categories.visa", "Medical Travel & Visa") },
     { key: "Cardiology & Heart Surgery", label: t("blogsPage.categories.cardiology", "Cardiology & Heart Surgery") },
     { key: "Cancer & Oncology", label: t("blogsPage.categories.oncology", "Cancer & Oncology") },
     { key: "Orthopedics & Joint Replacement", label: t("blogsPage.categories.orthopedics", "Orthopedics & Joint Replacement") },

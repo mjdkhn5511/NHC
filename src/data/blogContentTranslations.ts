@@ -7,6 +7,351 @@ export interface BlogContentLocalizationItem {
 }
 
 export const BLOG_CONTENT_TRANSLATIONS: Record<string, Record<string, BlogContentLocalizationItem>> = {
+  // 0. Indian Medical Visa Guide
+  "indian-medical-visa-guide-documents-invitation-letter": {
+    ar: {
+      medicalTerms: [
+        {
+          term: "خطاب دعوة المستشفى للتأشيرة (VIL)",
+          simpleExplanation: "وثيقة قانونية رسمية تصدر على الأوراق الرسمية للمستشفى الهندي المعتمد، توضح تشخيص المريض والخطة العلاجية والمدة المتوقعة، وهي مستند إلزامي لإصدار التأشيرة العلاجية."
+        },
+        {
+          term: "تأشيرة المرافق الطبي (MED-X)",
+          simpleExplanation: "تأشيرة مخصصة تمنح لأفراد الأسرة أو الأقارب المرافقين للمريض (بحد أقصى مرافقين اثنين) لتقديم الرعاية والدعم خلال فترة التنويم والتعافي في الهند."
+        },
+        {
+          term: "بوابة e-FRRO الرقمية",
+          simpleExplanation: "البوابة الإلكترونية الرسمية لإدارة الهجرة الهندية لتسجيل الوافدين الأجانب وتمديد التأشيرات العلاجية عبر الإنترنت دون الحاجة لزيارة مكاتب الهجرة."
+        }
+      ],
+      sections: [
+        {
+          h2: "1. أنواع التأشيرات العلاجية للهند: أيهما الأنسب لحالتك؟",
+          paragraphs: [
+            "السفر إلى الخارج لإجراء الجراحات أو الرعاية الطبية المتخصصة يتطلب توثيقاً دقيقاً وموثوقاً. في كل عام، يسافر مئات الآلاف من المرضى الدوليين من الإمارات والسعودية وعمان وقطر والكويت واليمن والعراق وروسيا إلى دلهي الكبرى بالهند لتلقي رعاية متقدمة.",
+            "الخطوة الإدارية الأهم قبل حجز التذاكر هي استخراج التأشيرة الطبية الهندية (MED) وتأشيرة المرافقين (MED-X). توفر الحكومة الهندية مسارين رئيسيين:"
+          ],
+          visaTable: [
+            {
+              category: "التأشيرة العلاجية الإلكترونية (e-Medical Visa)",
+              bestFor: "الجراحات المجدولة، الفحوصات التشخيصية، أطفال الأنابيب، وجراحة العظام (لمواطني أكثر من 160 دولة مؤهلة)",
+              validity: "60 يوماً من تاريخ الوصول؛ دخول ثلاثي (Triple Entry)",
+              processingTime: "من 3 إلى 5 أيام عمل إلكترونياً"
+            },
+            {
+              category: "التأشيرة العلاجية الورقية العادية (Regular Medical Visa)",
+              bestFor: "زراعة الأعضاء (الكبد/الكلى)، برامج علاج الأورام طويلة الأمد، أو الجنسيات التي تتطلب تقديم الطلب عبر السفارة",
+              validity: "حتى سنة واحدة (قابلة للتمديد عبر e-FRRO)؛ دخول متعدد",
+              processingTime: "من 5 إلى 10 أيام عمل عبر السفارة أو مراكز VFS"
+            },
+            {
+              category: "تأشيرة المرافق الطبي (MED-X)",
+              bestFor: "الزوج/الزوجة، الوالدين، الأبناء أو الأقارب من الدرجة الأولى (بحد أقصى مرافقين اثنين لكل مريض)",
+              validity: "مرتبطة بنفس مدة وصلاحية تأشيرة المريض الأساسي",
+              processingTime: "يتم التقديم عليها بالتزامن مع تأشيرة المريض"
+            }
+          ],
+          callout: "قاعدة هامة: لا تسافر إلى الهند لإجراء جراحة كبرى بتأشيرة سياحية. تلتزم المستشفيات المعتمدة قانونياً بالتحقق من التأشيرة العلاجية الرسمية قبل إجراء أي تنويم جراحي أو زراعة أعضاء."
+        },
+        {
+          h2: "2. قائمة المستندات الإلزامية لاستخراج التأشيرة العلاجية للهند",
+          paragraphs: [
+            "لتفادي أي تأخير أو رفض في السفارة الهندية أو بوابة التأشيرة الإلكترونية، يرجى تجهيز المستندات التالية بصيغة رقمية واضحة:"
+          ],
+          bulletPoints: [
+            "جواز سفر ساري المفعول: صلاحية لا تقل عن 6 أشهر من تاريخ الوصول وصفحتان فارغتان على الأقل.",
+            "صورة شخصية حديثة بخلفية بيضاء: واضحة وبدون نظارات أو ظلال (بصيغة JPEG).",
+            "التقارير الطبية من البلد الأم: تقارير الأشعة (MRI, CT)، التحاليل، الخزعات، أو تقرير الطبيب المعالج.",
+            "خطاب دعوة المستشفى الرسمي (VIL): صادر من مستشفى هندي معترف به (مثل ميدانتا، أبولو، فورتيس، أو ماكس) يوضح اسم المريض ورقم الجواز والتشخيص.",
+            "إثبات المقدرة المالية / كشف حساب بنكي: كشف حساب بنكي حديث يثبت كفاية الأموال للعلاج والإقامة.",
+            "إثبات صلة القرابة للمرافق (لتأشيرة MED-X): شهادة ميلاد أو عقد زواج يثبت القرابة."
+          ]
+        },
+        {
+          h2: "3. خطوات التقديم على التأشيرة العلاجية خطوة بخطوة",
+          paragraphs: [
+            "إجراءات ميسرة وواضحة عند التنسيق عبر مكتب المرضى الدوليين في ندوة للرعاية الصحية:"
+          ],
+          h3List: [
+            {
+              h3: "الخطوة 1: إرسال التقارير الطبية لتقييم الأطباء المجاني",
+              paragraphs: [
+                "أرسل تقاريرك وجواز سفرك لفريقنا. خلال 24 إلى 48 ساعة، يقوم كبار الاستشاريين في دلهي بمراجعة الحالة وإرسال الخطة العلاجية وعرض الأسعار."
+              ]
+            },
+            {
+              h3: "الخطوة 2: استلام خطاب دعوة المستشفى الرسمي (VIL) مجاناً",
+              paragraphs: [
+                "بمجرد اختيار المستشفى والطبيب، تتولى ندوة للرعاية الصحية استخراج خطاب الدعوة الرسمي من المستشفى بدون أي رسوم خدمة، ويُرسل لك وللسفارة إذا لزم الأمر."
+              ]
+            },
+            {
+              h3: "الخطوة 3: تقديم طلب التأشيرة إلكترونياً أو عبر السفارة",
+              paragraphs: [
+                "للتأشيرة الإلكترونية: التقديم عبر البوابة الحكومية الرسمية (indianvisaonline.gov.in/evisa). للتأشيرة العادية: ملء الاستمارة وتقديمها مع الجواز لدى VFS أو السفارة."
+              ]
+            },
+            {
+              h3: "الخطوة 4: حجز الطيران، الاستقبال بالمطار ومكتب FRRO",
+              paragraphs: [
+                "بعد صدور التأشيرة، يقوم مندوبنا باستقبالكم مجاناً في مطار دلهي وتأمين السكن القريب من المستشفى والمساعدة في تسجيل FRRO عند الحاجة."
+              ]
+            }
+          ]
+        },
+        {
+          h2: "4. طلب خطاب الدعوة واستشارة التكلفة المجانية",
+          paragraphs: [
+            "لا تتردد في طلب المساعدة الطبية الدولية. تقدم ندوة للرعاية الصحية دعماً شاملاً مجاناً بنسبة 100%.",
+            "أرسل تقاريرك الطبية ونسخة الجواز إلى مكتب المرضى الدوليين عبر واتساب (+91 96485 78320) أو البريد الإلكتروني (info@nadwahealthcare.com)."
+          ],
+          callout: "خدمة مجانية بالكامل: لا تتقاضى ندوة للرعاية الصحية أي أتعاب مقابل استخراج خطابات الدعوة أو خطط العلاج. يتم سداد جميع الفواتير مباشرة لمكتب الحسابات بالمستشفى."
+        }
+      ],
+      faqs: [
+        {
+          question: "كم تستغرق التأشيرة العلاجية العاجلة للهند؟",
+          answer: "في حالات الطوارئ القلبية أو الأورام، يمكن إصدار التأشيرة العلاجية الإلكترونية العاجلة خلال 24 إلى 72 ساعة بمجرد صدور خطاب دعوة المستشفى."
+        },
+        {
+          question: "هل تتقاضى ندوة للرعاية الصحية أي رسوم مقابل خطاب الدعوة للتأشيرة؟",
+          answer: "لا، تقدم ندوة للرعاية الصحية استشارات مجانية 100% وتقديرات أسعار وتنسيق خطابات الدعوة دون أي رسوم وساطة."
+        },
+        {
+          question: "هل يمكن تمديد التأشيرة العلاجية داخل الهند؟",
+          answer: "نعم، إذا أوصى الطبيب بفترة تعافي أطول، يتم تمديد التأشيرة عبر بوابة e-FRRO الحكومية بشهادة طبية من المستشفى."
+        }
+      ]
+    },
+    ru: {
+      medicalTerms: [
+        {
+          term: "Визовое приглашение клиники (VIL)",
+          simpleExplanation: "Официальный документ на бланке аккредитованной индийской клиники с указанием диагноза, плана лечения и срока пребывания, обязательный для получения медицинской визы."
+        },
+        {
+          term: "Виза сопровождающего (MED-X)",
+          simpleExplanation: "Специальная виза для близких родственников (до 2 человек), сопровождающих пациента на лечение в Индию."
+        },
+        {
+          term: "Портал e-FRRO",
+          simpleExplanation: "Электронный государственный портал Индии для регистрации иностранных граждан и продления медицинских виз онлайн."
+        }
+      ],
+      sections: [
+        {
+          h2: "1. Типы медицинских виз в Индию: какую выбрать?",
+          paragraphs: [
+            "Поездка на лечение за рубеж требует надежного оформления документов. Ежегодно тысячи пациентов из СНГ, ОАЭ и других стран приезжают в Дели NCR для проведения операций.",
+            "Главный шаг перед покупкой билетов — оформление медицинской визы (MED) и визы сопровождающего (MED-X). Существует два основных пути:"
+          ],
+          visaTable: [
+            {
+              category: "Электронная медицинская виза (e-Medical Visa)",
+              bestFor: "Плановые операции, обследования, ЭКО, стоматология и ортопедия (для граждан 160+ стран)",
+              validity: "60 дней с момента въезда; трехкратный въезд (Triple Entry)",
+              processingTime: "3–5 рабочих дней онлайн"
+            },
+            {
+              category: "Обычная медицинская виза (в паспорт)",
+              bestFor: "Трансплантация органов, длительная онкотерапия (ТКМ), или страны без права на e-Visa",
+              validity: "До 1 года (продлевается через FRRO); многократный въезд",
+              processingTime: "5–10 рабочих дней через посольство или визовый центр VFS"
+            },
+            {
+              category: "Виза сопровождающего (MED-X)",
+              bestFor: "Супруги, родители, совершеннолетние дети или близкие родственники (максимум 2 сопровождающих)",
+              validity: "Действует на срок визы основного пациента",
+              processingTime: "Подается вместе с визой пациента"
+            }
+          ],
+          callout: "Важное правило: Никогда не приезжайте на хирургическое лечение по туристической визе. Индийские клиники JCI/NABH юридически обязаны регистрировать пациентов только по медицинской визе."
+        },
+        {
+          h2: "2. Список обязательных документов для индийской медицинской визы",
+          paragraphs: [
+            "Подготовьте четкие сканы следующих документов:"
+          ],
+          bulletPoints: [
+            "Действующий загранпаспорт со сроком действия не менее 6 месяцев и минимум 2 чистыми страницами.",
+            "Свежее фото паспортного формата на белом фоне без очков и теней (JPEG).",
+            "Медицинские выписки и снимки (МРТ, КТ, гистология, анализы крови).",
+            "Официальное приглашение клиники (VIL) от ведущей индийской больницы (Medanta, Apollo, Fortis, Max).",
+            "Финансовые гарантии / банковская выписка о наличии средств.",
+            "Документ, подтверждающий родство (для визы сопровождающего MED-X)."
+          ]
+        },
+        {
+          h2: "3. Пошаговый процесс оформления медицинской визы",
+          paragraphs: [
+            "Сотрудничество с международным отделом Nadwa Healthcare делает получение визы быстрым и понятным:"
+          ],
+          h3List: [
+            {
+              h3: "Шаг 1: Отправка медицинских выписок на бесплатную оценку",
+              paragraphs: [
+                "Отправьте нам снимки и выписки. В течение 24–48 часов ведущие врачи Дели составят план лечения и расчет стоимости."
+              ]
+            },
+            {
+              h3: "Шаг 2: Получение официального визового приглашения (VIL) бесплатно",
+              paragraphs: [
+                "После согласования клиники мы оформляем официальное приглашение клиники без каких-либо сервисных сборов."
+              ]
+            },
+            {
+              h3: "Шаг 3: Подача заявления онлайн или через визовый центр",
+              paragraphs: [
+                "Оформление электронной визы на правительственном портале (indianvisaonline.gov.in/evisa) или подача документов в визовый центр VFS."
+              ]
+            },
+            {
+              h3: "Шаг 4: Прибытие в Дели, трансфер и регистрация FRRO",
+              paragraphs: [
+                "Бесплатная встреча в аэропорту Нью-Дели, размещение возле клиники и помощь с регистрацией в FRRO при необходимости."
+              ]
+            }
+          ]
+        },
+        {
+          h2: "4. Получите бесплатное приглашение и расчет стоимости",
+          paragraphs: [
+            "Nadwa Healthcare предоставляет полную бесплатную координацию лечения и оформления визы в Индию.",
+            "Отправьте медицинские выписки на WhatsApp (+91 96485 78320) или на электронную почту (info@nadwahealthcare.com)."
+          ],
+          callout: "Без посреднических комиссий: Все медицинские услуги и счета оплачиваются напрямую в кассу госпиталя."
+        }
+      ],
+      faqs: [
+        {
+          question: "Как быстро можно получить срочную медицинскую визу в Индию?",
+          answer: "В экстренных кардиологических и онкологических случаях электронная виза оформляется за 24–72 часа после выпуска официального приглашения клиники."
+        },
+        {
+          question: "Берет ли Nadwa Healthcare комиссию за оформление визового приглашения?",
+          answer: "Нет. Консультации врачей, расчеты стоимости и оформление официальных приглашений из госпиталей предоставляются пациентам 100% бесплатно."
+        },
+        {
+          question: "Можно ли продлить медицинскую визу, находясь в Индии?",
+          answer: "Да, при рекомендации врача виза легко продлевается онлайн через систему e-FRRO по медицинскому заключению госпиталя."
+        }
+      ]
+    },
+    fr: {
+      medicalTerms: [
+        {
+          term: "Lettre d'invitation hospitalière pour visa (VIL)",
+          simpleExplanation: "Document officiel établi sur papier à en-tête d'un hôpital accrédité en Inde, précisant le diagnostic et le protocole de soins, obligatoire pour l'obtention du visa médical."
+        },
+        {
+          term: "Visa accompagnateur médical (MED-X)",
+          simpleExplanation: "Catégorie de visa réservée à deux proches ou membres de la famille accompagnant le patient principal pour le soutenir pendant son hospitalisation et sa convalescence."
+        },
+        {
+          term: "Portail e-FRRO",
+          simpleExplanation: "Portail numérique officiel des services d'immigration indiens permettant d'enregistrer son séjour et de prolonger son visa médical en ligne sans se déplacer."
+        }
+      ],
+      sections: [
+        {
+          h2: "1. Types de visas médicaux pour l'Inde : Lequel choisir ?",
+          paragraphs: [
+            "Voyager à l'étranger pour des soins spécialisés requiert une documentation claire et officielle. Chaque année, des milliers de patients internationaux se rendent à Delhi NCR en Inde pour des interventions de pointe.",
+            "L'étape administrative essentielle est l'obtention du visa médical indien (MED) et de visas accompagnateurs (MED-X). Deux voies principales existent :"
+          ],
+          visaTable: [
+            {
+              category: "e-Medical Visa (En ligne)",
+              bestFor: "Chirurgies programmées, bilans approfondis, PMA, dentisterie et orthopédie (160+ pays éligibles)",
+              validity: "60 jours à compter de l'arrivée ; triple entrée",
+              processingTime: "3 à 5 jours ouvrés en ligne"
+            },
+            {
+              category: "Visa médical régulier sur passeport",
+              bestFor: "Greffes d'organes (foie/rein), chimiothérapies longues, ou nationalités requérant un dépôt en ambassade",
+              validity: "Jusqu'à 1 an (extensible en Inde via FRRO) ; entrées multiples",
+              processingTime: "5 à 10 jours ouvrés via l'Ambassade ou centre VFS"
+            },
+            {
+              category: "Visa accompagnateur (MED-X)",
+              bestFor: "Conjoint, parent, enfant ou proche accompagnant le patient (maximum 2 accompagnateurs par patient)",
+              validity: "Même durée que le visa médical du patient principal",
+              processingTime: "Demandé conjointement avec le visa du patient"
+            }
+          ],
+          callout: "Règle importante : Ne voyagez jamais en Inde pour une intervention chirurgicale sous visa touristique. Les hôpitaux accrédités JCI/NABH sont légalement tenus de vérifier un visa médical actif."
+        },
+        {
+          h2: "2. Liste des documents obligatoires pour le visa médical indien",
+          paragraphs: [
+            "Pour éviter tout retard ou refus auprès de l'Ambassade ou du portail e-Visa, préparez des scans clairs des documents suivants :"
+          ],
+          bulletPoints: [
+            "Passeport valide au moins 6 mois à compter de l'arrivée avec 2 pages vierges minimum.",
+            "Photo d'identité récente sur fond blanc, de face, sans lunettes (format JPEG).",
+            "Dossier médical du pays d'origine (IRM, scanner, biopsies, bilans sanguins récents).",
+            "Lettre officielle d'invitation hospitalière (VIL) émise par un hôpital reconnu (Medanta, Apollo, Fortis, Max).",
+            "Relevé bancaire ou justificatif financier attestant de la capacité de prise en charge du séjour.",
+            "Preuve du lien de parenté pour les accompagnateurs (pour le visa MED-X)."
+          ]
+        },
+        {
+          h2: "3. Procédure étape par étape : Comment faire votre demande de visa",
+          paragraphs: [
+            "La démarche est fluide et sécurisée avec l'assistance de Nadwa Healthcare :"
+          ],
+          h3List: [
+            {
+              h3: "Étape 1 : Partage des rapports médicaux pour avis médical gratuit",
+              paragraphs: [
+                "Transmettez vos examens à notre équipe. En 24 à 48 heures, des spécialistes réputés de Delhi NCR établissent un plan de traitement et une estimation détaillée."
+              ]
+            },
+            {
+              h3: "Étape 2 : Réception gratuite de votre lettre d'invitation (VIL)",
+              paragraphs: [
+                "Dès confirmation de l'hôpital et du chirurgien, nous coordonnons l'émission de votre lettre d'invitation officielle sans aucun frais de dossier."
+              ]
+            },
+            {
+              h3: "Étape 3 : Dépôt de la demande de visa en ligne ou à l'ambassade",
+              paragraphs: [
+                "Pour l'e-Visa : formulaire officiel sur indianvisaonline.gov.in/evisa. Pour le visa classique : dépôt du dossier auprès du centre VFS ou du consulat."
+              ]
+            },
+            {
+              h3: "Étape 4 : Vols, accueil à l'aéroport et enregistrement FRRO",
+              paragraphs: [
+                "Accueil gratuit à l'aéroport de New Delhi, installation dans un hébergement proche de la clinique et assistance pour l'enregistrement FRRO si nécessaire."
+              ]
+            }
+          ]
+        },
+        {
+          h2: "4. Obtenez votre lettre d'invitation et estimation gratuite",
+          paragraphs: [
+            "Bénéficiez d'un accompagnement complet et 100% gratuit avec Nadwa Healthcare.",
+            "Envoyez vos rapports médicaux et copies de passeports sur WhatsApp (+91 96485 78320) ou par e-mail (info@nadwahealthcare.com)."
+          ],
+          callout: "Zéro frais d'agence : Nadwa Healthcare ne facture aucun honoraire aux patients. Toutes les factures de soins sont réglées directement au bureau de facturation de l'hôpital."
+        }
+      ],
+      faqs: [
+        {
+          question: "En combien de temps obtient-on un visa médical d'urgence pour l'Inde ?",
+          answer: "Pour les urgences cardiaques ou oncologiques, l'e-Medical Visa d'urgence peut être délivré en 24 à 72 heures dès l'émission de la lettre d'invitation hospitalière."
+        },
+        {
+          question: "Nadwa Healthcare facture-t-elle des frais pour la lettre d'invitation ?",
+          answer: "Non. Nadwa Healthcare fournit 100% gratuitement les avis médicaux, devis hospitaliers et la coordination des lettres d'invitation officielles."
+        },
+        {
+          question: "Peut-on prolonger son visa médical une fois en Inde ?",
+          answer: "Oui, si le médecin préconise une convalescence plus longue, le visa peut être prolongé en ligne via le portail e-FRRO avec un certificat médical hospitalier."
+        }
+      ]
+    }
+  },
   // 1. Cardiology and Heart Surgery
   "cardiology-heart-surgery-india-cost-guide": {
     ar: {
