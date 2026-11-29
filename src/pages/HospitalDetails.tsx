@@ -77,7 +77,7 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
     : `https://www.nadwahealthcare.com/${currentLang}/hospitals/${hospital.slug}`;
 
   return (
-    <div className="bg-white min-h-screen w-full max-w-full overflow-x-hidden min-w-0">
+    <div className="bg-white min-h-screen w-full max-w-full min-w-0">
       <SEOHead
         title={`${hospital.name} - ${localizedHospital.city} | Nadwa Healthcare`}
         description={`${hospital.name} in ${hospital.locationDetail}. Accreditations: ${hospital.accreditation.join(", ")}. Bed capacity: ${localizedHospital.bedCapacity}.`}

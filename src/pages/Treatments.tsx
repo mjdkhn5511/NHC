@@ -42,7 +42,7 @@ export const Treatments: React.FC<TreatmentsProps> = ({ onOpenConsultation }) =>
   });
 
   return (
-    <main className="bg-white min-h-screen w-full max-w-full overflow-x-hidden min-w-0">
+    <main className="bg-white min-h-screen w-full max-w-full min-w-0">
       <SEOHead
         title="Medical Treatments & Surgeries in India | Nadwa Healthcare"
         description={t("treatmentsPage.desc", "Explore advanced treatments in India across cardiology, oncology, orthopedics, neurosurgery, and IVF at JCI-accredited hospitals.")}

@@ -119,7 +119,7 @@ export const MedicalDisclaimer: React.FC = () => {
   const c = DISCLAIMER_DATA[currentLang as 'en' | 'ar' | 'fr' | 'ru'] || DISCLAIMER_DATA.en;
 
   return (
-    <main className="bg-white min-h-screen w-full max-w-full overflow-x-hidden min-w-0">
+    <main className="bg-white min-h-screen w-full max-w-full min-w-0">
       <SEOHead
         title={c.metaTitle}
         description={c.metaDesc}

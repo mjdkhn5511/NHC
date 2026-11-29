@@ -132,7 +132,7 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
       </div>
     </header>
 
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full min-w-0">
       <!-- 1. Hero Section -->
       <section class="relative overflow-hidden bg-white pt-8 pb-16 lg:pt-14 lg:pb-24 bg-medical-dots">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -586,7 +586,7 @@ function getCriticalBlogsHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
       </div>
     </header>
 
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full min-w-0">
       <div class="bg-white min-h-screen">
         <header class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60 relative overflow-hidden">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-start">
@@ -705,7 +705,7 @@ function getCriticalTreatmentsHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
       </div>
     </header>
 
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full min-w-0">
       <!-- Header Banner -->
       <section class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -904,7 +904,7 @@ function getCriticalAboutHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
         </div>
       </div>
     </header>
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full min-w-0">
       <div class="bg-white min-h-screen">
         <section class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1025,7 +1025,7 @@ function getCriticalContactHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
       </div>
     </header>
 
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full min-w-0">
       <!-- Header Banner -->
       <header class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1274,7 +1274,7 @@ function getCriticalMedicalDisclaimerHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): stri
         </div>
       </div>
     </header>
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full min-w-0">
       <div class="bg-white min-h-screen">
         <header class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
           <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1669,7 +1669,7 @@ function getCriticalPageHeaderHtml(
         </div>
       </div>
     </header>
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full min-w-0">
       <div class="bg-white min-h-screen">
         <section class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1750,7 +1750,7 @@ function getCriticalTreatmentDetailsHtml(treat: any, lang: 'en' | 'ar' | 'fr' | 
         </div>
       </div>
     </header>
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full min-w-0">
       <div class="bg-white min-h-screen">
         <section class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1864,7 +1864,7 @@ function getCriticalDoctorDetailsHtml(doc: any, lang: 'en' | 'ar' | 'fr' | 'ru')
         </div>
       </div>
     </header>
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full min-w-0">
       <div class="bg-white min-h-screen">
         <section class="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2070,7 +2070,7 @@ function getCriticalHospitalDetailsHtml(hosp: any, lang: 'en' | 'ar' | 'fr' | 'r
         </div>
       </div>
     </header>
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full min-w-0">
       <div class="bg-white min-h-screen">
         <section class="bg-[#08221E] text-white py-10 lg:py-14 bg-dark-dots border-b border-teal-900/60">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2204,7 +2204,7 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
         </div>
       </div>
     </header>
-    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full overflow-x-hidden min-w-0">
+    <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full min-w-0">
       <article class="bg-white min-h-screen">
         <header class="bg-slate-50/80 border-b border-slate-200/90 py-8 lg:py-10 text-start">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -71,7 +71,7 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
     : `https://www.nadwahealthcare.com/${currentLang}/treatments/${treatment.slug}`;
 
   return (
-    <div className="bg-white min-h-screen w-full max-w-full overflow-x-hidden min-w-0">
+    <div className="bg-white min-h-screen w-full max-w-full min-w-0">
       <SEOHead
         title={`${localizedTreatment.title} ${t("treatmentDetails.inIndia", "in India")} | Nadwa Healthcare`}
         description={`${localizedTreatment.shortDesc} - JCI/NABH Delhi NCR Hospitals.`}

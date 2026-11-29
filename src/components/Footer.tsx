@@ -45,9 +45,9 @@ const getFooterHospitalName = (name: string, lang: string) => FOOTER_HOSPITALS[n
 export const Footer: React.FC = () => {
   const { t, localizeUrl, currentLang, isRTL } = useLanguage();
   return (
-    <footer className="bg-[#061B18] text-slate-300 border-t border-teal-950 content-auto w-full max-w-full overflow-x-hidden">
+    <footer className="bg-[#061B18] text-slate-300 border-t border-teal-950 content-auto w-full max-w-full">
       {/* Top Pre-Footer Banner */}
-      <div className="bg-[#0a2c26] border-b border-teal-900/60 py-8 px-4 sm:px-6 lg:px-8 w-full max-w-full overflow-x-hidden">
+      <div className="bg-[#0a2c26] border-b border-teal-900/60 py-8 px-4 sm:px-6 lg:px-8 w-full max-w-full">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center md:text-left">
             <h3 className="text-lg sm:text-xl font-bold text-white flex items-center justify-center md:justify-start gap-2">

@@ -295,10 +295,10 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
         schemaData={schemaData}
       />
 
-      <article className="bg-white min-h-screen w-full max-w-full overflow-x-hidden min-w-0">
+      <article className="bg-white min-h-screen w-full max-w-full min-w-0">
         {/* ================= EDITORIAL LIGHT HEADER ================= */}
-        <header className="bg-slate-50/80 border-b border-slate-200/90 py-8 lg:py-10 text-start">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <header className="bg-slate-50/80 border-b border-slate-200/90 py-8 lg:py-10 text-start w-full">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             {/* Breadcrumb Navigation */}
             <Breadcrumb
               items={[
@@ -356,11 +356,11 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
         </header>
 
         {/* ================= 2-COLUMN MAIN EDITORIAL LAYOUT ================= */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
-          <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 w-full">
+          <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-stretch lg:items-start w-full max-w-full">
 
             {/* ================= LEFT SIDEBAR (STICKY ON DESKTOP) ================= */}
-            <aside className="w-full lg:w-80 shrink-0 lg:sticky lg:top-24 space-y-6 order-2 lg:order-1">
+            <aside className="w-full max-w-full lg:w-80 lg:shrink-0 lg:sticky lg:top-24 space-y-6 order-2 lg:order-1 min-w-0">
               
               {/* COMPACT APPOINTMENT / CONSULTATION FORM (Exact match to requested widget) */}
               <div className="bg-[#f0f9f8] rounded-2xl p-5 border border-teal-200/90 shadow-md">
@@ -499,7 +499,7 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
             </aside>
 
             {/* ================= RIGHT MAIN ARTICLE COLUMN ================= */}
-            <main className="flex-1 min-w-0 max-w-3xl order-1 lg:order-2 space-y-8 text-start">
+            <div className="w-full max-w-full flex-1 min-w-0 lg:max-w-3xl order-1 lg:order-2 space-y-8 text-start">
               
               {/* Featured Cover Image */}
               <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100 max-h-[420px] aspect-[16/9]">
@@ -566,13 +566,13 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
 
                     {/* Hospital Comparison Table */}
                     {section.hospitalTable && section.hospitalTable.length > 0 && (
-                      <div className="my-6 overflow-hidden rounded-xl border border-slate-200 shadow-xs">
-                        <div className="bg-[#08221E] text-white px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between">
+                      <div className="my-6 overflow-hidden rounded-xl border border-slate-200 shadow-xs w-full max-w-full">
+                        <div className="bg-[#08221E] text-white px-4 py-2.5 text-xs sm:text-sm font-bold flex flex-wrap items-center justify-between gap-2">
                           <span>{t("blogDetails.hospitalTableTitle", "Best Accredited Hospitals in Delhi NCR (Comparison)")}</span>
                           <span className="text-teal-400 text-xs font-semibold">{t("blogDetails.hospitalTableBadge", "JCI & NABH")}</span>
                         </div>
-                        <div className="w-full overflow-x-auto">
-                          <table className="w-full text-start border-collapse text-xs sm:text-sm">
+                        <div className="w-full max-w-full overflow-x-auto">
+                          <table className="w-full min-w-[580px] text-start border-collapse text-xs sm:text-sm">
                             <thead>
                               <tr className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
                                 <th className="py-2.5 px-3.5 text-start">{t("blogDetails.thHospital", "Hospital Name")}</th>
@@ -586,14 +586,14 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
                               {section.hospitalTable.map((hRow, hIdx) => (
                                 <tr key={hIdx} className="hover:bg-teal-50/30 transition-colors">
                                   <td className="py-3 px-3.5 font-bold text-slate-900">{renderParagraphWithLinks(hRow.hospitalName, localizeUrl)}</td>
-                                  <td className="py-3 px-3.5 text-slate-600 whitespace-nowrap">{hRow.location}</td>
-                                  <td className="py-3 px-3.5 whitespace-nowrap">
+                                  <td className="py-3 px-3.5 text-slate-600 whitespace-normal sm:whitespace-nowrap">{hRow.location}</td>
+                                  <td className="py-3 px-3.5">
                                     <span className="inline-block px-2 py-0.5 rounded-full bg-teal-100 text-teal-900 font-bold text-[11px]">
                                       {hRow.accreditations}
                                     </span>
                                   </td>
                                   <td className="py-3 px-3.5 text-slate-700 leading-snug">{hRow.specialties}</td>
-                                  <td className="py-3 px-3.5 font-semibold text-teal-700 whitespace-nowrap">{hRow.distanceAirport}</td>
+                                  <td className="py-3 px-3.5 font-semibold text-teal-700 whitespace-normal sm:whitespace-nowrap">{hRow.distanceAirport}</td>
                                 </tr>
                               ))}
                             </tbody>
@@ -604,13 +604,13 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
 
                     {/* Cost Comparison Table */}
                     {section.costTable && section.costTable.length > 0 && (
-                      <div className="my-6 overflow-hidden rounded-xl border border-slate-200 shadow-xs">
-                        <div className="bg-slate-900 text-white px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between">
+                      <div className="my-6 overflow-hidden rounded-xl border border-slate-200 shadow-xs w-full max-w-full">
+                        <div className="bg-slate-900 text-white px-4 py-2.5 text-xs sm:text-sm font-bold flex flex-wrap items-center justify-between gap-2">
                           <span>{t("blogDetails.tableProcedureEstimate", "Procedure & Surgical Estimate")}</span>
                           <span className="text-teal-400 text-xs font-semibold">{t("blogDetails.tableCostUsd", "Estimated Costs in USD ($)")}</span>
                         </div>
-                        <div className="w-full overflow-x-auto">
-                          <table className="w-full text-start border-collapse text-xs sm:text-sm">
+                        <div className="w-full max-w-full overflow-x-auto">
+                          <table className="w-full min-w-[500px] text-start border-collapse text-xs sm:text-sm">
                             <thead>
                               <tr className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
                                 <th className="py-2.5 px-3.5 text-start">{t("blogDetails.tableProcedure", "Procedure")}</th>
@@ -640,13 +640,13 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
 
                     {/* Visa Comparison Table */}
                     {section.visaTable && section.visaTable.length > 0 && (
-                      <div className="my-6 overflow-hidden rounded-xl border border-slate-200 shadow-xs">
-                        <div className="bg-[#08221E] text-white px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between">
+                      <div className="my-6 overflow-hidden rounded-xl border border-slate-200 shadow-xs w-full max-w-full">
+                        <div className="bg-[#08221E] text-white px-4 py-2.5 text-xs sm:text-sm font-bold flex flex-wrap items-center justify-between gap-2">
                           <span>{t("blogDetails.visaTableTitle", "Indian Medical Visa Categories (Comparison)")}</span>
                           <span className="text-teal-400 text-xs font-semibold">{t("blogDetails.visaTableBadge", "MED & MED-X")}</span>
                         </div>
-                        <div className="w-full overflow-x-auto">
-                          <table className="w-full text-start border-collapse text-xs sm:text-sm">
+                        <div className="w-full max-w-full overflow-x-auto">
+                          <table className="w-full min-w-[560px] text-start border-collapse text-xs sm:text-sm">
                             <thead>
                               <tr className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
                                 <th className="py-2.5 px-3.5 text-start">{t("blogDetails.thVisaCategory", "Visa Category")}</th>
@@ -660,8 +660,8 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
                                 <tr key={vIdx} className="hover:bg-teal-50/30 transition-colors">
                                   <td className="py-3 px-3.5 font-bold text-slate-900">{vRow.category}</td>
                                   <td className="py-3 px-3.5 text-slate-700 leading-snug">{vRow.bestFor}</td>
-                                  <td className="py-3 px-3.5 text-slate-600 font-medium whitespace-nowrap">{vRow.validity}</td>
-                                  <td className="py-3 px-3.5 font-semibold text-teal-700 whitespace-nowrap">{vRow.processingTime}</td>
+                                  <td className="py-3 px-3.5 text-slate-600 font-medium whitespace-normal sm:whitespace-nowrap">{vRow.validity}</td>
+                                  <td className="py-3 px-3.5 font-semibold text-teal-700 whitespace-normal sm:whitespace-nowrap">{vRow.processingTime}</td>
                                 </tr>
                               ))}
                             </tbody>
@@ -773,7 +773,7 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
                 </div>
               </div>
 
-            </main>
+            </div>
 
           </div>
         </div>

@@ -109,7 +109,7 @@ export const DoctorDetails: React.FC<DoctorDetailsProps> = ({ onOpenConsultation
       };
 
   return (
-    <div className="bg-white min-h-screen w-full max-w-full overflow-x-hidden min-w-0">
+    <div className="bg-white min-h-screen w-full max-w-full min-w-0">
       <SEOHead
         title={seoTitle}
         description={seoDesc}

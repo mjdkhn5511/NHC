@@ -65,7 +65,7 @@ export const Blogs: React.FC<BlogsProps> = ({ onOpenConsultation }) => {
     : `https://www.nadwahealthcare.com/${currentLang}/blog`;
 
   return (
-    <div className="bg-white min-h-screen w-full max-w-full overflow-x-hidden min-w-0">
+    <div className="bg-white min-h-screen w-full max-w-full min-w-0">
       <SEOHead
         title={t("blogsPage.metaTitle", "Medical Travel Guides & Treatment Costs in India | Nadwa Healthcare Blogs")}
         description={t("blogsPage.metaDesc", "Explore 2026 medical travel guides for international patients. Compare heart, cancer, orthopedic & transplant costs in India with free visa support.")}

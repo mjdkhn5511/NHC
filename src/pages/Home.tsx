@@ -43,7 +43,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
   ].filter(Boolean) as typeof doctorsData;
 
   return (
-    <main className="bg-white w-full max-w-full overflow-x-hidden min-w-0">
+    <main className="bg-white w-full max-w-full min-w-0">
       <SEOHead
         title="Nadwa Healthcare | Medical Tourism & Top Doctors in India"
         description="Connect with JCI & NABH accredited hospitals and top specialist doctors in Delhi NCR via Nadwa Healthcare. Free medical opinion & visa assistance."

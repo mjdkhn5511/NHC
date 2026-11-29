@@ -45,10 +45,10 @@ export const WhatsAppFloating: React.FC = () => {
   };
 
   return (
-    <div className={`fixed bottom-6 z-50 flex flex-col ${isRTL ? "left-6 items-start" : "right-6 items-end"}`}>
+    <div className={`fixed bottom-4 sm:bottom-6 z-50 flex flex-col ${isRTL ? "left-4 sm:left-6 items-start" : "right-4 sm:right-6 items-end"}`}>
       {/* Mini Chat Card Popover */}
       {isOpen && (
-        <div className="mb-3 w-80 sm:w-96 rounded-2xl bg-white shadow-2xl border border-teal-100 overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
+        <div className="mb-3 w-[calc(100vw-2rem)] max-w-sm sm:w-96 rounded-2xl bg-white shadow-2xl border border-teal-100 overflow-hidden animate-in fade-in slide-in-from-bottom-5 duration-200">
           {/* Header */}
           <div className="bg-[#08221E] px-4 py-3.5 flex items-center justify-between text-white">
             <div className="flex items-center gap-3">

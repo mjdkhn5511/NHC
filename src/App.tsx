@@ -104,7 +104,7 @@ export const App: React.FC = () => {
     <Router>
       <LanguageProvider>
         <ScrollToTop />
-        <div className="flex flex-col min-h-screen w-full max-w-full overflow-x-hidden bg-white text-slate-800 font-sans selection:bg-teal-700 selection:text-white relative">
+        <div className="flex flex-col min-h-screen w-full max-w-full bg-white text-slate-800 font-sans selection:bg-teal-700 selection:text-white relative">
           {/* Accessibility Skip Link */}
           <a
             href="#main-content"
@@ -117,7 +117,7 @@ export const App: React.FC = () => {
           <Navbar onOpenConsultation={() => handleOpenConsultation()} />
 
           {/* Dynamic Route Pages with Suspense */}
-          <main id="main-content" tabIndex={-1} className="flex-grow w-full max-w-full overflow-x-hidden focus:outline-none min-w-0">
+          <main id="main-content" tabIndex={-1} className="flex-grow w-full max-w-full focus:outline-none min-w-0">
             <Suspense fallback={<PageLoader />}>
               <AppShell onOpenConsultation={handleOpenConsultation} />
             </Suspense>

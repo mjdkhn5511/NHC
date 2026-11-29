@@ -66,7 +66,7 @@ export const Services: React.FC<ServicesProps> = ({ onOpenConsultation }) => {
   };
 
   return (
-    <div className="bg-white min-h-screen w-full max-w-full overflow-x-hidden min-w-0">
+    <div className="bg-white min-h-screen w-full max-w-full min-w-0">
       <SEOHead
         title={`${t("servicesPage.title", "International Patient")} ${t("servicesPage.titleHighlight", "Services & Journey")} | NadwaHealthcare`}
         description={t("servicesPage.desc", "Comprehensive 11-step medical tourism journey in India: from initial report evaluation, hospital opinion coordination, medical visas, airport pickup to bedside accompaniment.")}

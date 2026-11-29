@@ -15,7 +15,7 @@ export const PatientStories: React.FC<PatientStoriesProps> = ({ onOpenConsultati
   const [selectedStory, setSelectedStory] = useState<PatientStoryItem | null>(null);
 
   return (
-    <div className="bg-white min-h-screen w-full max-w-full overflow-x-hidden min-w-0">
+    <div className="bg-white min-h-screen w-full max-w-full min-w-0">
       <SEOHead
         title="International Patient Stories & Experiences | NadwaHealthcare"
         description="Authentic case summaries and medical journeys of international patients who received treatment across accredited Delhi NCR hospitals through NadwaHealthcare."

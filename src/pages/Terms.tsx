@@ -8,7 +8,7 @@ export const Terms: React.FC = () => {
   const { localizeUrl } = useLanguage();
 
   return (
-    <div className="bg-white min-h-screen w-full max-w-full overflow-x-hidden min-w-0">
+    <div className="bg-white min-h-screen w-full max-w-full min-w-0">
       <SEOHead
         title="Terms and Conditions | Medical Tourism Facilitation | NadwaHealthcare"
         description="Terms and conditions governing medical tourism facilitation and patient coordination services provided by NadwaHealthcare (NHC)."
