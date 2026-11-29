@@ -2649,6 +2649,24 @@ export function prerenderSSGPlugin(): Plugin {
 
       let templateHtml = fs.readFileSync(indexPath, 'utf-8');
 
+      const doctorCustomTitles: Record<string, string> = {
+        'dr-ashok-rajgopal': 'Dr. Ashok Rajgopal: Appointment, Fees & Medanta Gurugram',
+        'dr-naresh-trehan': 'Dr. Naresh Trehan: Appointment, OPD Fees & Medanta',
+        'dr-ashok-seth': 'Dr. Ashok Seth: Appointment, OPD Fees & Fortis Escorts',
+        'dr-arvinder-soin': 'Dr. Arvinder Soin: Liver Appointment & Medanta Gurugram',
+        'dr-subhash-gupta': 'Dr. Subhash Gupta: Liver Transplant & Max Saket OPD',
+        'dr-rana-patir': 'Dr. Rana Patir: Spine & Neuro Appointment | Fortis FMRI',
+        'dr-anant-kumar': 'Dr. Anant Kumar: Kidney Transplant & Max Hospital Saket',
+        'dr-rajesh-ahlawat': 'Dr. Rajesh Ahlawat: Kidney & Urology | Medanta Gurugram',
+        'dr-vinod-raina': 'Dr. Vinod Raina: Oncology & Cancer OPD | Fortis FMRI',
+        'dr-ashok-vaid': 'Dr. Ashok Vaid: Cancer Care & Medanta Gurugram OPD',
+        'dr-harit-chaturvedi': 'Dr. Harit Chaturvedi: Cancer Surgery | Max Saket Delhi',
+        'dr-sks-marya': 'Dr. S. K. S. Marya: Knee & Hip Joint | Max Hospital Saket',
+        'dr-subhash-jangid': 'Dr. Subhash Jangid: Knee Replacement | Fortis FMRI OPD',
+        'dr-gaurav-kharya': 'Dr. Gaurav Kharya: Bone Marrow Transplant | Apollo Delhi',
+        'dr-dharma-choudhary': 'Dr. Dharma Choudhary: BMT & Stem Cell | BLK-Max Delhi'
+      };
+
       const pages: PageMetadata[] = [];
 
       // A. English Root Pages
@@ -3098,10 +3116,17 @@ export function prerenderSSGPlugin(): Plugin {
               ...physicianObj
             };
 
+                const defaultDoctorTitle = `${doc.name}: Appointment, OPD Fees & ${hospShort}`.length <= 58
+          ? `${doc.name}: Appointment, OPD Fees & ${hospShort}`
+          : `${doc.name} Appointment & Fees | ${hospShort}`.slice(0, 58);
+
+        const pageTitle = doctorCustomTitles[doc.slug] || defaultDoctorTitle;
+        const pageDescription = `Book direct appointment with ${doc.name} at ${hospShort}. Check consultation OPD fees, surgery cost estimates, verified reviews & free medical opinion.`.slice(0, 158);
+
         pages.push({
           route: `/doctors/${doc.slug}`,
-          title: `${doc.name} - ${doc.specialty} in India | Nadwa`.slice(0, 58),
-          description: `Consult ${doc.name} (${doc.designation} at ${hospShort}). Get free medical opinion, surgery cost estimate & fast appointment booking in India.`,
+          title: pageTitle,
+          description: pageDescription,
           canonicalUrl: localizedCanonical,
           ogImage: doc.image,
           schema
@@ -3187,17 +3212,20 @@ export function prerenderSSGPlugin(): Plugin {
         doctorsData.forEach((doc) => {
           const loc = getLocalizedDoctor(doc, lang);
           const hospShort = doc.hospitalName.split('–')[0].split(',')[0].trim();
-          let title = `${doc.name} - ${doc.specialty} in India | Nadwa`.slice(0, 56);
-          let description = `Consult ${doc.name} (${loc.designation} at ${hospShort}). Get free medical opinion, surgery cost estimate & fast appointment booking in India.`;
+          const defaultDoctorTitle = `${doc.name}: Appointment, OPD Fees & ${hospShort}`.length <= 58
+            ? `${doc.name}: Appointment, OPD Fees & ${hospShort}`
+            : `${doc.name} Appointment & Fees | ${hospShort}`.slice(0, 58);
+          let title = doctorCustomTitles[doc.slug] || defaultDoctorTitle;
+          let description = `Book direct appointment with ${doc.name} at ${hospShort}. Check consultation OPD fees, surgery cost estimates, verified reviews & free medical opinion.`.slice(0, 158);
 
           if (lang === 'fr') {
-            title = `${doc.name} - Spécialiste en Inde | Nadwa`.slice(0, 56);
+            title = `${doc.name} : Rendez-vous et Tarifs | ${hospShort}`.slice(0, 56);
             description = `Consultez le ${doc.name} (${loc.designation} à ${hospShort}). Obtenez un avis médical gratuit, estimation du coût et prise de rendez-vous rapide.`;
           } else if (lang === 'ar') {
-            title = `${doc.name} - استشاري في الهند | ندوة للرعاية`.slice(0, 56);
+            title = `${doc.name}: حجز موعد والرسوم | ${hospShort}`.slice(0, 56);
             description = `احجز موعداً واستشارة مجانية مع ${doc.name} (${loc.designation} في ${hospShort}). تقييم التقارير الطبية وتكلفة العلاج بدون أي رسوم.`;
           } else if (lang === 'ru') {
-            title = `${doc.name} - Врач в Индии | Nadwa Healthcare`.slice(0, 56);
+            title = `${doc.name}: Запись на прием и цены | ${hospShort}`.slice(0, 56);
             description = `Консультация с ${doc.name} (${loc.designation} в ${hospShort}). Бесплатное второе мнение и расчет стоимости лечения в Индии.`;
           }
 

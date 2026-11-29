@@ -60,6 +60,20 @@ export const doctorsData: DoctorItem[] = [
       "Society of Thoracic Surgeons (STS, USA)",
       "International Society for Minimally Invasive Cardiac Surgery"
     ],
+    faqs: [
+      {
+        question: "What are Dr. Naresh Trehan's OPD consultation fees and appointment schedule at Medanta Gurugram?",
+        answer: "An in-person OPD consultation with Dr. Naresh Trehan at Medanta – The Medicity (Gurugram) typically ranges from INR 2,500 to INR 3,500 ($30 – $45 USD). International and outstation patients can secure an expedited OPD appointment, priority surgical evaluation, and a free case review by contacting Nadwa Healthcare at +91 96485 78320 or info@nadwahealthcare.com."
+      },
+      {
+        question: "What is the cost of heart bypass surgery (CABG) under Dr. Naresh Trehan at Medanta?",
+        answer: "Coronary Artery Bypass Grafting (CABG) under Dr. Naresh Trehan's cardiothoracic surgery department at Medanta generally ranges from INR 3,50,000 to INR 5,50,000 ($4,200 – $6,800 USD). Standard packages include 6 to 8 days of hospital stay, ICU monitoring, surgical fees, routine testing, and initial cardiac rehabilitation."
+      },
+      {
+        question: "How can international patients get an Indian medical visa invitation letter for Dr. Naresh Trehan?",
+        answer: "International cardiac patients can receive an official hospital Visa Invitation Letter (VIL) from Medanta – The Medicity within 24 to 48 hours completely free through Nadwa Healthcare by submitting recent angiography / cardiac reports and passport copies."
+      }
+    ],
     featured: true
   },
   {
@@ -91,6 +105,16 @@ export const doctorsData: DoctorItem[] = [
       "Fellow of Royal College of Physicians (London, Edinburgh, Ireland)",
       "Fellow of American College of Cardiology (FACC)",
       "Society for Cardiovascular Angiography and Interventions (FSCAI)"
+    ],
+    faqs: [
+      {
+        question: "What are Dr. Ashok Seth's OPD consultation fees at Fortis Escorts Heart Institute?",
+        answer: "An in-person OPD consultation with Dr. Ashok Seth at Fortis Escorts Heart Institute (Okhla, New Delhi) ranges from INR 2,500 to INR 3,500 ($30 – $45 USD). Nadwa Healthcare facilitates priority doctor appointments, second opinions on complex angiograms, and zero-fee medical travel coordination."
+      },
+      {
+        question: "What is the cost of TAVR / TAVI and Angioplasty under Dr. Ashok Seth?",
+        answer: "Coronary angioplasty with drug-eluting stents starts from INR 1,80,000 to INR 3,20,000 ($2,200 – $3,900 USD). Transcatheter Aortic Valve Replacement (TAVR) ranges between INR 18,00,000 and INR 25,00,000 ($22,000 – $30,000 USD), depending on the bioprosthetic valve system used."
+      }
     ],
     featured: true
   },
@@ -154,6 +178,16 @@ export const doctorsData: DoctorItem[] = [
     memberships: [
       "International Hepato-Pancreato-Biliary Association (IHPBA)",
       "Royal College of Physicians and Surgeons of Glasgow"
+    ],
+    faqs: [
+      {
+        question: "What are Dr. Subhash Gupta's consultation fees at Max Super Speciality Hospital Saket?",
+        answer: "An in-person consultation with Dr. Subhash Gupta, Chairman of the Liver Transplant Institute at Max Super Speciality Hospital (Saket, New Delhi), typically ranges from INR 2,000 to INR 3,000 ($25 – $40 USD). Pre-travel donor-recipient record reviews and official estimates can be arranged via Nadwa Healthcare."
+      },
+      {
+        question: "What is the cost of living donor liver transplant under Dr. Subhash Gupta at Max Saket?",
+        answer: "A Living Donor Liver Transplant (LDLT) package under Dr. Subhash Gupta generally ranges between INR 21,00,000 and INR 26,00,000 ($26,000 – $32,000 USD). Standard packages cover comprehensive donor and recipient surgeries, 21-day inpatient hospitalization (including ICU stay), routine medications, and surgeon charges."
+      }
     ],
     featured: true
   },
@@ -407,6 +441,16 @@ export const doctorsData: DoctorItem[] = [
       "American Urological Association (AUA)",
       "British Association of Urological Surgeons (BAUS)",
       "International Transplant Society"
+    ],
+    faqs: [
+      {
+        question: "What are Dr. Anant Kumar's OPD consultation fees and kidney transplant packages at Max Saket?",
+        answer: "An in-person OPD consultation with Dr. Anant Kumar at Max Super Speciality Hospital (Saket, New Delhi) ranges from INR 2,000 to INR 3,000 ($25 – $40 USD). Robotic-assisted living donor kidney transplant packages generally range between INR 9,50,000 and INR 13,00,000 ($11,500 – $15,500 USD), including donor-recipient surgical care and hospitalization."
+      },
+      {
+        question: "How to get a visa invitation letter for kidney transplant under Dr. Anant Kumar?",
+        answer: "Nadwa Healthcare arranges the official Hospital Visa Invitation Letter (VIL) from Max Hospital Saket for kidney transplant patients and their attendants free of charge within 24 to 48 hours."
+      }
     ],
     featured: false
   },

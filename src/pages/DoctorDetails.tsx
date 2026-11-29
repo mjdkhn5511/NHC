@@ -52,17 +52,39 @@ export const DoctorDetails: React.FC<DoctorDetailsProps> = ({ onOpenConsultation
 
   const hospShort = doctor.hospitalName.split("–")[0].trim();
 
-  let seoTitle = `${doctor.name} Appointment, Fees & Surgery Cost | ${hospShort}`;
-  let seoDesc = `Consult ${doctor.name} (${localizedDoctor.designation} at ${hospShort}). Get free medical opinion, surgery cost estimate & fast appointment booking in India.`;
+  const doctorCustomTitles: Record<string, string> = {
+    "dr-ashok-rajgopal": "Dr. Ashok Rajgopal: Appointment, Fees & Medanta Gurugram",
+    "dr-naresh-trehan": "Dr. Naresh Trehan: Appointment, OPD Fees & Medanta",
+    "dr-ashok-seth": "Dr. Ashok Seth: Appointment, OPD Fees & Fortis Escorts",
+    "dr-arvinder-soin": "Dr. Arvinder Soin: Liver Appointment & Medanta Gurugram",
+    "dr-subhash-gupta": "Dr. Subhash Gupta: Liver Transplant & Max Saket OPD",
+    "dr-rana-patir": "Dr. Rana Patir: Spine & Neuro Appointment | Fortis FMRI",
+    "dr-anant-kumar": "Dr. Anant Kumar: Kidney Transplant & Max Hospital Saket",
+    "dr-rajesh-ahlawat": "Dr. Rajesh Ahlawat: Kidney & Urology | Medanta Gurugram",
+    "dr-vinod-raina": "Dr. Vinod Raina: Oncology & Cancer OPD | Fortis FMRI",
+    "dr-ashok-vaid": "Dr. Ashok Vaid: Cancer Care & Medanta Gurugram OPD",
+    "dr-harit-chaturvedi": "Dr. Harit Chaturvedi: Cancer Surgery | Max Saket Delhi",
+    "dr-sks-marya": "Dr. S. K. S. Marya: Knee & Hip Joint | Max Hospital Saket",
+    "dr-subhash-jangid": "Dr. Subhash Jangid: Knee Replacement | Fortis FMRI OPD",
+    "dr-gaurav-kharya": "Dr. Gaurav Kharya: Bone Marrow Transplant | Apollo Delhi",
+    "dr-dharma-choudhary": "Dr. Dharma Choudhary: BMT & Stem Cell | BLK-Max Delhi"
+  };
+
+  const defaultTitle = `${doctor.name}: Appointment, OPD Fees & ${hospShort}`.length <= 58
+    ? `${doctor.name}: Appointment, OPD Fees & ${hospShort}`
+    : `${doctor.name} Appointment & Fees | ${hospShort}`.slice(0, 58);
+
+  let seoTitle = doctorCustomTitles[doctor.slug] || defaultTitle;
+  let seoDesc = `Book direct consultation with ${doctor.name} at ${hospShort}. Check OPD fees, surgery cost estimates, verified reviews & free medical opinion via Nadwa.`;
 
   if (currentLang === "fr") {
-    seoTitle = `${doctor.name} : Rendez-vous, Tarifs et Avis Médical | ${hospShort}`;
+    seoTitle = `${doctor.name} : Rendez-vous et Tarifs | ${hospShort}`.slice(0, 56);
     seoDesc = `Consultez le ${doctor.name} (${localizedDoctor.designation} à ${hospShort}). Obtenez un avis médical gratuit, estimation du coût et prise de rendez-vous rapide.`;
   } else if (currentLang === "ar") {
-    seoTitle = `${doctor.name} - حجز موعد واستشارة جراحية وتكلفة العلاج | ${hospShort}`;
+    seoTitle = `${doctor.name}: حجز موعد والرسوم | ${hospShort}`.slice(0, 56);
     seoDesc = `احجز موعداً واستشارة مجانية مع ${doctor.name} (${localizedDoctor.designation} في ${hospShort}). تقييم التقارير الطبية وتكلفة العلاج بدون أي رسوم.`;
   } else if (currentLang === "ru") {
-    seoTitle = `${doctor.name} - Запись на прием, консультация и стоимость | ${hospShort}`;
+    seoTitle = `${doctor.name}: Запись на прием и цены | ${hospShort}`.slice(0, 56);
     seoDesc = `Консультация с ${doctor.name} (${localizedDoctor.designation} в ${hospShort}). Бесплатное второе мнение и расчет стоимости лечения в Индии.`;
   }
 
