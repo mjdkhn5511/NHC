@@ -19,7 +19,7 @@ export const ScrollToTop = () => {
       behavior: "instant"
     });
 
-    // Skip the initial page load because GTM script in <head> handles the landing pageview
+    // Skip the initial page load because GA4 script in <head> handles the landing pageview
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
@@ -41,6 +41,11 @@ export const ScrollToTop = () => {
         });
 
         if (typeof window.gtag === "function") {
+          window.gtag("config", "G-0NN3XHTWXN", {
+            page_path: pagePath,
+            page_title: pageTitle,
+            page_location: pageLocation,
+          });
           window.gtag("event", "page_view", {
             page_path: pagePath,
             page_title: pageTitle,
