@@ -13,6 +13,11 @@
       "statusCode": 301
     },
     {
+      "source": "/blog/how-to-get-an-indian-medical-visa-in-2026",
+      "destination": "/blog/indian-medical-visa-guide-documents-invitation-letter",
+      "permanent": true
+    },
+    {
       "source": "/blog/complete-guide-indian-medical-visa-international-patients",
       "destination": "/blog",
       "permanent": true
