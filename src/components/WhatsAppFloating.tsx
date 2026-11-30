@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { MessageCircle, X, Send, Sparkles } from "lucide-react";
 import { siteConfig, getWhatsAppUrl } from "../config/siteConfig";
 import { useLanguage } from "../context/LanguageContext";
+import { trackWhatsAppClick } from "../utils/analytics";
 
 export const WhatsAppFloating: React.FC = () => {
   const { currentLang, t, isRTL } = useLanguage();
@@ -32,6 +33,7 @@ export const WhatsAppFloating: React.FC = () => {
 
   const handleSendCustom = (e: React.FormEvent) => {
     e.preventDefault();
+    trackWhatsAppClick(window.location.pathname);
     const url = getWhatsAppUrl(customMsg || undefined);
     window.open(url, "_blank", "noopener,noreferrer");
     setIsOpen(false);
@@ -39,6 +41,7 @@ export const WhatsAppFloating: React.FC = () => {
   };
 
   const handleQuickSelect = (text: string) => {
+    trackWhatsAppClick(window.location.pathname);
     const url = getWhatsAppUrl(text);
     window.open(url, "_blank", "noopener,noreferrer");
     setIsOpen(false);

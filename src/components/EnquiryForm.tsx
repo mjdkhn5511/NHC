@@ -5,6 +5,7 @@ import { getWhatsAppUrl } from "../config/siteConfig";
 import { submitPatientInquiry } from "../services/inquiryService";
 import { useLanguage } from "../context/LanguageContext";
 import { getLocalizedTreatment } from "../utils/localizedData";
+import { trackWhatsAppClick } from "../utils/analytics";
 
 interface EnquiryFormData {
   fullName: string;
@@ -169,6 +170,7 @@ export const EnquiryForm: React.FC<{
 
   const handleWhatsAppForward = () => {
     if (!submissionSuccess) return;
+    trackWhatsAppClick(window.location.pathname);
     const notesText = formData.message.trim() ? formData.message : "None provided";
     const msg = `*New Medical Inquiry - Ticket #${submissionSuccess.ticketId}*\n*Name:* ${formData.fullName}\n*Country:* ${formData.country}\n*Phone:* ${formData.callingCode} ${formData.phone}\n*Treatment:* ${formData.treatment}\n*Notes:* ${notesText}`;
     const url = getWhatsAppUrl(msg);

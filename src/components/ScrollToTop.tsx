@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
+import { initGlobalClickTracking } from "../utils/analytics";
 
 declare global {
   interface Window {
@@ -11,6 +12,11 @@ declare global {
 export const ScrollToTop = () => {
   const location = useLocation();
   const isFirstRender = useRef(true);
+
+  // Initialize global click tracking for tel: and WhatsApp links once on mount
+  useEffect(() => {
+    initGlobalClickTracking();
+  }, []);
 
   useEffect(() => {
     window.scrollTo({

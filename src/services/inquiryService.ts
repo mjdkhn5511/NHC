@@ -1,3 +1,5 @@
+import { trackGenerateLead } from "../utils/analytics";
+
 export interface InquirySubmission {
   fullName: string;
   email: string;
@@ -104,6 +106,9 @@ export async function submitPatientInquiry(data: InquirySubmission): Promise<Inq
   } catch (err) {
     console.warn("LocalStorage backup write error:", err);
   }
+
+  // Track GA4 generate_lead conversion event safely
+  trackGenerateLead(typeof window !== "undefined" ? window.location.pathname : "/");
 
   return {
     success: true,
