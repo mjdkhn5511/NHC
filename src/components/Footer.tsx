@@ -106,7 +106,7 @@ export const Footer: React.FC = () => {
                   rel="noopener noreferrer"
                   className="hover:text-teal-400 transition-colors break-words"
                 >
-                  New Delhi, Delhi NCR, India (Level 4, Jasola District Centre, Shaheen Bagh, 110001)
+                  New Delhi, Delhi NCR, India (Level 4, Jasola District Centre, Shaheen Bagh, 110025)
                 </a>
               </div>
               <div className="flex items-center gap-2.5">

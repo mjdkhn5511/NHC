@@ -1051,7 +1051,7 @@ function getCriticalContactHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
               <h2 class="text-lg font-bold text-slate-900">Delhi NCR Central Coordination Office</h2>
               <p class="text-sm text-slate-600">
                 <a href="https://maps.google.com/?q=28.6139,77.2090" target="_blank" rel="noopener noreferrer" class="hover:text-teal-700 underline transition-colors">
-                  Level 4, Jasola District Centre, Shaheen Bagh, New Delhi, Delhi NCR, India. PIN 110001
+                  Level 4, Jasola District Centre, Shaheen Bagh, New Delhi, Delhi NCR, India. PIN 110025
                 </a>
               </p>
               <div class="pt-2 space-y-2 text-xs sm:text-sm text-slate-600">

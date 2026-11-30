@@ -194,7 +194,7 @@ export const Contact: React.FC = () => {
                   {currentLang === "ar" ? "خريطة الموقع الجغرافي – ندوة للرعاية الصحية" : currentLang === "fr" ? "Localisation géographique – Nadwa Healthcare" : currentLang === "ru" ? "Географическое расположение – Nadwa Healthcare" : "Office Location & Regional Map – New Delhi, Delhi NCR, India"}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-700 mt-1">
-                  Level 4, Jasola District Centre, Shaheen Bagh, New Delhi, Delhi NCR, India • Coordinates: 28.6139° N, 77.2090° E
+                  Level 4, Jasola District Centre, Shaheen Bagh, New Delhi, Delhi NCR 110025, India • Coordinates: 28.6139° N, 77.2090° E
                 </p>
               </div>
               <a
