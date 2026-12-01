@@ -18,8 +18,38 @@
       "permanent": true
     },
     {
+      "source": "/ar/blog/how-to-get-an-indian-medical-visa-in-2026",
+      "destination": "/ar/blog/indian-medical-visa-guide-documents-invitation-letter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/blog/how-to-get-an-indian-medical-visa-in-2026",
+      "destination": "/fr/blog/indian-medical-visa-guide-documents-invitation-letter",
+      "permanent": true
+    },
+    {
+      "source": "/ru/blog/how-to-get-an-indian-medical-visa-in-2026",
+      "destination": "/ru/blog/indian-medical-visa-guide-documents-invitation-letter",
+      "permanent": true
+    },
+    {
       "source": "/blog/complete-guide-indian-medical-visa-international-patients",
-      "destination": "/blog",
+      "destination": "/blog/indian-medical-visa-guide-documents-invitation-letter",
+      "permanent": true
+    },
+    {
+      "source": "/ar/blog/complete-guide-indian-medical-visa-international-patients",
+      "destination": "/ar/blog/indian-medical-visa-guide-documents-invitation-letter",
+      "permanent": true
+    },
+    {
+      "source": "/fr/blog/complete-guide-indian-medical-visa-international-patients",
+      "destination": "/fr/blog/indian-medical-visa-guide-documents-invitation-letter",
+      "permanent": true
+    },
+    {
+      "source": "/ru/blog/complete-guide-indian-medical-visa-international-patients",
+      "destination": "/ru/blog/indian-medical-visa-guide-documents-invitation-letter",
       "permanent": true
     },
     {
@@ -68,8 +98,38 @@
       "permanent": true
     },
     {
+      "source": "/ar/blog/cost-of-cardiac-surgery-india-vs-usa-uk",
+      "destination": "/ar/blog/heart-surgery-cost-in-india-guide",
+      "permanent": true
+    },
+    {
+      "source": "/fr/blog/cost-of-cardiac-surgery-india-vs-usa-uk",
+      "destination": "/fr/blog/heart-surgery-cost-in-india-guide",
+      "permanent": true
+    },
+    {
+      "source": "/ru/blog/cost-of-cardiac-surgery-india-vs-usa-uk",
+      "destination": "/ru/blog/heart-surgery-cost-in-india-guide",
+      "permanent": true
+    },
+    {
       "source": "/blog/liver-transplant-india-top-hospitals-costs-success-rates",
       "destination": "/blog/liver-transplant-cost-in-india-complete-guide",
+      "permanent": true
+    },
+    {
+      "source": "/ar/blog/liver-transplant-india-top-hospitals-costs-success-rates",
+      "destination": "/ar/blog/liver-transplant-cost-in-india-complete-guide",
+      "permanent": true
+    },
+    {
+      "source": "/fr/blog/liver-transplant-india-top-hospitals-costs-success-rates",
+      "destination": "/fr/blog/liver-transplant-cost-in-india-complete-guide",
+      "permanent": true
+    },
+    {
+      "source": "/ru/blog/liver-transplant-india-top-hospitals-costs-success-rates",
+      "destination": "/ru/blog/liver-transplant-cost-in-india-complete-guide",
       "permanent": true
     },
     {
@@ -78,8 +138,38 @@
       "permanent": true
     },
     {
+      "source": "/ar/blog/top-cancer-hospitals-delhi-ncr-advanced-therapies",
+      "destination": "/ar/blog/cancer-treatment-in-india-oncology-cost-guide",
+      "permanent": true
+    },
+    {
+      "source": "/fr/blog/top-cancer-hospitals-delhi-ncr-advanced-therapies",
+      "destination": "/fr/blog/cancer-treatment-in-india-oncology-cost-guide",
+      "permanent": true
+    },
+    {
+      "source": "/ru/blog/top-cancer-hospitals-delhi-ncr-advanced-therapies",
+      "destination": "/ru/blog/cancer-treatment-in-india-oncology-cost-guide",
+      "permanent": true
+    },
+    {
       "source": "/blog/robotic-knee-replacement-india-costs-recovery",
       "destination": "/blog/knee-hip-replacement-surgery-cost-india",
+      "permanent": true
+    },
+    {
+      "source": "/ar/blog/robotic-knee-replacement-india-costs-recovery",
+      "destination": "/ar/blog/knee-hip-replacement-surgery-cost-india",
+      "permanent": true
+    },
+    {
+      "source": "/fr/blog/robotic-knee-replacement-india-costs-recovery",
+      "destination": "/fr/blog/knee-hip-replacement-surgery-cost-india",
+      "permanent": true
+    },
+    {
+      "source": "/ru/blog/robotic-knee-replacement-india-costs-recovery",
+      "destination": "/ru/blog/knee-hip-replacement-surgery-cost-india",
       "permanent": true
     },
     {
@@ -88,13 +178,58 @@
       "permanent": true
     },
     {
+      "source": "/ar/blog/ivf-treatment-delhi-ncr-success-rates-costs",
+      "destination": "/ar/blog/ivf-fertility-treatment-in-india-cost-guide",
+      "permanent": true
+    },
+    {
+      "source": "/fr/blog/ivf-treatment-delhi-ncr-success-rates-costs",
+      "destination": "/fr/blog/ivf-fertility-treatment-in-india-cost-guide",
+      "permanent": true
+    },
+    {
+      "source": "/ru/blog/ivf-treatment-delhi-ncr-success-rates-costs",
+      "destination": "/ru/blog/ivf-fertility-treatment-in-india-cost-guide",
+      "permanent": true
+    },
+    {
       "source": "/blog/how-to-plan-medical-trip-india-step-by-step-guide",
       "destination": "/services",
       "permanent": true
     },
     {
+      "source": "/ar/blog/how-to-plan-medical-trip-india-step-by-step-guide",
+      "destination": "/ar/services",
+      "permanent": true
+    },
+    {
+      "source": "/fr/blog/how-to-plan-medical-trip-india-step-by-step-guide",
+      "destination": "/fr/services",
+      "permanent": true
+    },
+    {
+      "source": "/ru/blog/how-to-plan-medical-trip-india-step-by-step-guide",
+      "destination": "/ru/services",
+      "permanent": true
+    },
+    {
       "source": "/blog/why-international-patients-choose-delhi-ncr-medical-treatment",
       "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/ar/blog/why-international-patients-choose-delhi-ncr-medical-treatment",
+      "destination": "/ar/blog",
+      "permanent": true
+    },
+    {
+      "source": "/fr/blog/why-international-patients-choose-delhi-ncr-medical-treatment",
+      "destination": "/fr/blog",
+      "permanent": true
+    },
+    {
+      "source": "/ru/blog/why-international-patients-choose-delhi-ncr-medical-treatment",
+      "destination": "/ru/blog",
       "permanent": true
     },
     {
@@ -349,7 +484,7 @@
     },
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ]
 }
