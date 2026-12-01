@@ -6,26 +6,26 @@ import { Footer } from "./components/Footer";
 import { WhatsAppFloating } from "./components/WhatsAppFloating";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { Home } from "./pages/Home";
-import { About } from "./pages/About";
-import { Contact } from "./pages/Contact";
-import { PrivacyPolicy } from "./pages/PrivacyPolicy";
-import { Terms } from "./pages/Terms";
-import { MedicalDisclaimer } from "./pages/MedicalDisclaimer";
-import { NotFound } from "./pages/NotFound";
-import { Doctors } from "./pages/Doctors";
-import { Hospitals } from "./pages/Hospitals";
-import { Treatments } from "./pages/Treatments";
-import { TreatmentDetails } from "./pages/TreatmentDetails";
-import { DoctorDetails } from "./pages/DoctorDetails";
-import { HospitalDetails } from "./pages/HospitalDetails";
 
-// Lazy load secondary routes with code splitting
+// Code-split all non-critical routes with React.lazy() to minimize initial homepage JS bundle
 const EnquiryModal = lazy(() => import("./components/EnquiryModal").then(m => ({ default: m.EnquiryModal })));
+const Hospitals = lazy(() => import("./pages/Hospitals").then(m => ({ default: m.Hospitals })));
+const HospitalDetails = lazy(() => import("./pages/HospitalDetails").then(m => ({ default: m.HospitalDetails })));
+const Doctors = lazy(() => import("./pages/Doctors").then(m => ({ default: m.Doctors })));
+const DoctorDetails = lazy(() => import("./pages/DoctorDetails").then(m => ({ default: m.DoctorDetails })));
+const Treatments = lazy(() => import("./pages/Treatments").then(m => ({ default: m.Treatments })));
+const TreatmentDetails = lazy(() => import("./pages/TreatmentDetails").then(m => ({ default: m.TreatmentDetails })));
 const Services = lazy(() => import("./pages/Services").then(m => ({ default: m.Services })));
 const PatientStories = lazy(() => import("./pages/PatientStories").then(m => ({ default: m.PatientStories })));
+const About = lazy(() => import("./pages/About").then(m => ({ default: m.About })));
 const FAQs = lazy(() => import("./pages/FAQs").then(m => ({ default: m.FAQs })));
 const Blogs = lazy(() => import("./pages/Blogs").then(m => ({ default: m.Blogs })));
 const BlogDetails = lazy(() => import("./pages/BlogDetails").then(m => ({ default: m.BlogDetails })));
+const Contact = lazy(() => import("./pages/Contact").then(m => ({ default: m.Contact })));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy").then(m => ({ default: m.PrivacyPolicy })));
+const Terms = lazy(() => import("./pages/Terms").then(m => ({ default: m.Terms })));
+const MedicalDisclaimer = lazy(() => import("./pages/MedicalDisclaimer").then(m => ({ default: m.MedicalDisclaimer })));
+const NotFound = lazy(() => import("./pages/NotFound").then(m => ({ default: m.NotFound })));
 
 // Layout-preserving skeleton matching dark header banner to eliminate CLS (Cumulative Layout Shift)
 const PageLoader: React.FC = () => (

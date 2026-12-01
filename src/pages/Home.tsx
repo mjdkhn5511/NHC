@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, Suspense, lazy } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Building2, Stethoscope, Compass, FileCheck, ArrowUpRight, BookOpen } from "lucide-react";
+import { ArrowRight, Building2, Stethoscope, Compass, FileCheck, ArrowUpRight } from "lucide-react";
 import { SEOHead } from "../components/SEOHead";
 import { HeroSection } from "../components/HeroSection";
 import { TrustFeatureBand } from "../components/TrustFeatureBand";
@@ -8,19 +8,20 @@ import { WhyChooseSection } from "../components/WhyChooseSection";
 import { TreatmentCard } from "../components/TreatmentCard";
 import { HospitalCard } from "../components/HospitalCard";
 import { DoctorCard } from "../components/DoctorCard";
-import { Image } from "../components/Image";
-import { EnquiryForm } from "../components/EnquiryForm";
-import { FAQAccordion } from "../components/FAQAccordion";
-import { HomeSeoOverview } from "../components/HomeSeoOverview";
 import { treatmentsData } from "../data/treatmentsData";
 import { hospitalsData } from "../data/hospitalsData";
 import { doctorsData } from "../data/doctorsData";
 import { servicesJourneyData } from "../data/servicesData";
 import { patientStoriesData } from "../data/patientStoriesData";
-import { MedicalVisaSection } from "../components/MedicalVisaSection";
-import { blogsData } from "../data/blogsData";
 import { useLanguage } from "../context/LanguageContext";
 import { getLocalizedServiceStep, getLocalizedPatientStory, getLocalizedHospitalName, SPECIALTY_TRANSLATIONS } from "../utils/localizedData";
+
+// Lazy-load below-the-fold heavy sections to minimize initial mobile JS execution and FCP/LCP
+const MedicalVisaSection = lazy(() => import("../components/MedicalVisaSection").then(m => ({ default: m.MedicalVisaSection })));
+const HomeBlogsSpotlight = lazy(() => import("../components/HomeBlogsSpotlight").then(m => ({ default: m.HomeBlogsSpotlight })));
+const HomeSeoOverview = lazy(() => import("../components/HomeSeoOverview").then(m => ({ default: m.HomeSeoOverview })));
+const EnquiryForm = lazy(() => import("../components/EnquiryForm").then(m => ({ default: m.EnquiryForm })));
+const FAQAccordion = lazy(() => import("../components/FAQAccordion").then(m => ({ default: m.FAQAccordion })));
 
 interface HomeProps {
   onOpenConsultation: (preselectedTreatment?: string) => void;
@@ -174,7 +175,9 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
       </section>
 
       {/* 4.5 Dedicated Free Medical Visa for India Section */}
-      <MedicalVisaSection onOpenConsultation={() => onOpenConsultation("Medical Visa Assistance")} />
+      <Suspense fallback={null}>
+        <MedicalVisaSection onOpenConsultation={() => onOpenConsultation("Medical Visa Assistance")} />
+      </Suspense>
 
       {/* 5. Delhi NCR Hospital Directory Spotlight */}
       <section className="py-16 sm:py-24 bg-slate-50/70 border-y border-slate-200/80 content-auto">
@@ -416,91 +419,14 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
       </section>
 
       {/* 8.5 Medical Travel Guides & Blogs Spotlight */}
-      <section className="py-16 sm:py-24 bg-white border-t border-slate-100 content-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-50 text-teal-800 mb-2 border border-teal-200">
-                <BookOpen className="w-3.5 h-3.5 text-teal-700" />
-                <span>{t("homeBlogs.badge", "International Medical Travel Guides")}</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-                {t("homeBlogs.title", "Latest Clinical &")}{" "}
-                <span className="text-teal-700">{t("homeBlogs.titleHighlight", "Treatment Cost Guides")}</span>
-              </h2>
-              <p className="mt-2 text-xs sm:text-sm text-slate-600 max-w-xl">
-                {t("homeBlogs.desc", "Expert-reviewed surgery costs, recovery protocols, and medical visa guidance for patients from UAE, Saudi Arabia, Oman, Uzbekistan, and worldwide.")}
-              </p>
-            </div>
-            <Link
-              to={localizeUrl("/blog")}
-              className="inline-flex items-center gap-1 text-sm font-bold text-teal-700 hover:text-teal-800 transition-colors"
-            >
-              <span>{t("homeBlogs.viewAll", "Explore All 12 Medical Guides")}</span>
-              <ArrowRight className={`w-4 h-4 ${isRTL ? "rotate-180" : ""}`} />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {blogsData.slice(0, 3).map((blog) => (
-              <article
-                key={blog.id}
-                className="bg-white rounded-3xl border border-slate-200 shadow-xs hover:shadow-xl hover:border-teal-400 transition-all duration-300 flex flex-col overflow-hidden group"
-              >
-                <div className="relative h-48 overflow-hidden bg-slate-100 aspect-[16/9]">
-                  <Image
-                    src={blog.coverImage}
-                    alt={blog.h1Title}
-                    width={600}
-                    height={338}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 aspect-[16/9]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-                  <div className="absolute top-3 left-3">
-                    <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-teal-700 text-white shadow-xs">
-                      {blog.category}
-                    </span>
-                  </div>
-                  <div className="absolute bottom-3 left-3 text-white text-[11px] font-medium">
-                    {blog.readingTime} • {blog.publishDate}
-                  </div>
-                </div>
-
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <h3 className="text-base font-bold text-slate-900 group-hover:text-teal-700 transition-colors line-clamp-2 leading-snug">
-                      <Link to={localizeUrl(`/blog/${blog.slug}`)}>
-                        {blog.h1Title}
-                      </Link>
-                    </h3>
-                    <p className="mt-2 text-xs sm:text-sm text-slate-700 line-clamp-2 leading-relaxed">
-                      {blog.summary}
-                    </p>
-                  </div>
-                  <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
-                    <Link
-                      to={localizeUrl(`/blog/${blog.slug}`)}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-teal-700 hover:text-teal-800"
-                    >
-                      <span>{t("homeBlogs.readGuide", "Read Guide")}</span>
-                      <ArrowRight className={`w-3.5 h-3.5 group-hover:translate-x-1 transition-transform ${isRTL ? "rotate-180" : ""}`} />
-                    </Link>
-                    <button
-                      onClick={() => onOpenConsultation(blog.h1Title)}
-                      className="text-[11px] font-bold text-slate-700 hover:text-teal-800 bg-slate-100 hover:bg-slate-200 px-3 py-1 rounded-full cursor-pointer transition-colors"
-                    >
-                      {t("homeBlogs.costQuote", "Cost Quote")}
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Suspense fallback={null}>
+        <HomeBlogsSpotlight onOpenConsultation={onOpenConsultation} />
+      </Suspense>
 
       {/* 8.8 Comprehensive Medical Tourism SEO Knowledge Base & FAQs */}
-      <HomeSeoOverview />
+      <Suspense fallback={null}>
+        <HomeSeoOverview />
+      </Suspense>
 
       {/* 9. Prominent Consultation & Medical Enquiry Section */}
       <section className="py-16 sm:py-24 bg-gradient-to-b from-slate-50 to-teal-50/40 relative content-auto">
@@ -520,7 +446,9 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
           </div>
 
           <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-teal-100">
-            <EnquiryForm />
+            <Suspense fallback={<div className="h-96 rounded-2xl bg-slate-50 animate-pulse" />}>
+              <EnquiryForm />
+            </Suspense>
           </div>
         </div>
       </section>
@@ -541,7 +469,9 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
             </p>
           </div>
 
-          <FAQAccordion limit={5} showSearch={false} />
+          <Suspense fallback={<div className="h-64 rounded-2xl bg-slate-50 animate-pulse" />}>
+            <FAQAccordion limit={5} showSearch={false} />
+          </Suspense>
 
           <div className="mt-8 text-center">
             <Link

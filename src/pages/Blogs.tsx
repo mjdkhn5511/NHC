@@ -7,7 +7,7 @@ import { Image } from "../components/Image";
 import { blogsData } from "../data/blogsData";
 import { getWhatsAppUrl } from "../config/siteConfig";
 import { useLanguage } from "../context/LanguageContext";
-import { getLocalizedBlog } from "../utils/localizedData";
+import { getLocalizedBlog } from "../utils/localizedBlogData";
 
 interface BlogsProps {
   onOpenConsultation: (preselectedTopic?: string) => void;

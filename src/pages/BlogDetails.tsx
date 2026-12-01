@@ -10,7 +10,7 @@ import { blogsData } from "../data/blogsData";
 import { treatmentsData } from "../data/treatmentsData";
 import { getWhatsAppUrl } from "../config/siteConfig";
 import { useLanguage } from "../context/LanguageContext";
-import { getLocalizedBlog } from "../utils/localizedData";
+import { getLocalizedBlog } from "../utils/localizedBlogData";
 import { submitPatientInquiry } from "../services/inquiryService";
 
 interface BlogDetailsProps {
