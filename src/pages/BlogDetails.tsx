@@ -267,11 +267,11 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
             "url": "https://www.nadwahealthcare.com/images/brand-logo-square.png"
           }
         },
-        "datePublished": "2026-10-21",
-        "dateModified": "2026-11-07",
+        "datePublished": "2026-10-28",
+        "dateModified": "2026-12-03",
         "mainEntityOfPage": canonicalUrl
       },
-      {
+      ...(blog.faqs && blog.faqs.length > 0 ? [{
         "@type": "FAQPage",
         "@id": `${canonicalUrl}#faq`,
         "mainEntity": blog.faqs.map((f) => ({
@@ -282,7 +282,7 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
             "text": f.answer
           }
         }))
-      }
+      }] : [])
     ]
   };
 
@@ -293,6 +293,8 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
         description={blog.metaDescription || blog.summary}
         canonicalUrl={canonicalUrl}
         schemaData={schemaData}
+        ogType="article"
+        ogImage={blog.coverImage.startsWith('http') ? blog.coverImage : `https://www.nadwahealthcare.com${blog.coverImage}`}
       />
 
       <article className="bg-white min-h-screen w-full max-w-full min-w-0">
@@ -301,6 +303,7 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             {/* Breadcrumb Navigation */}
             <Breadcrumb
+              variant="light"
               items={[
                 { label: t("blogDetails.breadcrumbsBlogs", "Blogs"), href: localizeUrl("/blog") },
                 { label: blog.category }

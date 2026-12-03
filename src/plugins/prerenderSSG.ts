@@ -17,6 +17,7 @@ interface PageMetadata {
   description: string;
   canonicalUrl: string;
   ogImage?: string;
+  ogType?: string;
   schema?: object;
   lang?: 'en' | 'ar' | 'fr' | 'ru';
   dir?: 'ltr' | 'rtl';
@@ -2209,13 +2210,13 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
       <article class="bg-white min-h-screen">
         <header class="bg-slate-50/80 border-b border-slate-200/90 py-8 lg:py-10 text-start">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" class="py-2 text-xs md:text-sm text-slate-700">
+            <nav aria-label="Breadcrumb" class="py-2 text-xs md:text-sm text-slate-600">
               <ol class="flex items-center flex-wrap gap-1.5">
-                <li><a href="${prefix || '/'}" class="hover:text-teal-700 font-medium">${breadcrumbHome}</a></li>
-                <li><span class="text-slate-400">/</span></li>
-                <li><a href="${prefix}/blog" class="hover:text-teal-700 font-medium">${breadcrumbBlog}</a></li>
-                <li><span class="text-slate-400">/</span></li>
-                <li><span class="font-semibold text-slate-800" aria-current="page">${escapeHtml(loc.badge || blog.badge)}</span></li>
+                <li><a href="${prefix || '/'}" class="text-slate-600 hover:text-teal-700 font-medium">${breadcrumbHome}</a></li>
+                <li><span class="text-slate-500">/</span></li>
+                <li><a href="${prefix}/blog" class="text-slate-600 hover:text-teal-700 font-medium">${breadcrumbBlog}</a></li>
+                <li><span class="text-slate-500">/</span></li>
+                <li><span class="font-semibold text-slate-900" aria-current="page">${escapeHtml(loc.badge || blog.badge)}</span></li>
               </ol>
             </nav>
             <div class="mt-4 max-w-4xl">
@@ -2473,11 +2474,17 @@ function renderHtml(templateHtml: string, meta: PageMetadata): string {
     `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`
   );
 
-  // 6. Replace OG URL
+  // 6. Replace OG URL & OG Type
   html = html.replace(
     /<meta property="og:url" content=".*?" \/>/is,
     `<meta property="og:url" content="${meta.canonicalUrl}" />`
   );
+  if (meta.ogType) {
+    html = html.replace(
+      /<meta property="og:type" content=".*?" \/>/is,
+      `<meta property="og:type" content="${meta.ogType}" />`
+    );
+  }
 
   // 7. Replace OG Image if provided
   if (meta.ogImage) {
@@ -2514,16 +2521,13 @@ function renderHtml(templateHtml: string, meta: PageMetadata): string {
   const hreflangTags = [
     `<!-- Google Multilingual Hreflang Tags -->`,
     `<link rel="alternate" hreflang="en" href="${domain}${normalizedRoute || '/'}" />`,
-    `<link rel="alternate" hreflang="ar" href="${domain}/ar${normalizedRoute}" />`,
-    `<link rel="alternate" hreflang="fr" href="${domain}/fr${normalizedRoute}" />`,
-    `<link rel="alternate" hreflang="ru" href="${domain}/ru${normalizedRoute}" />`,
     `<link rel="alternate" hreflang="x-default" href="${domain}${normalizedRoute || '/'}" />`
   ].join('\n    ');
 
-  // 9. Inject Page-Specific Structured Data Schema
+  // 9. Inject Page-Specific Structured Data Schema (with matching id so SEOHead updates in-place without duplication)
   let schemaScript = '';
   if (meta.schema) {
-    schemaScript = `\n    <!-- Page Specific Structured Data -->\n    <script type="application/ld+json">\n${JSON.stringify(meta.schema, null, 2)}\n    </script>`;
+    schemaScript = `\n    <!-- Page Specific Structured Data -->\n    <script id="page-dynamic-schema" type="application/ld+json">\n${JSON.stringify(meta.schema, null, 2)}\n    </script>`;
   }
 
   html = html.replace('</head>', `    ${hreflangTags}${schemaScript}\n  </head>`);
@@ -3294,48 +3298,70 @@ export function prerenderSSGPlugin(): Plugin {
           : (blog.metaTitle.length > 50 ? blog.metaTitle : `${blog.metaTitle} | Nadwa`);
         const safeTitle = rawTitle.length <= 56 ? rawTitle : rawTitle.slice(0, 56);
 
+        const buildBlogSchema = (
+          blogUrl: string,
+          title: string,
+          desc: string,
+          faqsList: Array<{ question: string; answer: string }>
+        ) => ({
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'MedicalWebPage',
+              '@id': `${blogUrl}#webpage`,
+              'url': blogUrl,
+              'name': title,
+              'description': desc,
+              'aspect': ['Diagnosis', 'Treatment', 'Cost', 'Recovery', 'Medical Travel']
+            },
+            {
+              '@type': ['BlogPosting', 'Article'],
+              '@id': `${blogUrl}#article`,
+              'headline': title,
+              'description': desc,
+              'image': blog.coverImage.startsWith('http') ? blog.coverImage : `https://www.nadwahealthcare.com${blog.coverImage}`,
+              'author': {
+                '@type': 'Organization',
+                'name': blog.author,
+                'url': 'https://www.nadwahealthcare.com/'
+              },
+              'publisher': {
+                '@type': 'Organization',
+                'name': 'Nadwa Healthcare',
+                'logo': {
+                  '@type': 'ImageObject',
+                  'url': 'https://www.nadwahealthcare.com/images/brand-logo-square.png'
+                }
+              },
+              'datePublished': '2026-10-28',
+              'dateModified': '2026-12-03',
+              'mainEntityOfPage': blogUrl,
+              'url': blogUrl
+            },
+            ...(faqsList && faqsList.length > 0 ? [{
+              '@type': 'FAQPage',
+              '@id': `${blogUrl}#faq`,
+              'mainEntity': faqsList.map((f: any) => ({
+                '@type': 'Question',
+                'name': f.question,
+                'acceptedAnswer': {
+                  '@type': 'Answer',
+                  'text': f.answer
+                }
+              }))
+            }] : [])
+          ]
+        });
+
+        const enBlogUrl = `https://www.nadwahealthcare.com/blog/${blog.slug}`;
         pages.push({
           route: `/blog/${blog.slug}`,
           title: safeTitle,
           description: blog.metaDescription,
-          canonicalUrl: `https://www.nadwahealthcare.com/blog/${blog.slug}`,
+          canonicalUrl: enBlogUrl,
           ogImage: blog.coverImage,
-          schema: {
-            '@context': 'https://schema.org',
-            '@graph': [
-              {
-                '@type': ['BlogPosting', 'Article'],
-                'headline': blog.h1Title,
-                'description': blog.metaDescription,
-                'author': {
-                  '@type': 'Organization',
-                  'name': blog.author
-                },
-                'publisher': {
-                  '@type': 'Organization',
-                  'name': 'Nadwa Healthcare',
-                  'logo': {
-                    '@type': 'ImageObject',
-                    'url': 'https://www.nadwahealthcare.com/images/brand-logo-square.png'
-                  }
-                },
-                'datePublished': '2026-10-28',
-                'url': `https://www.nadwahealthcare.com/blog/${blog.slug}`,
-                'image': blog.coverImage.startsWith('http') ? blog.coverImage : `https://www.nadwahealthcare.com${blog.coverImage}`
-              },
-              ...(blog.faqs && blog.faqs.length > 0 ? [{
-                '@type': 'FAQPage',
-                'mainEntity': blog.faqs.map((f: any) => ({
-                  '@type': 'Question',
-                  'name': f.question,
-                  'acceptedAnswer': {
-                    '@type': 'Answer',
-                    'text': f.answer
-                  }
-                }))
-              }] : [])
-            ]
-          }
+          ogType: 'article',
+          schema: buildBlogSchema(enBlogUrl, blog.h1Title, blog.metaDescription, blog.faqs || [])
         });
 
         // Localized Blog Pre-rendering (/ar, /fr, /ru)
@@ -3344,12 +3370,15 @@ export function prerenderSSGPlugin(): Plugin {
           const rawLocTitle = loc.h1Title.includes('|')
             ? loc.h1Title
             : (loc.h1Title.length > 50 ? loc.h1Title : `${loc.h1Title} | Nadwa`);
+          const locBlogUrl = `https://www.nadwahealthcare.com/${lang}/blog/${blog.slug}`;
           pages.push({
             route: `/${lang}/blog/${blog.slug}`,
             title: rawLocTitle.slice(0, 56),
             description: blog.metaDescription,
-            canonicalUrl: `https://www.nadwahealthcare.com/${lang}/blog/${blog.slug}`,
+            canonicalUrl: locBlogUrl,
             ogImage: blog.coverImage,
+            ogType: 'article',
+            schema: buildBlogSchema(locBlogUrl, loc.h1Title, loc.summary || blog.metaDescription, loc.faqs || blog.faqs || []),
             lang: lang,
             dir: lang === 'ar' ? 'rtl' : 'ltr',
           });
@@ -3398,9 +3427,6 @@ export function prerenderSSGPlugin(): Plugin {
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
     <xhtml:link rel="alternate" hreflang="en" href="${domain}${norm || '/'}" />
-    <xhtml:link rel="alternate" hreflang="ar" href="${domain}/ar${norm}" />
-    <xhtml:link rel="alternate" hreflang="fr" href="${domain}/fr${norm}" />
-    <xhtml:link rel="alternate" hreflang="ru" href="${domain}/ru${norm}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${domain}${norm || '/'}" />
   </url>`;
       });

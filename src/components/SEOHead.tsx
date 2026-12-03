@@ -9,6 +9,7 @@ interface SEOHeadProps {
   canonicalUrl?: string;
   schemaData?: object;
   ogImage?: string;
+  ogType?: string;
 }
 
 export const SEOHead: React.FC<SEOHeadProps> = ({
@@ -16,7 +17,8 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   description,
   canonicalUrl,
   schemaData,
-  ogImage
+  ogImage,
+  ogType = "website"
 }) => {
   const { currentLang } = useLanguage();
   const location = useLocation();
@@ -66,6 +68,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     setMetaTag('meta[name="description"]', "name", "description", description);
 
     // Update Open Graph tags
+    setMetaTag('meta[property="og:type"]', "property", "og:type", ogType);
     setMetaTag('meta[property="og:title"]', "property", "og:title", finalTitle);
     setMetaTag('meta[property="og:description"]', "property", "og:description", description);
     setMetaTag('meta[property="og:url"]', "property", "og:url", finalCanonicalUrl);
@@ -107,11 +110,16 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
 
       const hreflangConfigs = [
         { lang: 'en', href: `${domain}${normalizedPath || '/'}` },
-        { lang: 'ar', href: `${domain}/ar${normalizedPath}` },
-        { lang: 'fr', href: `${domain}/fr${normalizedPath}` },
-        { lang: 'ru', href: `${domain}/ru${normalizedPath}` },
         { lang: 'x-default', href: `${domain}${normalizedPath || '/'}` },
       ];
+
+      // Remove any non-live hreflang alternates (ar, fr, ru)
+      ['ar', 'fr', 'ru'].forEach((deprecatedLang) => {
+        const oldTag = document.querySelector(`link[rel="alternate"][hreflang="${deprecatedLang}"]`);
+        if (oldTag && oldTag.parentNode) {
+          oldTag.parentNode.removeChild(oldTag);
+        }
+      });
 
       hreflangConfigs.forEach(({ lang, href }) => {
         let hlTag = document.querySelector(`link[rel="alternate"][hreflang="${lang}"]`);
@@ -145,7 +153,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
         existingScript.parentNode.removeChild(existingScript);
       }
     };
-  }, [title, description, finalCanonicalUrl, schemaData, ogImage, location.pathname, currentLang]);
+  }, [title, description, finalCanonicalUrl, schemaData, ogImage, ogType, location.pathname, currentLang]);
 
   return null;
 };
