@@ -2176,6 +2176,21 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
   const breadcrumbBlog = isAr ? 'المدونة' : isFr ? 'Blog' : isRu ? 'Блог' : 'Blog';
   const publishedText = isAr ? 'تاريخ النشر' : isFr ? 'Publié le' : isRu ? 'Опубликовано' : 'Published';
   const faqTitle = isAr ? 'الأسئلة الشائعة' : isFr ? 'Foire Aux Questions (FAQ)' : isRu ? 'Часто задаваемые вопросы (FAQ)' : 'Frequently Asked Questions (FAQs)';
+  const thHospital = isAr ? 'اسم المستشفى' : isFr ? 'Hôpital' : isRu ? 'Название клиники' : 'Hospital Name';
+  const thLocation = isAr ? 'الموقع' : isFr ? 'Ville / Secteur' : isRu ? 'Расположение' : 'Location';
+  const thAccreditations = isAr ? 'الاعتمادات الدولية' : isFr ? 'Accréditations' : isRu ? 'Аккредитация' : 'Accreditations';
+  const thSpecialties = isAr ? 'التخصصات الرئيسية' : isFr ? 'Spécialités phares' : isRu ? 'Ключевые направления' : 'Flagship Specialties';
+  const thDistance = isAr ? 'المسافة من مطار دلهي (DEL)' : isFr ? 'Distance aéroport DEL' : isRu ? 'От аэропорта Дели (DEL)' : 'Distance DEL Airport';
+  const thProcedure = isAr ? 'الإجراء الطبي / العملية' : isFr ? 'Procédure médicale' : isRu ? 'Процедура / Операция' : 'Procedure';
+  const thIndiaCost = isAr ? 'التكلفة في الهند (شاملة الباقة)' : isFr ? 'Coût en Inde (Forfait)' : isRu ? 'Стоимость в Индии (Пакет)' : 'India Cost (Package)';
+  const thWesternCost = isAr ? 'التكلفة في أمريكا / بريطانيا' : isFr ? 'Coût USA / France / UK' : isRu ? 'Стоимость в США / Европе' : 'Western Benchmark';
+  const thSavings = isAr ? 'نسبة التوفير' : isFr ? 'Économie' : isRu ? 'Экономия' : 'Savings';
+  const visaTableTitle = isAr ? 'فئات التأشيرة الطبية الهندية (مقارنة)' : isFr ? 'Catégories de visa médical indien (Comparatif)' : isRu ? 'Категории индийских медицинских виз (Сравнение)' : 'Indian Medical Visa Categories (Comparison)';
+  const visaTableBadge = isAr ? 'MED و MED-X' : isFr ? 'MED & MED-X' : isRu ? 'MED и MED-X' : 'MED & MED-X';
+  const thVisaCategory = isAr ? 'فئة التأشيرة' : isFr ? 'Catégorie de visa' : isRu ? 'Тип визы' : 'Visa Category';
+  const thBestFor = isAr ? 'الأفضل لـ' : isFr ? 'Idéal pour' : isRu ? 'Для каких целей' : 'Best For';
+  const thValidity = isAr ? 'الصلاحية وعدد الدخول' : isFr ? 'Validité & Entrées' : isRu ? 'Срок действия и въезд' : 'Validity & Entries';
+  const thProcessingTime = isAr ? 'مدة المعالجة' : isFr ? 'Délai de traitement' : isRu ? 'Срок оформления' : 'Processing Time';
 
   return `
   <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
@@ -2272,11 +2287,11 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
                       <table class="w-full text-start border-collapse text-xs sm:text-sm">
                       <thead>
                         <tr class="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
-                          <th class="py-2.5 px-3 text-start">Hospital Name</th>
-                          <th class="py-2.5 px-3 text-start">Location</th>
-                          <th class="py-2.5 px-3 text-start">Accreditations</th>
-                          <th class="py-2.5 px-3 text-start">Flagship Specialties</th>
-                          <th class="py-2.5 px-3 text-start text-teal-800">Distance DEL Airport</th>
+                          <th class="py-2.5 px-3 text-start">${thHospital}</th>
+                          <th class="py-2.5 px-3 text-start">${thLocation}</th>
+                          <th class="py-2.5 px-3 text-start">${thAccreditations}</th>
+                          <th class="py-2.5 px-3 text-start">${thSpecialties}</th>
+                          <th class="py-2.5 px-3 text-start text-teal-800">${thDistance}</th>
                         </tr>
                       </thead>
                       <tbody class="divide-y divide-slate-100">
@@ -2301,10 +2316,10 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
                       <table class="w-full text-start border-collapse text-xs sm:text-sm">
                       <thead>
                         <tr class="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
-                          <th class="py-2.5 px-3 text-start">Procedure</th>
-                          <th class="py-2.5 px-3 text-start text-teal-800">India Cost (Package)</th>
-                          <th class="py-2.5 px-3 text-start text-slate-700 font-bold">Western Benchmark</th>
-                          <th class="py-2.5 px-3 text-start text-emerald-700">Savings</th>
+                          <th class="py-2.5 px-3 text-start">${thProcedure}</th>
+                          <th class="py-2.5 px-3 text-start text-teal-800">${thIndiaCost}</th>
+                          <th class="py-2.5 px-3 text-start text-slate-700 font-bold">${thWesternCost}</th>
+                          <th class="py-2.5 px-3 text-start text-emerald-700">${thSavings}</th>
                         </tr>
                       </thead>
                       <tbody class="divide-y divide-slate-100">
@@ -2325,17 +2340,17 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
                 ${sec.visaTable && sec.visaTable.length > 0 ? `
                   <div class="my-6 overflow-hidden rounded-xl border border-slate-200">
                     <div class="bg-[#08221E] text-white px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between">
-                      <span>Indian Medical Visa Categories (Comparison)</span>
-                      <span class="text-teal-400 text-xs font-semibold">MED & MED-X</span>
+                      <span>${visaTableTitle}</span>
+                      <span class="text-teal-400 text-xs font-semibold">${visaTableBadge}</span>
                     </div>
                     <div class="overflow-x-auto">
                       <table class="w-full text-start border-collapse text-xs sm:text-sm">
                         <thead>
                           <tr class="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
-                            <th class="py-2.5 px-3 text-start">Visa Category</th>
-                            <th class="py-2.5 px-3 text-start">Best For</th>
-                            <th class="py-2.5 px-3 text-start">Validity & Entries</th>
-                            <th class="py-2.5 px-3 text-start text-teal-800">Processing Time</th>
+                            <th class="py-2.5 px-3 text-start">${thVisaCategory}</th>
+                            <th class="py-2.5 px-3 text-start">${thBestFor}</th>
+                            <th class="py-2.5 px-3 text-start">${thValidity}</th>
+                            <th class="py-2.5 px-3 text-start text-teal-800">${thProcessingTime}</th>
                           </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
@@ -3371,14 +3386,15 @@ export function prerenderSSGPlugin(): Plugin {
             ? loc.h1Title
             : (loc.h1Title.length > 50 ? loc.h1Title : `${loc.h1Title} | Nadwa`);
           const locBlogUrl = `https://www.nadwahealthcare.com/${lang}/blog/${blog.slug}`;
+          const locDesc = loc.metaDescription || loc.summary || blog.metaDescription;
           pages.push({
             route: `/${lang}/blog/${blog.slug}`,
             title: rawLocTitle.slice(0, 56),
-            description: blog.metaDescription,
+            description: locDesc,
             canonicalUrl: locBlogUrl,
             ogImage: blog.coverImage,
             ogType: 'article',
-            schema: buildBlogSchema(locBlogUrl, loc.h1Title, loc.summary || blog.metaDescription, loc.faqs || blog.faqs || []),
+            schema: buildBlogSchema(locBlogUrl, loc.h1Title, locDesc, loc.faqs || blog.faqs || []),
             lang: lang,
             dir: lang === 'ar' ? 'rtl' : 'ltr',
           });

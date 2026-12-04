@@ -337,8 +337,8 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
                   NHC
                 </div>
                 <div>
-                  <div className="font-bold text-slate-900">Nadwa Healthcare Clinical Coordination Desk</div>
-                  <div className="text-[11px] text-slate-600">Updated for 2026 • Medical Travel Guide</div>
+                  <div className="font-bold text-slate-900">{t("blogDetails.coordinationDeskName", "Nadwa Healthcare Clinical Coordination Desk")}</div>
+                  <div className="text-[11px] text-slate-600">{t("blogDetails.updatedGuideMeta", "Updated for 2026 • Medical Travel Guide")}</div>
                 </div>
               </div>
 
@@ -481,12 +481,10 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
               {/* INSTANT WHATSAPP ASSISTANCE BADGE */}
               <div className="bg-teal-50/70 rounded-2xl p-4 border border-teal-200 text-start">
                 <div className="text-xs font-bold text-teal-900 mb-1">
-                  {currentLang === "ar" ? "هل لديك تقارير طبية جاهزة؟" : "Have Medical Reports Ready?"}
+                  {t("blogDetails.reportsReadyTitle", "Have Medical Reports Ready?")}
                 </div>
                 <p className="text-[11px] text-slate-600 leading-relaxed mb-3">
-                  {currentLang === "ar"
-                    ? "تواصل مباشرة مع استشاريينا لمراجعة فورية مجانية للأشعة والتحاليل."
-                    : "Send scans directly to our clinical coordinators on WhatsApp for a fast evaluation."}
+                  {t("blogDetails.reportsReadyDesc", "Send scans directly to our clinical coordinators on WhatsApp for a fast evaluation.")}
                 </p>
                 <a
                   href={whatsappInquiryUrl}
@@ -495,7 +493,7 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
                   className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs transition-colors"
                 >
                   <MessageCircle className="w-3.5 h-3.5 fill-current" />
-                  <span>WhatsApp Reports</span>
+                  <span>{t("blogDetails.whatsappReportsBtn", "WhatsApp Reports")}</span>
                 </a>
               </div>
 

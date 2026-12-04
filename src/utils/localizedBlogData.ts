@@ -3,6 +3,8 @@ import { BLOG_CONTENT_TRANSLATIONS } from "../data/blogContentTranslations.ts";
 
 export const BLOG_LOCALIZATIONS: Record<string, Record<string, {
   h1Title: string;
+  metaTitle?: string;
+  metaDescription?: string;
   category: string;
   badge: string;
   readingTime: string;
@@ -22,6 +24,7 @@ export const BLOG_LOCALIZATIONS: Record<string, Record<string, {
   "indian-medical-visa-guide-documents-invitation-letter": {
     ar: {
       h1Title: "دليل الحصول على التأشيرة العلاجية للهند 2026: المستندات، الخطوات وخطاب الدعوة المجاني",
+      metaDescription: "دليل التأشيرة الطبية للهند 2026 (MED و MED-X): المستندات المطلوبة، خطوات التقديم، المدة، وخطاب دعوة المستشفى الرسمي مجاناً عبر ندوة للرعاية الصحية.",
       category: "السياحة العلاجية والتأشيرات",
       badge: "دليل التأشيرة الطبية للهند",
       readingTime: "8 دقائق قراءة",
@@ -29,6 +32,7 @@ export const BLOG_LOCALIZATIONS: Record<string, Record<string, {
     },
     ru: {
       h1Title: "Как получить медицинскую визу в Индию в 2026 году: пошаговое руководство, документы и приглашение",
+      metaDescription: "Полное руководство по медицинской визе в Индию 2026 (e-Medical Visa и MED-X): список документов, сроки, сборы и бесплатное приглашение (VIL) от клиники.",
       category: "Медицинский туризм и визы",
       badge: "Гид по медицинской визе",
       readingTime: "8 мин чтения",
@@ -36,6 +40,7 @@ export const BLOG_LOCALIZATIONS: Record<string, Record<string, {
     },
     fr: {
       h1Title: "Comment obtenir un visa médical pour l'Inde en 2026 : Guide complet, documents et lettre d'invitation gratuite",
+      metaDescription: "Guide complet 2026 du visa médical pour l'Inde (e-Medical Visa & MED-X) : documents requis, délais et lettre d'invitation hospitalière gratuite.",
       category: "Tourisme médical & Visas",
       badge: "Guide Visa Médical Inde",
       readingTime: "8 min de lecture",
@@ -534,19 +539,35 @@ export const BLOG_LOCALIZATIONS: Record<string, Record<string, {
 BLOG_LOCALIZATIONS["heart-surgery-cost-in-india-guide"] = BLOG_LOCALIZATIONS["cardiology-heart-surgery-india-cost-guide"];
 BLOG_LOCALIZATIONS["cancer-treatment-in-india-oncology-cost-guide"] = BLOG_LOCALIZATIONS["cancer-treatment-oncology-india-cost-guide"];
 
+function trimMetaDescription(text: string, maxLen = 158): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return `${(lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced).replace(/[,:;.\-—–]+$/, '')}.`;
+}
+
 export function getLocalizedBlog(blog: BlogPost, lang: string): BlogPost {
   if (lang === 'en') return blog;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const loc = (BLOG_LOCALIZATIONS[blog.id]?.[lang] || BLOG_LOCALIZATIONS[blog.slug]?.[lang]) as any;
   const contentLoc = BLOG_CONTENT_TRANSLATIONS[blog.id]?.[lang] || BLOG_CONTENT_TRANSLATIONS[blog.slug]?.[lang];
+  const localizedSummary = loc?.summary || blog.summary;
+  const localizedMetaDesc = loc?.metaDescription
+    ? trimMetaDescription(loc.metaDescription)
+    : loc?.summary
+    ? trimMetaDescription(loc.summary)
+    : blog.metaDescription;
 
   return {
     ...blog,
     h1Title: loc?.h1Title || blog.h1Title,
+    metaTitle: loc?.metaTitle || loc?.h1Title || blog.metaTitle,
+    metaDescription: localizedMetaDesc,
     category: loc?.category || blog.category,
     badge: loc?.badge || blog.badge,
     readingTime: loc?.readingTime || blog.readingTime,
-    summary: loc?.summary || blog.summary,
+    summary: localizedSummary,
     medicalTerms: contentLoc?.medicalTerms || loc?.medicalTerms || blog.medicalTerms,
     sections: contentLoc?.sections || loc?.sections || blog.sections,
     faqs: contentLoc?.faqs || loc?.faqs || blog.faqs,
