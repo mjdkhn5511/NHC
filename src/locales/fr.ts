@@ -325,6 +325,9 @@ export const fr = {
     disclaimerText: "NadwaHealthcare (NHC) est une agence indépendante de facilitation de tourisme médical. NHC ne fournit pas de soins directs, diagnostics ou avis médicaux. Tous les soins, chirurgies et actes sont délivrés exclusivement par des praticiens et hôpitaux agréés en Inde.",
     completeDisclaimer: "Avis de non-responsabilité complet",
     termsOfService: "Conditions Générales",
+    privacyPolicy: "Politique de Confidentialité",
+    termsConditions: "Conditions Générales",
+    medicalDisclaimer: "Avis de Non-Responsabilité",
     rights: "Tous droits réservés.",
   },
   treatmentsPage: {

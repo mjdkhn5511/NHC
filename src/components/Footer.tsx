@@ -264,15 +264,25 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            {legalLinks.map((item) => (
-              <Link
-                key={item.href}
-                to={localizeUrl(item.href)}
-                className="hover:text-teal-300 transition-colors text-slate-300 hover:underline"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {legalLinks.map((item) => {
+              const label =
+                item.href === "/privacy-policy"
+                  ? t("footer.privacyPolicy", "Privacy Policy")
+                  : item.href === "/terms-and-conditions"
+                  ? t("footer.termsConditions", "Terms and Conditions")
+                  : item.href === "/medical-disclaimer"
+                  ? t("footer.medicalDisclaimer", "Medical Disclaimer")
+                  : item.label;
+              return (
+                <Link
+                  key={item.href}
+                  to={localizeUrl(item.href)}
+                  className="hover:text-teal-300 transition-colors text-slate-300 hover:underline"
+                >
+                  {label}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </div>

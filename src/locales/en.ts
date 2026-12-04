@@ -325,6 +325,9 @@ export const en = {
     disclaimerText: "NadwaHealthcare (NHC) is an independent international medical travel facilitator and patient concierge coordinator. NHC does not provide medical treatment, diagnoses, surgical procedures, or individual medical advice. All healthcare services, diagnoses, surgery, and clinical care are rendered solely by licensed doctors, surgeons, and accredited hospitals in India. Treatment estimates are non-binding institutional approximations.",
     completeDisclaimer: "complete Medical Disclaimer",
     termsOfService: "Terms of Service",
+    privacyPolicy: "Privacy Policy",
+    termsConditions: "Terms and Conditions",
+    medicalDisclaimer: "Medical Disclaimer",
     rights: "All Rights Reserved.",
   },
   treatmentsPage: {

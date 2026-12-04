@@ -47,8 +47,8 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   })();
 
   useEffect(() => {
-    // Front-loaded title for optimal Google SEO ranking
-    const finalTitle = title.includes("Nadwa Healthcare") || title.includes("NadwaHealthcare")
+    // Front-loaded title for optimal Google SEO ranking (avoid duplicate brand suffix)
+    const finalTitle = title.includes("Nadwa") || title.includes("ندوة")
       ? title
       : `${title} | Nadwa Healthcare`;
     document.title = finalTitle;

@@ -50,7 +50,7 @@ const DISCLAIMER_DATA: Record<'en' | 'ar' | 'fr' | 'ru', DisclaimerContent> = {
     footerNote: "For further clarification on our operational structure, please write to our legal desk at"
   },
   ar: {
-    metaTitle: "إخلاء المسؤولية الطبية | ندوة للرعاية",
+    metaTitle: "إخلاء المسؤولية الطبية | ندوة للرعاية الصحية",
     metaDesc: "إخلاء المسؤولية الطبية والمعلومات الصحية الخاصة بخدمات واستشارات ندوة للرعاية الصحية للمرضى الدوليين.",
     breadcrumb: "إخلاء المسؤولية الطبية",
     badge: "تنويه سريري وقانوني هام",
@@ -71,7 +71,7 @@ const DISCLAIMER_DATA: Record<'en' | 'ar' | 'fr' | 'ru', DisclaimerContent> = {
     footerNote: "لأي استفسار إضافي بخصوص سياستنا التشغيلية والتنظيمية، يرجى مراسلة قسم الشؤون القانونية على"
   },
   fr: {
-    metaTitle: "Avis de Non-Responsabilité | Nadwa",
+    metaTitle: "Avis de Non-Responsabilité Médicale | Nadwa Healthcare",
     metaDesc: "Mentions légales et avertissement médical concernant les informations fournies par Nadwa Healthcare aux patients internationaux.",
     breadcrumb: "Avis de Non-Responsabilité",
     badge: "Avis Clinique & Juridique Essentiel",
@@ -92,7 +92,7 @@ const DISCLAIMER_DATA: Record<'en' | 'ar' | 'fr' | 'ru', DisclaimerContent> = {
     footerNote: "Pour toute précision relative à nos mentions légales et opérationnelles, contactez notre département juridique à"
   },
   ru: {
-    metaTitle: "Отказ от Ответственности | Nadwa",
+    metaTitle: "Медицинский Отказ от Ответственности | Nadwa Healthcare",
     metaDesc: "Правовая информация и медицинское предупреждение относительно консультационных материалов Nadwa Healthcare.",
     breadcrumb: "Отказ от ответственности",
     badge: "Важное клиническое и правовое уведомление",
