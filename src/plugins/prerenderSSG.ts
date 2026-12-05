@@ -84,7 +84,7 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
     ? 'Votre partenaire de confiance pour la sélection hospitalière, la coordination avec les spécialistes et un accompagnement complet en Inde.'
     : isRu
     ? 'Ваш надежный партнер по выбору аккредитованных клиник JCI и ведущих профессоров Индии с полным визовым сопровождением.'
-    : 'Your trusted partner for hospital selection, doctor coordination and personalized medical assistance in India. Get help navigating your treatment journey with care and confidence.';
+    : 'Your trusted partner to pick top hospitals, book leading doctors, and plan care in India. Get clear guidance for every step of your trip.';
 
   const cta1 = isAr ? 'احصل على استشارة مجانية' : isFr ? 'Consultation gratuite' : isRu ? 'Бесплатная консультация' : 'Get Free Consultation';
   const cta2 = isAr ? 'استعرض التخصصات' : isFr ? 'Explorer les soins' : isRu ? 'Направления лечения' : 'Explore Treatments';
@@ -93,20 +93,20 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
   const badgeVil = isAr ? '⚡ خطاب دعوة المستشفى (VIL) في 24–48 ساعة' : isFr ? '⚡ Lettre officielle d\'invitation (VIL) en 24–48h' : isRu ? '⚡ Официальное приглашение клиники (VIL) за 24–48 ч' : '⚡ Fast 24–48h Hospital Invitation Letter (VIL)';
   const badgeZero = isAr ? '🛡️ بدون رسوم خدمة' : isFr ? '🛡️ Zéro frais de service' : isRu ? '🛡️ Без скрытых комиссий' : '🛡️ Zero Service Fee';
 
-  const featSpecialtiesTitle = isAr ? 'التخصصات الطبية المميزة' : isFr ? 'Spécialités médicales de pointe' : isRu ? 'Ведущие медицинские направления' : 'Advanced Clinical Specialties';
-  const featSpecialtiesSubtitle = isAr ? 'نخبة من أكثر التدخلات الجراحية والعلاجية طلباً في مستشفيات دلهي إن سي آر' : isFr ? 'Les interventions et chirurgies les plus demandées à Delhi NCR' : isRu ? 'Наиболее востребованные хирургические и терапевтические направления' : 'High-success tertiary procedures across our partner quaternary hospital network';
+  const featSpecialtiesTitle = isAr ? 'التخصصات الطبية المميزة' : isFr ? 'Spécialités médicales de pointe' : isRu ? 'Ведущие медицинские направления' : 'Advanced Medical Specialties';
+  const featSpecialtiesSubtitle = isAr ? 'نخبة من أكثر التدخلات الجراحية والعلاجية طلباً في مستشفيات دلهي إن سي آر' : isFr ? 'Les interventions et chirurgies les plus demandées à Delhi NCR' : isRu ? 'Наиболее востребованные хирургические и терапевтические направления' : 'Trusted surgeries and care across top hospitals in Delhi NCR';
 
-  const featHospitalsTitle = isAr ? 'أشهر المستشفيات الشريكة في دلهي إن سي آر' : isFr ? 'Hôpitaux partenaires d\'excellence à Delhi NCR' : isRu ? 'Ведущие аккредитованные клиники Дели NCR' : 'Premier Quaternary Hospitals in Delhi NCR';
-  const featHospitalsSubtitle = isAr ? 'مستشفيات عالمية معتمدة من JCI وNABH مجهزة بأحدث تقنيات الروبوت دافنشي' : isFr ? 'Centres accrédités JCI & NABH dotés des technologies chirurgicales les plus modernes' : isRu ? 'Клиники с международной аккредитацией JCI и передовыми роботизированными системами' : 'JCI & NABH accredited quaternary medical centers with cutting-edge surgical infrastructure';
+  const featHospitalsTitle = isAr ? 'أشهر المستشفيات الشريكة في دلهي إن سي آر' : isFr ? 'Hôpitaux partenaires d\'excellence à Delhi NCR' : isRu ? 'Ведущие аккредитованные клиники Дели NCR' : 'Top Partner Hospitals in Delhi NCR';
+  const featHospitalsSubtitle = isAr ? 'مستشفيات عالمية معتمدة من JCI وNABH مجهزة بأحدث تقنيات الروبوت دافنشي' : isFr ? 'Centres accrédités JCI & NABH dotés des technologies chirurgicales les plus modernes' : isRu ? 'Клиники с международной аккредитацией JCI и передовыми роботизированными системами' : 'JCI and NABH approved hospitals with modern robotic care suites';
 
-  const featDoctorsTitle = isAr ? 'كبار الجراحين ورؤساء الأقسام الطبية' : isFr ? 'Chirurgiens et chefs de département de renommée mondiale' : isRu ? 'Ведущие профессора и главные хирурги' : 'Distinguished Department Chairs & Chief Surgeons';
-  const featDoctorsSubtitle = isAr ? 'أطباء معتمدون دولياً يتمتعون بخبرات تتجاوز 25 إلى 40 عاماً من النجاح السريري' : isFr ? 'Spécialistes de renommée internationale cumulant plus de 25 à 40 ans d\'expérience' : isRu ? 'Специалисты мирового уровня с клиническим стажем от 25 до 40 лет' : 'Internationally trained clinicians with 25 to 40+ years of verified quaternary surgical outcomes';
+  const featDoctorsTitle = isAr ? 'كبار الجراحين ورؤساء الأقسام الطبية' : isFr ? 'Chirurgiens et chefs de département de renommée mondiale' : isRu ? 'Ведущие профессора и главные хирурги' : 'Senior Surgeons & Department Chairs';
+  const featDoctorsSubtitle = isAr ? 'أطباء معتمدون دولياً يتمتعون بخبرات تتجاوز 25 إلى 40 عاماً من النجاح السريري' : isFr ? 'Spécialistes de renommée internationale cumulant plus de 25 à 40 ans d\'expérience' : isRu ? 'Специалисты мирового уровня с клиническим стажем от 25 до 40 лет' : 'Top doctors with 25 to 40+ years of surgical experience';
 
   const journeyTitle = isAr ? 'رحلتك العلاجية خطوة بخطوة' : isFr ? 'Votre parcours de soins étape par étape' : isRu ? 'Этапы организации вашего лечения' : 'Your 4-Step Medical Travel Pathway';
-  const journeySubtitle = isAr ? 'تنسيق مباشر وسلس من اللحظة الأولى وحتى تمام التعافي والعودة سالماً' : isFr ? 'Une prise en charge transparente dès l\'envoi de vos dossiers jusqu\'au retour chez vous' : isRu ? 'Полное сопровождение от первой консультации до реабилитации и возвращения домой' : 'Clear, structured patient navigation from first diagnostic review to discharge follow-up';
+  const journeySubtitle = isAr ? 'تنسيق مباشر وسلس من اللحظة الأولى وحتى تمام التعافي والعودة سالماً' : isFr ? 'Une prise en charge transparente dès l\'envoi de vos dossiers jusqu\'au retour chez vous' : isRu ? 'Полное сопровождение от первой консультации до реабилитации и возвращения домой' : 'Simple steps from your first report review to safe care and follow-up';
 
   const storiesTitle = isAr ? 'قصص وتجارب المرضى الدوليين' : isFr ? 'Témoignages de nos patients internationaux' : isRu ? 'Отзывы и истории наших пациентов' : 'Verified International Patient Journeys';
-  const storiesSubtitle = isAr ? 'تجارب واقعية لمرضى استعادوا صحتهم بعد تلقي الرعاية في كبرى مستشفيات الهند' : isFr ? 'Des histoires réelles de patients ayant retrouvé la santé dans nos hôpitaux partenaires' : isRu ? 'Реальные истории пациентов, успешно прошедших лечение в ведущих клиниках Индии' : 'Documented case studies of patients successfully treated across premier Delhi NCR hospital centers';
+  const storiesSubtitle = isAr ? 'تجارب واقعية لمرضى استعادوا صحتهم بعد تلقي الرعاية في كبرى مستشفيات الهند' : isFr ? 'Des histoires réelles de patients ayant retrouvé la santé dans nos hôpitaux partenaires' : isRu ? 'Реальные истории пациентов, успешно прошедших лечение в ведущих клиниках Индии' : 'Real patient stories from top hospitals in Delhi NCR';
 
   const homeSeo = HOME_SEO_OVERVIEW[lang] || HOME_SEO_OVERVIEW.en;
 
@@ -302,7 +302,7 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
                       </h3>
                       <p class="text-xs font-semibold text-teal-700 mb-3">${hosp.bedCapacity} ${isAr ? 'سرير سريري' : isFr ? 'lits' : isRu ? 'коек' : 'Beds'} • ${hosp.accreditation.join(', ')}</p>
                       <p class="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed mb-4">
-                        ${hosp.fullOverview}
+                        ${localizedHosp.shortDesc}
                       </p>
                     </div>
                     <div class="pt-4 border-t border-slate-100">
@@ -369,7 +369,7 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
                       <p class="text-xs font-semibold text-teal-700 mb-1">${locDoc.designation}</p>
                       <p class="text-xs text-slate-700 mb-3">${doc.hospitalName} • ${doc.experienceYears}+ ${isAr ? 'سنوات خبرة' : isFr ? 'ans d\'expérience' : isRu ? 'лет опыта' : 'Years Experience'}</p>
                       <p class="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed mb-4">
-                        ${doc.bio}
+                        ${doc.bio.split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.')}
                       </p>
                     </div>
                     <div class="pt-4 border-t border-slate-100">
@@ -466,8 +466,15 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
               ${homeSeo.h2Title}
             </h2>
           </div>
-          <div class="space-y-6 text-sm sm:text-base text-slate-700 leading-relaxed mb-16">
-            ${homeSeo.paragraphs.map(p => `<p class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs">${p}</p>`).join('')}
+          <div class="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed mb-12">
+            ${homeSeo.paragraphs.map(p => `<p class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">${p}</p>`).join('')}
+            ${(homeSeo.highlights && homeSeo.highlights.length > 0) ? `
+              <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-2xs">
+                ${homeSeo.highlightsTitle ? `<h3 class="text-base sm:text-lg font-bold text-slate-900 mb-3">${homeSeo.highlightsTitle}</h3>` : ''}
+                <ul class="space-y-2 text-sm text-slate-700">
+                  ${homeSeo.highlights.map(item => `<li>✓ ${item}</li>`).join('')}
+                </ul>
+              </div>` : ''}
           </div>
 
           <!-- SEO FAQs Section -->

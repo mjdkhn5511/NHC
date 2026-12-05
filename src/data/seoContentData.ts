@@ -5,6 +5,8 @@ export interface SeoOverviewData {
   h2Title: string;
   badge: string;
   paragraphs: string[];
+  highlightsTitle?: string;
+  highlights?: string[];
   faqsTitle: string;
   faqs: {
     question: string;
@@ -14,31 +16,40 @@ export interface SeoOverviewData {
 
 export const HOME_SEO_OVERVIEW: Record<'en' | 'ar' | 'fr' | 'ru', SeoOverviewData> = {
   en: {
-    badge: "Official Medical Tourism Guide",
-    h2Title: "Comprehensive Medical Tourism in India: Premier JCI Hospitals & Specialist Care in Delhi NCR",
+    badge: "Official Medical Travel Guide",
+    h2Title: "Medical Care in India: Top Hospitals & Doctors in Delhi NCR",
     paragraphs: [
-      "India has established itself as one of the world's leading destinations for overseas medical travelers seeking complex tertiary and quaternary healthcare. Delhi NCR—encompassing New Delhi, Gurugram, Noida, and Faridabad—features the highest concentration of globally accredited healthcare institutions certified by Joint Commission International (JCI) and the National Accreditation Board for Hospitals & Healthcare Providers (NABH). Flagship healthcare institutions such as Medanta – The Medicity, Fortis Escorts Heart Institute, Indraprastha Apollo Hospitals, Fortis Memorial Research Institute (FMRI), Max Super Speciality Hospital Saket, and Artemis Hospital offer world-class medical infrastructure, fourth-generation da Vinci Xi robotic surgery platforms, CyberKnife VSI, and 3-Tesla intraoperative MRIs with clinical success rates rivaling premier medical centers across North America and Western Europe.",
-      "Patients from the Middle East, Central Asia, Africa, and Western nations travel to Delhi NCR for advanced cardiac surgery, robotic knee and hip replacements, comprehensive oncology, endoscopic neurosurgery, and living-donor organ transplants (liver and kidney). With treatment costs 70% to 90% lower than private healthcare costs in the United States, United Kingdom, Canada, or the UAE, and zero waiting periods for critical surgeries, India combines unprecedented clinical excellence with substantial affordability.",
-      "Nadwa Healthcare (NHC) operates as an official facilitation and patient guidance desk, offering independent, zero-fee coordination. We bridge international medical travelers with verified department chairs and chief surgeons. Foreign patients receive direct hospital second opinions, transparent institutional treatment packages, and itemized cost breakdowns with zero agency markups or hidden fees.",
-      "Our comprehensive medical travel concierge ensures complete peace of mind. We coordinate with accredited partner hospital desks to issue official Indian Medical Visa (MED / MED-X) Invitation Letters (VIL) within 24 to 48 hours. From complimentary airport pickup at Indira Gandhi International Airport (DEL) and dedicated multilingual medical interpreters (Arabic, French, Russian, English) to affordable guest accommodation selection and post-discharge recovery follow-up, Nadwa Healthcare supports every patient with warmth and professional dedication."
+      "India is a top place for safe and modern health care. Every year, thousands of global guests visit Delhi NCR for planned care. Delhi NCR covers New Delhi, Gurugram, Noida, and Faridabad.",
+      "This region hosts many hospitals approved by JCI and NABH. Key centers are Medanta, Apollo, Fortis FMRI, Fortis Escorts, Max Saket, and Artemis. Doctors use smart tools like robotic arms, CyberKnife, and 3T MRI scans. Results match top centers in the US and Europe.",
+      "Guests travel from the Middle East, Africa, Central Asia, Europe, and the US. Common care covers heart surgery, knee and hip joints, cancer care, brain and spine work, and transplants. Costs stay 70% to 90% lower than private bills in the US, UK, or UAE. Patients also skip long wait times.",
+      "Nadwa Healthcare (NHC) helps foreign patients at zero cost. Our team links you straight to head doctors and hospital desks. You get clear care plans and full USD price quotes. There are no middleman markups or hidden charges.",
+      "Our team guides you from home until you heal well. Partner hospitals send Indian Medical Visa Letters (VIL) in 24 to 48 hours. We also set up free New Delhi (DEL) airport rides, Arabic, French, and Russian translators, nearby stays, and post-care video calls."
     ],
-    faqsTitle: "Frequently Asked Questions About Medical Travel to Delhi NCR, India",
+    highlightsTitle: "Key Benefits for Patients in Delhi NCR",
+    highlights: [
+      "Direct access to JCI and NABH approved hospitals near New Delhi airport (DEL).",
+      "Free second opinions from senior doctors within 24 hours.",
+      "Hospital Visa Invitation Letters (VIL) sent in 24 to 48 hours for free.",
+      "Save 70% to 90% and pay your bills straight at the hospital desk.",
+      "Free Arabic, French, Russian, and English help during your trip."
+    ],
+    faqsTitle: "Common Questions About Medical Trips to India",
     faqs: [
       {
-        question: "Why do international patients prioritize Delhi NCR hospitals over other medical tourism destinations?",
-        answer: "Delhi NCR houses India's most advanced JCI and NABH accredited hospitals, world-renowned surgeons with international fellowships, state-of-the-art robotic suites, dedicated international patient lounges, and direct flight connectivity via Indira Gandhi International Airport (DEL)."
+        question: "Why do global guests pick Delhi NCR hospitals in India?",
+        answer: "Delhi NCR holds India's largest group of JCI and NABH approved hospitals. Senior doctors train globally. Surgical tools are modern, wait times are short, and direct flights land at New Delhi airport (DEL)."
       },
       {
-        question: "How does Nadwa Healthcare provide 100% free medical coordination with zero service fees?",
-        answer: "Nadwa Healthcare works directly through accredited hospital international facilitation agreements. Patients pay hospital fees directly to the hospital billing desk with zero agency markups, zero registration fees, and zero consultation surcharges."
+        question: "Why is Nadwa Healthcare 100% free for patients?",
+        answer: "Nadwa Healthcare works straight with partner hospitals. Patients pay all care bills directly at the hospital desk. We charge zero service fees."
       },
       {
-        question: "How quickly can I obtain an official Indian Medical Visa Invitation Letter (VIL)?",
-        answer: "Upon submitting patient and attendant passport copies alongside recent medical reports, our hospital partners issue the official Visa Invitation Letter on hospital letterhead with diplomatic endorsement within 24 to 48 business hours."
+        question: "How fast can I get an Indian Medical Visa Letter (VIL)?",
+        answer: "Send your passport copy and scan reports. Partner hospitals issue your official Visa Letter in 24 to 48 hours."
       },
       {
-        question: "What is included in the free hospital medical opinion?",
-        answer: "A free medical opinion includes an evaluation of your diagnostic reports by senior department heads, a suggested surgical or medical treatment protocol, estimated hospital stay, post-discharge recovery timeline, and itemized cost estimates."
+        question: "What is inside the free hospital medical opinion?",
+        answer: "A senior doctor checks your scans and notes. You receive a clear care plan, expected days in India, healing time, and a USD cost quote."
       }
     ]
   },

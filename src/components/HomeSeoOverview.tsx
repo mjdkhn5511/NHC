@@ -27,12 +27,29 @@ export const HomeSeoOverview: React.FC = () => {
         </div>
 
         {/* Informative Body Paragraphs */}
-        <div className="space-y-5 text-sm sm:text-base text-slate-700 leading-relaxed bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-xs">
+        <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed bg-white rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-xs">
           {data.paragraphs.map((p, i) => (
-            <p key={i} className="text-justify">
+            <p key={i}>
               {p}
             </p>
           ))}
+          {data.highlights && data.highlights.length > 0 && (
+            <div className="mt-6 pt-5 border-t border-slate-100">
+              {data.highlightsTitle && (
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-3">
+                  {data.highlightsTitle}
+                </h3>
+              )}
+              <ul className="space-y-2 text-sm text-slate-700">
+                {data.highlights.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="text-teal-700 font-bold">✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         {/* Deep FAQs Section */}

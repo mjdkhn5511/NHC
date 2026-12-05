@@ -1645,195 +1645,200 @@ export const blogsData: BlogPost[] = [
     author: "Nadwa Healthcare Clinical Coordination Desk",
     coverImage: "/images/bone-marrow-guide.webp",
     targetCountries: ["UAE", "Saudi Arabia", "Oman", "Qatar", "Kuwait", "Uzbekistan", "Kazakhstan", "Nigeria", "Kenya"],
-    summary: "Our bones do much more than provide a rigid framework or facilitate locomotion. Deep inside their hollow centers lies a vital, life-sustaining factory operating continuously: Bone Marrow. Responsible for producing billions of new blood cells every single day—erythrocytes, leukocytes, and platelets—bone marrow is the biological epicenter of oxygen transport, immune defense, and hemostatic clotting. This clinical guide covers the structural differences between red and yellow marrow, hematopoiesis, major bone marrow diseases (leukemia, aplastic anemia, multiple myeloma, MDS), diagnostic workups, bone marrow transplants (BMT), and why international patients travel to Delhi NCR, India for specialized quaternary hematology care.",
+    summary: "Bones do more than hold your body upright. Inside your large bones sits a soft tissue called bone marrow. Every day, healthy bone marrow makes millions of new blood cells. These cells carry oxygen, fight infections, and stop bleeding. In this guide, you will learn the types of bone marrow, key warning signs, major blood disorders, and how Bone Marrow Transplants (BMT) work in Delhi NCR, India.",
     medicalTerms: [
       {
-        term: "Hematopoiesis (Hemopoiesis)",
-        simpleExplanation: "The continuous biological process within red bone marrow through which multipotent stem cells replicate and differentiate into all mature blood cell types."
+        term: "Hematopoiesis (Blood Cell Production)",
+        simpleExplanation: "The daily process inside red bone marrow where stem cells grow into new red blood cells, white blood cells, and platelets."
       },
       {
-        term: "Hematopoietic Stem Cells (HSCs)",
-        simpleExplanation: "Foundational master cells residing in bone marrow that possess the unique ability to self-renew and produce all mature blood lineages (red cells, white cells, and platelets)."
+        term: "Stem Cells (Master Blood Cells)",
+        simpleExplanation: "Special early cells inside your marrow. They can grow and turn into every type of blood cell your body needs."
       },
       {
-        term: "Allogeneic vs. Autologous BMT",
-        simpleExplanation: "An autologous transplant utilizes the patient's own pre-harvested stem cells, whereas an allogeneic transplant utilizes genetically matched stem cells from a sibling or donor."
+        term: "Allogeneic vs. Autologous Transplant",
+        simpleExplanation: "An autologous transplant uses the patient's own healthy stem cells. An allogeneic transplant uses matched stem cells from a brother, sister, or donor."
       },
       {
         term: "Graft-versus-Host Disease (GvHD)",
-        simpleExplanation: "An immune complication following allogeneic transplantation where newly engrafted donor immune cells perceive the recipient's tissues as foreign and mount an attack."
+        simpleExplanation: "A side effect after donor transplant where new donor immune cells react against the patient's body tissues."
       }
     ],
     sections: [
       {
-        h2: "What is Bone Marrow? The Body's Primary Blood-Forming Factory",
+        h2: "What is Bone Marrow? The Body's Blood Factory",
         paragraphs: [
-          "Bone marrow is the soft, spongy, highly vascularized gelatinous tissue that fills the internal medullary cavities and trabecular spaces of large bones. Far from being inert calcium structures, bones such as the pelvis (hip bones), femurs (thigh bones), sternum (breastbone), ribs, and vertebrae house a dynamic cellular microenvironment shielded within mineralized cortical bone.",
-          "Weighing approximately 2.5 to 3 kilograms in an adult (comprising roughly 4% to 5% of total body mass), bone marrow serves as the primary hematopoietic organ of the human body. Every single second, healthy marrow synthesizes and releases approximately 2 to 3 million new red blood cells into systemic circulation, alongside thousands of white blood cells and platelets, maintaining biological equilibrium."
+          "Bone marrow is the soft, spongy tissue inside your large bones. You find most of it in the hip bones, thigh bones, chest bone, ribs, and spine. Hard outer bone keeps this delicate tissue safe.",
+          "In an adult, bone marrow weighs about 2.5 to 3 kilograms. Even though it feels hidden, it works non-stop every day. Each second, healthy marrow sends millions of fresh blood cells into your bloodstream."
+        ],
+        bulletPoints: [
+          "Soft spongy core found inside hip, thigh, spine, and chest bones",
+          "Makes 2 to 3 million new red blood cells every single second",
+          "Supports oxygen flow, immune protection, and normal clotting"
         ]
       },
       {
         h2: "Types of Bone Marrow: Red Marrow vs. Yellow Marrow",
         paragraphs: [
-          "Human bone marrow exists in two distinct anatomical and functional forms:"
+          "Your body has two types of bone marrow. Each type has a clear job."
         ],
         h3List: [
           {
-            h3: "1. Red Bone Marrow (Medulla Ossium Rubra)",
+            h3: "1. Red Bone Marrow (Active Blood Factory)",
             paragraphs: [
-              "Red bone marrow is the active blood-cell factory of the body. Interwoven with sinusoidal blood capillaries, it contains hematopoietic stem cells (HSCs), early precursor cells, macrophages, and adventitial reticular cells.",
-              "At birth, virtually 100% of the skeleton contains red bone marrow to support rapid neonatal growth. As we age, progressive skeletal remodeling replaces active red marrow in long extremity bones with yellow marrow. In adults, active red marrow remains concentrated in the axial skeleton: the pelvic iliac crest, sternum, ribs, vertebrae, and cranial bones."
+              "Red bone marrow makes blood cells. It holds stem cells, early blood cells, and rich tiny blood vessels.",
+              "Newborn babies have red marrow in almost every bone. As children grow, fat replaces red marrow in the arms and legs. In adults, active red marrow stays mostly in the hips, spine, ribs, and breastbone."
             ]
           },
           {
-            h3: "2. Yellow Bone Marrow (Medulla Ossium Flava)",
+            h3: "2. Yellow Bone Marrow (Fat & Backup Reserve)",
             paragraphs: [
-              "Composed predominantly of adipocytes (fat cells), yellow marrow acts as an essential lipid and energy reservoir for the body. It also contains mesenchymal stem cells (MSCs)—multipotent stromal cells capable of generating osteoblasts (bone), chondrocytes (cartilage), and adipose tissue.",
-              "Crucially, yellow bone marrow retains cellular plasticity. During critical clinical emergencies—such as severe acute hemorrhage, hemolytic crisis, or profound hypoxia—yellow marrow can undergo retro-conversion back into active red marrow to massively expand blood production."
+              "Yellow marrow holds mostly fat cells that store energy. It also stores special cells that help build bone, fat, and cartilage.",
+              "Yellow marrow acts as a safety backup. If you lose a lot of blood or face severe anemia, yellow marrow can turn back into active red marrow to boost blood cell counts."
             ]
           }
         ]
       },
       {
-        h2: "Core Functions of Bone Marrow: Sustaining Life Through Blood Production",
+        h2: "Main Functions of Bone Marrow",
         paragraphs: [
-          "Under precise chemical and hormonal signaling (such as erythropoietin from the kidneys and thrombopoietin from the liver), bone marrow stem cells differentiate into three vital cell lineages:"
+          "Signals from your kidneys and liver guide bone marrow stem cells to build three main blood parts:"
         ],
         bulletPoints: [
-          "Red Blood Cells (Erythrocytes): Loaded with iron-rich hemoglobin, RBCs transport oxygen from alveolar lung capillaries to trillions of metabolically active cells across every tissue and organ, while scavenging carbon dioxide back to the lungs. Low levels or dysfunction of RBCs results in clinical anemia, tissue hypoxia, dizziness, and chronic exhaustion.",
-          "White Blood Cells (Leukocytes): The core defense line of the human immune system. Red marrow produces neutrophils (frontline bacterial infection fighters), lymphocytes (T-cells, B-cells synthesizing antibodies, and Natural Killer cells), monocytes (tissue macrophages that engulf cellular debris), eosinophils (combating parasites and allergens), and basophils (regulating inflammatory histamine release).",
-          "Platelets (Thrombocytes): Tiny anucleate cell fragments shed by giant bone marrow cells called megakaryocytes. When a vascular injury occurs, platelets rapidly adhere to exposed subendothelial collagen, aggregate, and trigger the coagulation cascade to create a stable fibrin clot that stops bleeding."
+          "Red Blood Cells (Carry Oxygen): Red cells carry iron-rich hemoglobin from your lungs to all organs and tissues. Too few red cells cause anemia, tiredness, pale skin, and short breath.",
+          "White Blood Cells (Fight Germs): White cells protect you from bacteria, viruses, and other germs. When white cells drop too low, even minor infections can become serious.",
+          "Platelets (Stop Bleeding): Platelets are tiny cell pieces that plug cuts and seal blood vessels. Low platelets lead to easy bruising, nosebleeds, and bleeding gums."
         ]
       },
       {
         h2: "Common Bone Marrow Diseases & Disorders",
         paragraphs: [
-          "When genetic mutations, toxic chemicals, autoimmune attacks, or ionizing radiation disrupt the marrow microenvironment, severe hematologic diseases develop:"
+          "Cell changes, toxins, immune attacks, or radiation can harm bone marrow. When marrow slows down or grows out of control, serious blood illnesses can appear:"
         ],
         h3List: [
           {
             h3: "1. Leukemia (Blood and Marrow Cancer)",
             paragraphs: [
-              "Leukemia occurs when stem cells undergo malignant transformation, resulting in rapid, uncontrolled production of abnormal, immature white blood cells (blasts). These leukemic blasts cannot fight infections and progressively crowd out healthy erythroid and megakaryocytic precursors, causing anemia and bleeding.",
-              "Major subtypes include Acute Myeloid Leukemia (AML), Acute Lymphoblastic Leukemia (ALL), Chronic Myeloid Leukemia (CML), and Chronic Lymphocytic Leukemia (CLL)."
+              "In leukemia, bone marrow makes too many weak, abnormal white blood cells. These abnormal cells do not fight germs well. They crowd out healthy red cells and platelets.",
+              "Common types include Acute Myeloid Leukemia (AML), Acute Lymphoblastic Leukemia (ALL), Chronic Myeloid Leukemia (CML), and Chronic Lymphocytic Leukemia (CLL)."
             ]
           },
           {
-            h3: "2. Aplastic Anemia (Bone Marrow Failure)",
+            h3: "2. Aplastic Anemia (Marrow Failure)",
             paragraphs: [
-              "A rare, life-threatening condition in which hematopoietic stem cells are damaged or destroyed—frequently through an autoimmune cytotoxic T-cell response—resulting in profound pancytopenia (simultaneous deficiency of RBCs, WBCs, and platelets).",
-              "Patients experience severe fatigue, recurrent infections, and spontaneous mucosal bleeding that require urgent immunosuppressive therapy or a bone marrow transplant."
+              "Aplastic anemia happens when stem cells are damaged and stop making enough blood cells. Red cells, white cells, and platelets all drop at once.",
+              "Patients feel weak, pick up infections easily, and bleed without injury. Doctors treat it with immune drugs or a Bone Marrow Transplant."
             ]
           },
           {
             h3: "3. Multiple Myeloma",
             paragraphs: [
-              "A malignant neoplasm of antibody-producing plasma B-cells. Malignant plasma cells accumulate inside the marrow cavity, producing abnormal monoclonal immunoglobulins (M-protein) and releasing osteolytic factors that cause severe bone lesions, pathological fractures, renal insufficiency, and hypercalcemia."
+              "Multiple myeloma starts in plasma cells, a type of white blood cell inside bone marrow. Sick plasma cells build up in bones, weaken bone strength, and stress the kidneys."
             ]
           },
           {
             h3: "4. Myelodysplastic Syndromes (MDS)",
             paragraphs: [
-              "A group of clonal stem cell disorders marked by ineffective hematopoiesis and dysplastic cell morphology. Immature blood cells fail to mature properly and undergo premature apoptosis within the marrow. High-risk MDS frequently transforms into acute myeloid leukemia."
+              "In MDS, blood stem cells do not grow into healthy adult cells. Poorly shaped cells die early inside the marrow, leaving blood counts low."
             ]
           },
           {
-            h3: "5. Lymphomas & Myelofibrosis",
+            h3: "5. Lymphoma and Myelofibrosis",
             paragraphs: [
-              "Advanced lymphomas often metastasize into the marrow cavity. In primary myelofibrosis, excessive bone marrow scarring (fibrosis) replaces hematopoietic tissue, forcing the spleen and liver to take over blood production (extramedullary hematopoiesis)."
+              "Some lymphomas spread into the bone marrow cavity. In myelofibrosis, scar tissue slowly replaces soft marrow, making the spleen swell as it tries to help make blood."
             ]
           }
         ]
       },
       {
-        h2: "Warning Signs & Diagnostic Evaluations",
+        h2: "Warning Signs & Medical Tests",
         paragraphs: [
-          "Because bone marrow disorders directly alter blood cell counts, patients typically present with recognizable clinical warning signs that warrant immediate hematological investigation:"
+          "Because marrow disorders change blood counts fast, look out for these clear warning signs:"
         ],
         bulletPoints: [
-          "Chronic, unexplained physical fatigue, pale skin (pallor), lightheadedness, and shortness of breath upon mild exertion (signs of severe anemia).",
-          "Frequent, recurring, or persistent infections, unexplained high fevers, and chronic mouth ulcers (indicative of severe neutropenia).",
-          "Spontaneous bruising, petechiae (pinprick purple/red rash on legs), recurrent nosebleeds, and bleeding gums (hallmarks of severe thrombocytopenia).",
-          "Persistent bone or joint aching, unexplained rapid weight loss, and drenching night sweats."
+          "Ongoing tiredness, pale skin, dizziness, or short breath from low red cells",
+          "Frequent fevers, sore throat, mouth sores, or repeat infections from low white cells",
+          "Easy bruises, tiny red skin spots, nosebleeds, or gum bleeding from low platelets",
+          "Deep bone aches, night sweats, or sudden weight loss"
         ],
-        callout: "Diagnostic Workup: Initial screening includes a Complete Blood Count (CBC) with peripheral blood smear examination. Definitive confirmation requires a Bone Marrow Aspiration and Trephine Core Biopsy (usually performed from the posterior pelvic iliac crest under local anesthesia), complemented by Flow Cytometry, Cytogenetics (FISH), and Next-Generation Sequencing (NGS) panels."
+        callout: "Main Diagnostic Tests: Doctors start with a Complete Blood Count (CBC) and blood smear. To confirm the cause, they take a small marrow sample and biopsy from the back of the hip bone under local numbness. Lab teams then run flow cytometry and gene tests to pick the safest treatment."
       },
       {
-        h2: "What is a Bone Marrow Transplant (BMT)? How It Works",
+        h2: "What is a Bone Marrow Transplant (BMT)?",
         paragraphs: [
-          "When a patient's bone marrow is destroyed by malignancy, genetic failure, or high-dose ablative chemotherapy, a Bone Marrow Transplant (also known as a Hematopoietic Stem Cell Transplant or HSCT) offers a definitive, potentially curative therapy.",
-          "During the procedure, the diseased or defective marrow is eradicated using tailored conditioning regimens (chemotherapy, immunotherapy, or total body irradiation). Healthy stem cells are then infused intravenously into the bloodstream. Guided by chemical homing receptors, the infused stem cells travel to the marrow cavities, where they engraft and begin generating a brand-new, healthy blood and immune system within 14 to 28 days."
+          "A Bone Marrow Transplant replaces sick or damaged marrow with healthy stem cells. Doctors often call it a Stem Cell Transplant.",
+          "First, targeted drugs clean out sick marrow cells. Next, healthy stem cells enter your blood through a drip, just like a blood transfusion. In 14 to 28 days, those new stem cells settle inside the bones and start making healthy blood cells."
         ],
         h3List: [
           {
-            h3: "Key Types of Bone Marrow Transplants:",
+            h3: "Four Main Types of Transplants:",
             paragraphs: [
-              "• Autologous Transplant: Uses the patient's own healthy stem cells, harvested via apheresis prior to high-dose chemotherapy and cryopreserved. Standard for Multiple Myeloma, Hodgkin and Non-Hodgkin Lymphomas, with zero risk of Graft-versus-Host Disease (GvHD).",
-              "• Allogeneic Matched Sibling Donor (MSD): Uses stem cells from an HLA-identical brother or sister, representing the gold standard for leukemia, aplastic anemia, and severe thalassemia.",
-              "• Haploidentical (Half-Matched) Transplant: Uses stem cells from a half-matched family member (parent, child, or sibling), making BMT accessible to patients without an identical sibling.",
-              "• Matched Unrelated Donor (MUD): Stem cells sourced from international registries (DATRI, DKMS, NMDP) when no compatible family donor is available."
+              "• Autologous Transplant: Uses the patient's own healthy stem cells saved before strong treatment. Common for myeloma and lymphoma.",
+              "• Matched Sibling Donor (MSD): Uses stem cells from a matched brother or sister. Often the best choice for leukemia, aplastic anemia, and thalassemia.",
+              "• Haploidentical (Half-Matched) Donor: Uses stem cells from a half-matched parent, child, or sibling when no full match exists.",
+              "• Matched Unrelated Donor (MUD): Uses stem cells from a verified global donor bank."
             ]
           }
         ]
       },
       {
-        h2: "Cost of Bone Marrow Transplant in India vs. Western Benchmarks",
+        h2: "Cost of Bone Marrow Transplant in India vs. Western Countries",
         paragraphs: [
-          "Delhi NCR, India has established itself as an international center of excellence for pediatric and adult bone marrow transplants, performing thousands of successful procedures annually in JCI and NABH-accredited tertiary hospitals. Overseas patients from the Middle East, CIS, and Africa benefit from 70% to 85% cost savings with survival and engraftment rates matching premier Western medical centers:"
+          "Leading JCI and NABH approved hospitals in Delhi NCR perform thousands of adult and child BMTs every year. Patients from Africa, the Middle East, and CIS countries save 80% to 88% compared to US or European fees, with strong safety and high success rates."
         ],
         costTable: [
-          { procedure: "Autologous Stem Cell Transplant (Including Conditioning & Isolation)", indiaCostUsd: "$14,000 – $18,000", westernCostUsd: "$150,000 – $250,000", savingsPercentage: "88%" },
-          { procedure: "Allogeneic Matched Sibling Donor (MSD) BMT", indiaCostUsd: "$22,000 – $28,000", westernCostUsd: "$280,000 – $420,000", savingsPercentage: "86%" },
-          { procedure: "Haploidentical (Half-Matched Family Donor) BMT", indiaCostUsd: "$28,000 – $35,000", westernCostUsd: "$350,000 – $550,000", savingsPercentage: "85%" },
-          { procedure: "Matched Unrelated Donor (MUD) BMT (Registry Search Excluded)", indiaCostUsd: "$35,000 – $45,000", westernCostUsd: "$450,000 – $750,000", savingsPercentage: "84%" },
-          { procedure: "Bone Marrow Biopsy + Flow Cytometry + Cytogenetics Panel", indiaCostUsd: "$450 – $750", westernCostUsd: "$3,500 – $6,500", savingsPercentage: "88%" }
+          { procedure: "Autologous Stem Cell Transplant (Full Package)", indiaCostUsd: "$14,000 – $18,000", westernCostUsd: "$150,000 – $250,000", savingsPercentage: "88%" },
+          { procedure: "Matched Sibling Donor (MSD) Transplant", indiaCostUsd: "$22,000 – $28,000", westernCostUsd: "$280,000 – $420,000", savingsPercentage: "86%" },
+          { procedure: "Half-Matched (Haploidentical) Family BMT", indiaCostUsd: "$28,000 – $35,000", westernCostUsd: "$350,000 – $550,000", savingsPercentage: "85%" },
+          { procedure: "Matched Unrelated Donor (MUD) BMT", indiaCostUsd: "$35,000 – $45,000", westernCostUsd: "$450,000 – $750,000", savingsPercentage: "84%" },
+          { procedure: "Bone Marrow Biopsy & Full Lab Panel", indiaCostUsd: "$450 – $750", westernCostUsd: "$3,500 – $6,500", savingsPercentage: "88%" }
         ]
       },
       {
-        h2: "How to Support & Protect Bone Marrow Health",
+        h2: "How to Support Healthy Bone Marrow",
         paragraphs: [
-          "While marrow malignancies and aplastic anemia often arise from genetic predispositions or unpredictable somatic mutations, proactive lifestyle and nutritional practices support optimal cellular replication:"
+          "Not all blood disorders can be prevented, but healthy daily habits help your bone marrow build strong blood cells:"
         ],
         bulletPoints: [
-          "Eat a Nutrient-Dense Diet: Ensure adequate daily intake of elemental Iron (spinach, lentils, lean poultry), Vitamin B12 (eggs, dairy, fortified cereals), Folate / Vitamin B9 (leafy greens, beans, avocados), and Copper, which catalyze hemoglobin synthesis and stem cell proliferation.",
-          "Avoid Toxic Chemical Exposure: Minimize exposure to volatile benzene, industrial solvents, gasoline vapors, and agricultural pesticides, which are proven bone marrow toxins.",
-          "Avoid Smoking and Limit Alcohol: Tobacco nitrosamines damage bone marrow stem cell niches, while heavy alcohol intake suppresses megakaryocyte and leukocyte maturation.",
-          "Seek Timely Medical Attention: If you experience persistent unexplained fatigue, recurring fevers, or easy bruising, consult a hematologist promptly."
+          "Eat nutrient-rich meals: Include iron (spinach, lentils, lean meat), Vitamin B12 (eggs, fish, dairy), folate (beans, leafy greens), and protein.",
+          "Stay away from harsh chemicals: Avoid fumes from benzene, harsh solvents, and strong farm sprays.",
+          "Skip smoking and heavy drinking: Tobacco and excess alcohol slow healthy blood cell growth.",
+          "Check ongoing symptoms early: See a doctor if you notice lasting tiredness, repeat fevers, or unexplained bruises."
         ]
       },
       {
-        h2: "Why International Patients Choose Delhi NCR, India for Hematology & BMT",
+        h2: "Why Global Patients Choose Delhi NCR, India for BMT",
         paragraphs: [
-          "Delhi NCR (New Delhi, Gurugram, Noida) houses premier quaternary hospital centers—such as Medanta The Medicity, Indraprastha Apollo Hospitals, Fortis Memorial Research Institute (FMRI), and BLK-Max Super Speciality Hospital—equipped with positive-pressure HEPA-filtered BMT isolation rooms to safeguard immunocompromised patients during the critical engraftment window.",
-          "Led by internationally recognized hematologists and BMT pioneers—such as Dr. Dharma Choudhary, Dr. Gaurav Kharya, and Dr. Vinod Raina—our partner institutions provide individualized conditioning protocols and zero waiting lists for life-saving transplants.",
-          "Nadwa Healthcare provides complete medical tourism facilitation: free initial review of medical reports by senior BMT specialists, official hospital Medical Visa Invitation Letters (VIL) within 24–48 hours, airport pickup, dedicated multi-lingual medical interpreters, and comfortable extended guest house accommodation near the hospital."
+          "Top hospitals in Delhi NCR—including Medanta – The Medicity, Indraprastha Apollo Hospital, Fortis Memorial Research Institute, and Max Super Speciality Hospital—have clean HEPA-filtered BMT isolation rooms. These rooms keep low-immunity patients safe from germs while new marrow grows.",
+          "Senior transplant specialists such as Dr. Dharma Choudhary, Dr. Gaurav Kharya, and Dr. Vinod Raina review cases fast with zero wait lists.",
+          "Nadwa Healthcare helps your family at zero fee. We share your reports with top BMT doctors in 24 hours, arrange free hospital Visa Invitation Letters (VIL) in 24–48 hours, greet you at Delhi Airport, and provide Arabic, French, and Russian translators."
         ]
       }
     ],
     faqs: [
       {
-        question: "Can a human being survive without bone marrow?",
-        answer: "No. Without bone marrow, the body cannot generate red blood cells to oxygenate vital organs, white blood cells to combat lethal infections, or platelets to stop bleeding. Complete marrow failure is fatal within weeks without ongoing transfusion support or a curative bone marrow transplant."
+        question: "Can a person live without bone marrow?",
+        answer: "No. Without bone marrow, the body cannot make red cells to carry oxygen, white cells to fight germs, or platelets to stop bleeding. Complete marrow failure needs blood transfusions or a Bone Marrow Transplant."
       },
       {
-        question: "What is the difference between bone marrow aspiration and trephine biopsy?",
-        answer: "A bone marrow aspiration uses a hollow needle to draw a liquid sample of marrow fluid for microscopic cell analysis and flow cytometry. A trephine biopsy removes a small solid cylinder of spongy bone to evaluate overall marrow cellularity and structural architecture. Both are typically performed together under local anesthesia in 15 to 20 minutes."
+        question: "What is the difference between bone marrow aspiration and a biopsy?",
+        answer: "An aspiration draws liquid marrow through a thin needle for cell tests. A biopsy takes a tiny piece of spongy bone tissue to check cell structure. Doctors do both together in 15–20 minutes using local numbing medicine."
       },
       {
-        question: "How long does it take for transplanted stem cells to engraft?",
-        answer: "Infused stem cells typically take 14 to 28 days to engraft in the recipient's bone cavities and begin producing measurable quantities of neutrophils and platelets. During this period, the patient remains protected inside a positive-pressure HEPA-filtered BMT room to prevent opportunistic infections."
+        question: "How long do new stem cells take to grow after a transplant?",
+        answer: "New stem cells usually start making healthy blood cells in 14 to 28 days. During this stage, the patient stays inside a clean, filtered BMT room to avoid infections."
       },
       {
-        question: "Is donating bone marrow dangerous or painful for the donor?",
-        answer: "No. Over 85% of modern stem cell donations are collected via Peripheral Blood Stem Cell (PBSC) apheresis—a non-surgical outpatient process similar to blood donation following a few days of G-CSF injections. For surgical pelvic marrow extraction, general anesthesia is used and donors experience only mild soreness for a few days. The donor's body completely replenishes the marrow within 4 to 6 weeks."
+        question: "Is donating bone marrow painful or unsafe for the donor?",
+        answer: "No. Over 85% of donations use a simple blood-collection machine after a few days of growth shots, with no surgery needed. Even if marrow is taken from the hip under anesthesia, donors feel mild soreness only for a few days and fully refill within weeks."
       },
       {
-        question: "What are the success rates of Bone Marrow Transplants in India?",
-        answer: "At premier JCI-accredited BMT centers in Delhi NCR, long-term disease-free survival rates for matched sibling donor transplants exceed 80% to 90% for conditions like aplastic anemia and thalassemia, and 70% to 85% for acute leukemias in first remission, rivaling top transplant centers in the US and Europe."
+        question: "What are Bone Marrow Transplant success rates in India?",
+        answer: "Top JCI-approved centers in Delhi NCR reach 80% to 90% success rates for matched sibling transplants in aplastic anemia and thalassemia, and 70% to 85% in early-stage leukemia."
       },
       {
-        question: "How does Nadwa Healthcare assist foreign patients seeking BMT in India?",
-        answer: "Nadwa Healthcare provides 100% free facilitation: we coordinate direct medical opinions from senior BMT department chairs, secure official 24-48h Hospital Visa Invitation Letters (VIL), arrange airport transfers, provide multilingual interpreters (Arabic, French, Russian), and guide patients through their entire treatment journey with zero agency fees."
+        question: "How does Nadwa Healthcare help foreign BMT patients in India?",
+        answer: "Nadwa Healthcare offers 100% free coordination. We get doctor reviews in 24 hours, issue Visa Invitation Letters in 24–48 hours, arrange airport pickup, provide translators, and help find clean apartments near the hospital."
       }
     ]
   },
