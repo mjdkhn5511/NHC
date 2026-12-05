@@ -9,6 +9,13 @@ export interface TreatmentFAQ {
   answer: string;
 }
 
+export interface TreatmentCostRow {
+  procedure: string;
+  indiaCostUsd: string;
+  usEuropeCostUsd: string;
+  savings: string;
+}
+
 export interface TreatmentItem {
   id: string;
   slug: string;
@@ -17,8 +24,10 @@ export interface TreatmentItem {
   badge: string;
   image: string;
   overview: string;
+  overviewParagraphs?: string[];
   conditionsTreated: string[];
   treatmentOptions: string[];
+  costComparison?: TreatmentCostRow[];
   treatmentPathway: TreatmentStep[];
   whyIndia: string[];
   recommendedStay: string;
@@ -37,6 +46,17 @@ export const treatmentsData: TreatmentItem[] = [
     badge: "High Demand",
     image: "/images/cardiology-heart.webp",
     overview: "India's premier cardiac centers are globally acclaimed for executing complex open-heart procedures, robotic-assisted revascularizations, and transcatheter structural heart interventions. NadwaHealthcare assists international patients in consulting with leading cardiothoracic teams equipped with modern hybrid operating suites.",
+    overviewParagraphs: [
+      "Delhi NCR is home to India's highest-volume JCI and NABH accredited heart institutes—including Fortis Escorts Heart Institute, Medanta – The Medicity, Indraprastha Apollo Hospitals, and Max Super Speciality Hospital Saket. Together, senior cardiothoracic surgical chairs perform tens of thousands of beating-heart coronary bypass grafts (CABG), minimally invasive valve repairs, pediatric congenital heart closures, and complex chronic total occlusion (CTO) angioplasties every year.",
+      "Hybrid cardiac operating theaters integrate 3D transesophageal echocardiography, robotic da Vinci Xi arms, intravascular ultrasound (IVUS), and ECMO mechanical circulatory support. International travelers from the Middle East, CIS countries, Africa, and Europe receive transparent package estimates upfront with zero waiting periods and 100% free Medical Visa Invitation Letters (VIL)."
+    ],
+    costComparison: [
+      { procedure: "Coronary Artery Bypass Surgery (Beating-Heart CABG)", indiaCostUsd: "$4,500 – $6,500", usEuropeCostUsd: "$70,000 – $120,000", savings: "88%" },
+      { procedure: "Minimally Invasive Heart Valve Replacement (AVR / MVR)", indiaCostUsd: "$5,500 – $7,800", usEuropeCostUsd: "$85,000 – $135,000", savings: "90%" },
+      { procedure: "Transcatheter Aortic Valve Replacement (TAVR / TAVI)", indiaCostUsd: "$24,000 – $32,000", usEuropeCostUsd: "$140,000 – $185,000", savings: "80%" },
+      { procedure: "Complex Coronary Angioplasty (DES Drug-Eluting Stents)", indiaCostUsd: "$3,200 – $4,800", usEuropeCostUsd: "$35,000 – $55,000", savings: "88%" },
+      { procedure: "Pediatric Congenital Heart Surgery (ASD / VSD / TOF)", indiaCostUsd: "$4,200 – $6,800", usEuropeCostUsd: "$65,000 – $110,000", savings: "90%" }
+    ],
     conditionsTreated: [
       "Coronary Artery Disease (CAD)",
       "Valvular Heart Disorders (Aortic/Mitral Stenosis)",
@@ -78,6 +98,14 @@ export const treatmentsData: TreatmentItem[] = [
       {
         question: "When is a patient safe to fly after open heart surgery?",
         answer: "Typically, cardiologists issue fit-to-fly clearance between 10 to 14 days post-procedure, provided chest X-rays, blood parameters, and cardiac output remain completely stable."
+      },
+      {
+        question: "Are minimally invasive keyhole bypass (MIDCAB) and beating-heart CABG available?",
+        answer: "Yes. Senior cardiac surgeons routinely perform off-pump beating-heart CABG and robotic/mini-thoracotomy bypass surgery, reducing blood transfusion needs and hospital stay."
+      },
+      {
+        question: "What does a typical cardiac surgery package in Delhi NCR cover?",
+        answer: "Institutional packages normally cover room and ICU charges for standard stay days, surgeon and anesthesia fees, bypass consumables or heart valve prostheses (mechanical or bioprosthetic), routine labs, and inpatient nursing."
       }
     ]
   },
@@ -89,6 +117,17 @@ export const treatmentsData: TreatmentItem[] = [
     badge: "Specialized Care",
     image: "/images/oncology-cancer.webp",
     overview: "Modern cancer therapy demands a comprehensive Tumor Board approach. India's designated comprehensive cancer centers combine surgical oncology, medical oncology, precision radiotherapy, and hematology under one roof to customize protocols according to tumor genomic profiling.",
+    overviewParagraphs: [
+      "Accredited cancer institutes in Delhi NCR follow evidence-based NCCN and ESMO clinical guidelines overseen by multidisciplinary Tumor Boards comprising surgical oncologists, radiation oncologists, medical oncologists, hemato-oncologists, and molecular pathologists. Facilities utilize fourth-generation da Vinci Xi robotics for organ-sparing cancer resections, sub-millimeter CyberKnife VSI, TrueBeam STx, Halcyon, and Varian Edge linear accelerators.",
+      "Patients also access advanced systemic targeted therapy, checkpoint-inhibitor immunotherapy, HIPEC for peritoneal malignancies, and HEPA-filtered autologous or allogeneic bone marrow transplantation (BMT). Nadwa Healthcare arranges multi-center Tumor Board second opinions within 24–48 hours along with free Visa Invitation Letters."
+    ],
+    costComparison: [
+      { procedure: "Robotic Cancer Surgery (Prostate / Colon / Gynecological)", indiaCostUsd: "$6,500 – $9,500", usEuropeCostUsd: "$48,000 – $85,000", savings: "86%" },
+      { procedure: "Precision IMRT / IGRT Radiation Course (25–30 Fractions)", indiaCostUsd: "$3,200 – $4,800", usEuropeCostUsd: "$28,000 – $50,000", savings: "88%" },
+      { procedure: "CyberKnife VSI / SBRT Radiosurgery (1–5 Fractions)", indiaCostUsd: "$5,500 – $7,500", usEuropeCostUsd: "$45,000 – $75,000", savings: "88%" },
+      { procedure: "Autologous Bone Marrow Transplant (BMT)", indiaCostUsd: "$14,000 – $19,000", usEuropeCostUsd: "$150,000 – $250,000", savings: "90%" },
+      { procedure: "Allogeneic Matched Sibling Bone Marrow Transplant", indiaCostUsd: "$22,000 – $30,000", usEuropeCostUsd: "$250,000 – $450,000", savings: "91%" }
+    ],
     conditionsTreated: [
       "Gastrointestinal & Colorectal Cancers",
       "Breast & Gynecological Cancers",
@@ -130,6 +169,14 @@ export const treatmentsData: TreatmentItem[] = [
       {
         question: "Can chemotherapy be continued in my home country after surgery in India?",
         answer: "Yes, our partner oncologists provide structured chemotherapy transfer protocols with drug formulas and scheduling that your local doctor can administer seamlessly."
+      },
+      {
+        question: "How quickly can cancer treatment start after landing in Delhi NCR?",
+        answer: "Because diagnostic labs, PET-CT suites, and multidisciplinary Tumor Boards operate under one roof, staging validation finishes in 2–4 days and surgery or therapy starts immediately."
+      },
+      {
+        question: "Do partner hospitals provide PET-CT, IHC, and NGS genomic profiling onsite?",
+        answer: "Yes. Flagship cancer institutes offer digital PET-CT, immunohistochemistry panels, BRCA/EGFR/ALK genomic profiling, and liquid biopsies onsite."
       }
     ]
   },
@@ -141,6 +188,17 @@ export const treatmentsData: TreatmentItem[] = [
     badge: "Rapid Recovery",
     image: "/images/orthopedics-joint.webp",
     overview: "Orthopedic excellence centers in Delhi NCR—led by internationally acclaimed stalwarts such as Dr. Ashok Rajgopal (Group Chairman at Medanta – The Medicity with over 39,000 knee replacements)—utilize AI-navigated robotic arms (Mako, Rosa) and patient-specific instrumentation for joint replacements, ensuring microscopic millimeter accuracy, reduced tissue trauma, faster ambulation, and longer implant longevity.",
+    overviewParagraphs: [
+      "Robotic-assisted joint arthroplasty at Medanta, Indraprastha Apollo, Fortis FMRI, and Manipal Hospital Dwarka utilizes pre-operative 3D CT bone mapping to balance soft-tissue ligaments and position cobalt-chromium or ceramic implants to sub-millimeter tolerances. Minimally invasive direct anterior hip approaches and muscle-sparing knee incisions minimize blood loss and shorten hospital stays.",
+      "Patients from Africa, the Middle East, Russia, and Central Asia walk with physiotherapist support within 24 hours of joint replacement, train on stairs by Day 4, and receive US-FDA approved prosthetics from Stryker, Zimmer Biomet, DePuy Synthes, and Smith & Nephew with up to 87% savings compared to US or European hospitals."
+    ],
+    costComparison: [
+      { procedure: "Robotic Unilateral Knee Replacement (Single Knee)", indiaCostUsd: "$4,200 – $5,500", usEuropeCostUsd: "$35,000 – $50,000", savings: "87%" },
+      { procedure: "Bilateral Total Knee Replacement (Both Knees)", indiaCostUsd: "$6,800 – $8,800", usEuropeCostUsd: "$65,000 – $88,000", savings: "88%" },
+      { procedure: "Total Hip Replacement (Ceramic-on-Polyethylene)", indiaCostUsd: "$4,600 – $6,200", usEuropeCostUsd: "$42,000 – $58,000", savings: "88%" },
+      { procedure: "Complex Revision Knee / Hip Arthroplasty", indiaCostUsd: "$6,500 – $9,500", usEuropeCostUsd: "$55,000 – $85,000", savings: "87%" },
+      { procedure: "Arthroscopic ACL / Rotator Cuff Reconstruction", indiaCostUsd: "$2,200 – $3,400", usEuropeCostUsd: "$18,000 – $26,000", savings: "85%" }
+    ],
     conditionsTreated: [
       "Severe Osteoarthritis of the Knee & Hip",
       "Avascular Necrosis (AVN) of the Femoral Head",
@@ -182,6 +240,14 @@ export const treatmentsData: TreatmentItem[] = [
       {
         question: "What brand of implants are utilized?",
         answer: "Hospitals utilize internationally accredited, FDA-approved implants such as Stryker, Zimmer Biomet, DePuy Synthes, and Smith & Nephew."
+      },
+      {
+        question: "How soon after knee or hip replacement do patients start walking?",
+        answer: "Physiotherapists assist patients to stand and walk with a walker within 12 to 24 hours after surgery, progressing to independent stair climbing by Day 4."
+      },
+      {
+        question: "How long do modern robotic joint implants typically last?",
+        answer: "High-flexion cobalt-chromium and Delta ceramic joint prostheses aligned with robotic precision routinely last 20 to 25+ years."
       }
     ]
   },
@@ -193,6 +259,17 @@ export const treatmentsData: TreatmentItem[] = [
     badge: "Advanced Tech",
     image: "/images/neuro-spine.webp",
     overview: "Neurosurgical units in India combine intraoperative MRI (iMRI), neuronavigation suites, and high-resolution neuro-endoscopes to treat cranial pathologies and complex spinal compressions with utmost neural preservation.",
+    overviewParagraphs: [
+      "Flagship brain and spine institutes across Delhi NCR—including Fortis Memorial Research Institute, Medanta – The Medicity, Indraprastha Apollo, Max Saket, and Sanar International Hospitals—house modular Brain Suites integrated with 3-Tesla intraoperative MRI, Brainlab/StealthStation optical navigation, O-arm 3D spinal imaging, and real-time intraoperative neurophysiological monitoring (IONM).",
+      "International patients benefit from endoscopic endonasal pituitary resections (zero external facial incisions), tubular microdiscectomy for slip disc relief, awake craniotomy for eloquent-cortex brain tumors, endovascular aneurysm coiling, and Deep Brain Stimulation (DBS) for Parkinson's disease—all at 78% to 90% cost savings compared to US and European hospitals."
+    ],
+    costComparison: [
+      { procedure: "Minimally Invasive Microdiscectomy (Slip Disc / Sciatica)", indiaCostUsd: "$3,400 – $4,800", usEuropeCostUsd: "$28,000 – $42,000", savings: "87%" },
+      { procedure: "Spinal Fusion & Instrumentation (TLIF / ACDF)", indiaCostUsd: "$5,200 – $7,500", usEuropeCostUsd: "$55,000 – $82,000", savings: "89%" },
+      { procedure: "Craniotomy for Brain Tumor Resection (with Navigation)", indiaCostUsd: "$5,800 – $8,800", usEuropeCostUsd: "$75,000 – $115,000", savings: "90%" },
+      { procedure: "Endoscopic Endonasal Pituitary Tumor Removal", indiaCostUsd: "$5,500 – $7,800", usEuropeCostUsd: "$60,000 – $95,000", savings: "90%" },
+      { procedure: "Deep Brain Stimulation (DBS) with Neurostimulator", indiaCostUsd: "$20,000 – $26,500", usEuropeCostUsd: "$95,000 – $145,000", savings: "79%" }
+    ],
     conditionsTreated: [
       "Brain Tumors (Gliomas, Meningiomas, Pituitary Adenomas)",
       "Cerebral Aneurysms & Arteriovenous Malformations (AVMs)",
@@ -230,6 +307,18 @@ export const treatmentsData: TreatmentItem[] = [
       {
         question: "How long after brain surgery can I fly back home?",
         answer: "Due to cabin pressure and intracranial air resorption, patients are usually evaluated between 14 to 21 days post-craniotomy with a follow-up CT scan before travel clearance is approved."
+      },
+      {
+        question: "When can patients walk after minimally invasive spine or slip disc surgery?",
+        answer: "Most patients stand and walk with mild support within 12 to 24 hours after microdiscectomy or endoscopic spinal decompression and discharge in 2 to 4 days."
+      },
+      {
+        question: "What neurosurgical imaging files are required for a pre-travel opinion?",
+        answer: "Please share contrast Brain or Spine MRI DICOM files (or clear film series) and neurology exam notes so senior neurosurgeons can verify operability and surgical approach before you travel."
+      },
+      {
+        question: "How does intraoperative neuromonitoring (IONM) improve safety?",
+        answer: "IONM continuously tracks motor and sensory nerve pathways throughout tumor excision or spinal instrumentation, alerting the surgeon immediately to protect speech, movement, and limb nerves."
       }
     ]
   },
@@ -241,6 +330,16 @@ export const treatmentsData: TreatmentItem[] = [
     badge: "Medical Management",
     image: "/images/neurology-brain.webp",
     overview: "Neurology centers provide cutting-edge diagnostic electrophysiology, 24-hour video EEG telemetry, genetic testing, and individualized neurological rehabilitation programs for chronic and progressive nervous system disorders.",
+    overviewParagraphs: [
+      "Accredited neurology institutes across Delhi NCR coordinate 24/7 stroke thrombectomy units, long-term Video-EEG epilepsy monitoring suites, autonomic and EMG/NCV electrophysiology labs, immunomodulatory infusion centers, and inpatient robotic neuro-rehabilitation gyms under unified supervision.",
+      "Patients from the Middle East, Central Asia, and Africa seek Delhi NCR neurologists for accurate second opinions on refractory epilepsy, Parkinson's medication optimization, post-stroke functional recovery, multiple sclerosis biologic protocols, and myasthenia gravis plasmapheresis—paired with export-stamped chronic medication plans for seamless continuation at home."
+    ],
+    costComparison: [
+      { procedure: "Comprehensive Neuro Diagnostic Workup (3T MRI + EEG + EMG)", indiaCostUsd: "$450 – $850", usEuropeCostUsd: "$4,800 – $8,000", savings: "89%" },
+      { procedure: "Intensive Post-Stroke Neuro-Rehabilitation (Per Week)", indiaCostUsd: "$1,200 – $1,850", usEuropeCostUsd: "$9,500 – $15,500", savings: "87%" },
+      { procedure: "Plasmapheresis Autoimmune Therapy (5-Session Cycle)", indiaCostUsd: "$2,800 – $4,200", usEuropeCostUsd: "$24,000 – $38,000", savings: "88%" },
+      { procedure: "24–48 Hour Video-EEG Epilepsy Telemetry Monitoring", indiaCostUsd: "$600 – $950", usEuropeCostUsd: "$5,500 – $9,000", savings: "89%" }
+    ],
     conditionsTreated: [
       "Refractory Epilepsy & Seizure Syndromes",
       "Parkinson’s Disease & Atypical Parkinsonism",
@@ -278,6 +377,18 @@ export const treatmentsData: TreatmentItem[] = [
       {
         question: "Can I get long-term neurological medications to take home?",
         answer: "Yes, hospitals provide authorized export prescriptions and stamped customs letters allowing you to legally carry up to 3 to 6 months of verified medication."
+      },
+      {
+        question: "How long does post-stroke inpatient neuro-rehabilitation take in India?",
+        answer: "Most stroke survivors benefit from a focused 2 to 4 week intensive rehabilitation program combining physiotherapy, occupational training, swallow/speech therapy, and robotic gait exercises."
+      },
+      {
+        question: "How quickly can MRI, EEG, and nerve conduction (NCV/EMG) tests be completed?",
+        answer: "International patients normally complete their full neuro-diagnostic battery within 48 to 72 hours of arriving at a Delhi NCR hospital."
+      },
+      {
+        question: "Are ongoing video follow-ups offered after returning to my country?",
+        answer: "Yes. Nadwa Healthcare facilitates remote teleconsultations with your treating neurologist for medication adjustments and progressive rehab reviews."
       }
     ]
   },
@@ -289,6 +400,17 @@ export const treatmentsData: TreatmentItem[] = [
     badge: "Renal Care",
     image: "/images/kidney-urology.webp",
     overview: "India's nephrology and urology centers offer world-class hemodialysis, HoLEP laser prostate surgery, robotic renal surgeries, and legally compliant kidney transplantation for eligible international patients with related donors.",
+    overviewParagraphs: [
+      "Renowned urology and renal transplant chairs across Delhi NCR—at Indraprastha Apollo, Medanta – The Medicity, Max Saket, Fortis FMRI, and Sanar International Hospitals—perform scarless laser stone dusting (RIRS), 100W Holmium/Thulium Laser Enucleation of the Prostate (HoLEP/ThuLEP), da Vinci Xi robotic partial nephrectomy, and ABO-compatible or ABO-incompatible living-related kidney transplantation.",
+      "High-flux hemodialysis units, HLA cross-matching immunogenetics labs, and strictly regulated Authorization Committee legal support ensure safe renal replacement pathways for overseas patients from Iraq, Oman, UAE, Yemen, Central Asia, and East/West Africa."
+    ],
+    costComparison: [
+      { procedure: "Laser Kidney Stone Removal (RIRS / Mini-PCNL)", indiaCostUsd: "$1,800 – $2,900", usEuropeCostUsd: "$14,000 – $22,000", savings: "86%" },
+      { procedure: "HoLEP / ThuLEP Laser Prostate Enucleation", indiaCostUsd: "$2,800 – $3,900", usEuropeCostUsd: "$20,000 – $32,000", savings: "86%" },
+      { procedure: "Robotic Partial Nephrectomy (Kidney Tumor)", indiaCostUsd: "$6,500 – $8,500", usEuropeCostUsd: "$48,000 – $68,000", savings: "86%" },
+      { procedure: "Living-Related Kidney Transplant Package", indiaCostUsd: "$13,500 – $17,500", usEuropeCostUsd: "$180,000 – $320,000", savings: "92%" },
+      { procedure: "High-Flux Hemodialysis Session", indiaCostUsd: "$45 – $65", usEuropeCostUsd: "$400 – $700", savings: "89%" }
+    ],
     conditionsTreated: [
       "End-Stage Renal Disease (ESRD) & Chronic Kidney Disease",
       "Benign Prostatic Hyperplasia (BPH / Enlarged Prostate)",
@@ -326,6 +448,18 @@ export const treatmentsData: TreatmentItem[] = [
       {
         question: "Can an international patient receive a kidney transplant in India?",
         answer: "Yes, under the Indian Transplantation of Human Organs Act (THOA), international patients may undergo kidney transplantation ONLY with a direct living related donor (parent, spouse, child, or sibling). Commercial organ donation or non-related donor transplants are strictly prohibited by law."
+      },
+      {
+        question: "How long should a patient stay for RIRS laser kidney stone surgery or HoLEP prostate care?",
+        answer: "Most patients complete pre-op ultrasound, laser surgery (1–2 days hospital stay), and post-procedure checkup within 5 to 7 days in Delhi NCR before returning home."
+      },
+      {
+        question: "Is laparoscopic donor nephrectomy safe for the kidney donor?",
+        answer: "Yes. Keyhole laparoscopic or robotic donor kidney retrieval causes minimal discomfort and allows healthy related donors to discharge within 3 to 4 days."
+      },
+      {
+        question: "Are blood tests and HLA tissue cross-matching performed onsite?",
+        answer: "Yes. Accredited partner hospital transplant immunology labs perform CDC crossmatch, HLA typing, and donor CT renal angiography rapidly onsite."
       }
     ]
   },
@@ -337,6 +471,17 @@ export const treatmentsData: TreatmentItem[] = [
     badge: "GI Excellence",
     image: "/images/liver-gastroenterology.webp",
     overview: "Comprehensive hepatology and gastroenterology institutes offer 24/7 GI bleed management, SpyGlass cholangioscopy, endoscopic ultrasound (EUS), and intensive care management for decompensated liver cirrhosis.",
+    overviewParagraphs: [
+      "Premier digestive sciences departments across Delhi NCR treat complex biliary obstructions, pancreatic cysts, inflammatory bowel disease (ulcerative colitis and Crohn's), achalasia cardia (via third-space POEM), chronic viral hepatitis B/C, and portal hypertension using high-definition endoscopy, SpyGlass DS II direct cholangioscopy, and Endoscopic Ultrasound (EUS).",
+      "For patients requiring surgical intervention—such as gallbladder stone cholecystectomy, complex bile duct stricture reconstruction, Whipple pancreatoduodenectomy, or bariatric metabolic surgery—hepatobiliary surgeons perform minimally invasive laparoscopic and da Vinci robotic operations with minimal hospital stays."
+    ],
+    costComparison: [
+      { procedure: "Diagnostic Upper GI Endoscopy & Colonoscopy (Sedated)", indiaCostUsd: "$280 – $480", usEuropeCostUsd: "$2,800 – $4,800", savings: "89%" },
+      { procedure: "Therapeutic ERCP with Bile Duct Stone Removal / Stenting", indiaCostUsd: "$1,600 – $2,600", usEuropeCostUsd: "$14,000 – $22,000", savings: "87%" },
+      { procedure: "Endoscopic Ultrasound (EUS) with FNA Biopsy", indiaCostUsd: "$650 – $950", usEuropeCostUsd: "$5,500 – $9,000", savings: "88%" },
+      { procedure: "TIPS Procedure for Portal Hypertension", indiaCostUsd: "$4,500 – $6,500", usEuropeCostUsd: "$38,000 – $55,000", savings: "88%" },
+      { procedure: "Laparoscopic Cholecystectomy (Gallbladder Surgery)", indiaCostUsd: "$1,800 – $2,700", usEuropeCostUsd: "$14,000 – $22,000", savings: "87%" }
+    ],
     conditionsTreated: [
       "Liver Cirrhosis & Portal Hypertension",
       "Chronic Hepatitis B and C Infections",
@@ -374,6 +519,18 @@ export const treatmentsData: TreatmentItem[] = [
       {
         question: "Is therapeutic ERCP an inpatient or outpatient procedure?",
         answer: "While ERCP is minimally invasive without surgical incisions, international patients are typically observed overnight in the hospital to ensure zero post-procedure pancreatitis or bile leak."
+      },
+      {
+        question: "Are endoscopy and colonoscopy performed under anesthesia sedation in India?",
+        answer: "Yes. Painless monitored anesthesia care overseen by board-certified anesthesiologists is standard practice across all Delhi NCR partner hospitals."
+      },
+      {
+        question: "Can hepatitis B/C, fatty liver, and compensated cirrhosis be managed without transplant?",
+        answer: "Yes. Hepatologists optimize antiviral therapy, FibroScan elastography staging, variceal screening, and metabolic nutrition plans—reserving liver transplantation strictly for decompensated liver failure."
+      },
+      {
+        question: "How fast are endoscopy and CT/MRI abdomen diagnostics scheduled upon arrival?",
+        answer: "International desk scheduling typically completes blood work, triphasic CT/MRCP, and endoscopic evaluation within 24 to 48 hours of landing."
       }
     ]
   },
@@ -385,6 +542,16 @@ export const treatmentsData: TreatmentItem[] = [
     badge: "World Leader",
     image: "/images/liver-transplant.webp",
     overview: "India is globally recognized as the foremost destination for Living Donor Liver Transplantation (LDLT). Top centers in Delhi NCR have performed thousands of successful liver transplants with success rates comparable to premier Western institutions.",
+    overviewParagraphs: [
+      "Delhi NCR anchors the world's highest-volume living-donor liver transplant (LDLT) centers—including Medanta – The Medicity (led by Dr. Arvinder Soin), Max Super Speciality Hospital Saket (led by Dr. Subhash Gupta), Indraprastha Apollo Hospitals, and Sanar International Hospitals—achieving recipient survival benchmarks exceeding 90–95% and meticulous donor safety.",
+      "Dedicated HEPA-filtered liver transplant modular operating suites and cleanroom ICUs manage adult right-lobe LDLT, pediatric left-lateral segment transplants for biliary atresia, ABO-incompatible protocols (desensitization), and paired donor exchanges—at roughly 90% cost savings compared to US transplant centers, alongside comprehensive MOFA/embassy legal documentation guidance."
+    ],
+    costComparison: [
+      { procedure: "Complete Adult Living Donor Liver Transplant (LDLT)", indiaCostUsd: "$28,000 – $36,000", usEuropeCostUsd: "$350,000 – $550,000", savings: "92%" },
+      { procedure: "Pediatric Living Donor Liver Transplant", indiaCostUsd: "$24,000 – $32,000", usEuropeCostUsd: "$300,000 – $480,000", savings: "92%" },
+      { procedure: "ABO-Incompatible Liver Transplant (with Desensitization)", indiaCostUsd: "$34,000 – $44,000", usEuropeCostUsd: "$400,000 – $600,000", savings: "91%" },
+      { procedure: "Pre-Transplant Donor & Recipient Evaluation Package", indiaCostUsd: "$2,200 – $3,000", usEuropeCostUsd: "$22,000 – $35,000", savings: "90%" }
+    ],
     conditionsTreated: [
       "End-Stage Liver Disease (Decompensated Cirrhosis)",
       "Hepatocellular Carcinoma (HCC) within Transplant Criteria",
@@ -425,6 +592,14 @@ export const treatmentsData: TreatmentItem[] = [
       {
         question: "Does the donor's liver regenerate after donation?",
         answer: "Yes, the human liver has remarkable regenerative capacity. Within 6 to 8 weeks after surgery, the remaining portion of the donor's liver regenerates back to nearly its original functional volume."
+      },
+      {
+        question: "What documents must foreign families prepare before traveling for liver transplant?",
+        answer: "Families need valid passports, M-Visa / MED-X visas, and government birth/marriage/family-tree relationship certificates attested by their Foreign Ministry and Indian Embassy for Authorization Committee review."
+      },
+      {
+        question: "What if the patient and family donor have different blood groups?",
+        answer: "Leading Delhi NCR liver centers successfully perform ABO-incompatible transplants using pre-operative plasmapheresis and immunoadsorption protocols, or arrange legal paired-donor swaps."
       }
     ]
   },
@@ -436,6 +611,16 @@ export const treatmentsData: TreatmentItem[] = [
     badge: "Reproductive Care",
     image: "/images/ivf-fertility.webp",
     overview: "India's fertility clinics adhere to international embryology standards with Class 10,000 clean air labs, laser-assisted hatching, and comprehensive reproductive counseling for couples seeking to build their family.",
+    overviewParagraphs: [
+      "Hospital-integrated reproductive medicine departments at Indraprastha Apollo, Fortis Memorial Research Institute, and Max Saket combine HEPA-filtered Class 10,000 clean-air IVF laboratories, time-lapse EmbryoScope incubators, piezoelectric ICSI micromanipulators, and next-generation sequencing (PGT-A / PGT-M) embryo screening.",
+      "Foreign couples receive completely confidential, personalized fertility protocols under India's Assisted Reproductive Technology (ART) guidelines—with synchronized pre-travel ovarian stimulation options and 75% to 82% cost savings compared to US, UK, or European clinics."
+    ],
+    costComparison: [
+      { procedure: "Complete IVF + ICSI Cycle (Including Monitoring & Medications)", indiaCostUsd: "$3,400 – $4,800", usEuropeCostUsd: "$18,000 – $26,000", savings: "81%" },
+      { procedure: "Frozen Embryo Transfer (FET) Cycle", indiaCostUsd: "$1,100 – $1,600", usEuropeCostUsd: "$4,500 – $7,500", savings: "77%" },
+      { procedure: "Micro-TESE / TESA + ICSI Male Factor Cycle", indiaCostUsd: "$4,200 – $5,600", usEuropeCostUsd: "$22,000 – $30,000", savings: "81%" },
+      { procedure: "PGT-A Genetic Screening Package (Up to 6 Embryos)", indiaCostUsd: "$1,600 – $2,400", usEuropeCostUsd: "$6,500 – $10,000", savings: "76%" }
+    ],
     conditionsTreated: [
       "Unexplained Infertility & Advanced Maternal Age",
       "Tubal Factor Obstruction or Pelvic Adhesions",
@@ -473,6 +658,18 @@ export const treatmentsData: TreatmentItem[] = [
       {
         question: "Can I start the hormone injections in my home country before traveling?",
         answer: "Yes, our partner fertility specialists can provide a remote ovarian stimulation protocol with your local gynecologist, allowing you to arrive in India just 2-3 days before the scheduled egg retrieval."
+      },
+      {
+        question: "What documents are required for international married couples undergoing IVF in India?",
+        answer: "Married couples must bring valid passports, Indian Medical Visas, and an official Marriage Certificate translated into English."
+      },
+      {
+        question: "Is it safe to fly home soon after embryo transfer?",
+        answer: "Yes. Clinical studies confirm commercial air travel does not reduce implantation rates; most couples rest 24–48 hours after embryo transfer before flying home."
+      },
+      {
+        question: "Do partner clinics offer male-factor infertility procedures like Micro-TESE?",
+        answer: "Yes. Senior andrologists and embryologists perform painless TESA and Micro-TESE sperm retrieval coordinated synchronously with ICSI fertilization."
       }
     ]
   },
@@ -484,6 +681,17 @@ export const treatmentsData: TreatmentItem[] = [
     badge: "Aesthetic Care",
     image: "/images/cosmetic-surgery.webp",
     overview: "Board-certified plastic surgeons in India combine art and surgical precision to deliver natural, harmonious aesthetic outcomes in internationally accredited hospital environments equipped for total patient safety.",
+    overviewParagraphs: [
+      "Reconstructive and aesthetic surgery divisions inside Indraprastha Apollo, Max Saket, Medanta – The Medicity, and Artemis Hospital perform complex body contouring, VASER 360 liposculpture, ultrasonic preservation septorhinoplasty, deep-plane facial rejuvenation, authentic Mentor/Motiva breast surgery, and post-burn reconstructive microsurgery.",
+      "Operating strictly within JCI/NABH accredited hospitals guarantees dedicated board-certified anesthesiologists, sterile modular theaters, and full critical care backup—while private VIP inpatient wings and local serviced-suite concierge care deliver complete comfort and discretion at 70% to 85% savings."
+    ],
+    costComparison: [
+      { procedure: "Open / Ultrasonic Septorhinoplasty (Nose Surgery)", indiaCostUsd: "$2,200 – $3,600", usEuropeCostUsd: "$10,000 – $16,500", savings: "78%" },
+      { procedure: "VASER 360 Liposuction & Body Sculpting", indiaCostUsd: "$2,600 – $4,000", usEuropeCostUsd: "$12,000 – $18,500", savings: "78%" },
+      { procedure: "Full Abdominoplasty (Tummy Tuck + Muscle Repair)", indiaCostUsd: "$3,200 – $4,800", usEuropeCostUsd: "$14,000 – $22,000", savings: "78%" },
+      { procedure: "Breast Augmentation / Reduction (FDA Implants)", indiaCostUsd: "$3,000 – $4,500", usEuropeCostUsd: "$11,000 – $18,000", savings: "74%" },
+      { procedure: "Sapphire FUE Hair Transplant (3,500–4,500 Grafts)", indiaCostUsd: "$1,300 – $2,100", usEuropeCostUsd: "$8,500 – $15,000", savings: "85%" }
+    ],
     conditionsTreated: [
       "Facial Aging & Sagging Skin",
       "Nasal Asymmetry & Breathing Difficulties (Septorhinoplasty)",
@@ -521,6 +729,18 @@ export const treatmentsData: TreatmentItem[] = [
       {
         question: "Why should cosmetic surgery be performed in a hospital rather than a clinic?",
         answer: "Performing cosmetic surgery in a multispecialty hospital guarantees immediate access to board-certified anesthesiologists, advanced monitoring, and emergency ICU facilities, maximizing patient safety."
+      },
+      {
+        question: "How long do I need to stay in Delhi NCR after rhinoplasty or liposuction?",
+        answer: "Allow 7 to 9 days after rhinoplasty for splint and stitch removal, and 10 to 14 days after tummy tuck or multi-area VASER liposuction."
+      },
+      {
+        question: "Can I discuss my aesthetic goals with the plastic surgeon before flying?",
+        answer: "Yes. You can share standard photographs securely so Nadwa Healthcare can arrange a pre-travel video evaluation and transparent surgical estimate."
+      },
+      {
+        question: "Are authentic FDA-approved Mentor or Motiva implants used?",
+        answer: "Yes. Accredited hospitals use original sealed cohesive silicone implants with serial passport cards and manufacturer warranties."
       }
     ]
   },
@@ -532,6 +752,16 @@ export const treatmentsData: TreatmentItem[] = [
     badge: "Keyhole Surgery",
     image: "/images/general-laparoscopic-surgery.webp",
     overview: "Advanced laparoscopic and robotic surgical divisions excel in performing complex abdominal wall reconstructions, single-incision laparoscopic surgeries (SILS), and metabolic bariatric interventions with minimal scarring.",
+    overviewParagraphs: [
+      "Minimal-access surgical teams at Medanta – The Medicity, Indraprastha Apollo, Max Saket, and Manipal Hospital Dwarka utilize 4K ultra-high-definition laparoscopic suites and da Vinci Xi robotic consoles to resolve gallbladder stones, complex incisional hernias, chronic hiatal reflux, and severe obesity through tiny 5–10 mm keyhole ports.",
+      "Shorter operating times, tension-free US-FDA approved 3D composite meshes, and fast-track post-operative analgesia enable international patients to walk within 6 hours, discharge within 24–48 hours for routine keyhole cases, and save up to 86% compared to US or European hospitals."
+    ],
+    costComparison: [
+      { procedure: "Laparoscopic Inguinal / Umbilical Hernia Repair (with Mesh)", indiaCostUsd: "$1,900 – $2,700", usEuropeCostUsd: "$12,500 – $19,000", savings: "85%" },
+      { procedure: "Laparoscopic Cholecystectomy (Gallbladder Stones)", indiaCostUsd: "$1,800 – $2,600", usEuropeCostUsd: "$13,000 – $20,000", savings: "86%" },
+      { procedure: "Robotic Complex Ventral / Incisional Hernia Repair", indiaCostUsd: "$3,200 – $4,800", usEuropeCostUsd: "$24,000 – $36,000", savings: "86%" },
+      { procedure: "Laparoscopic Sleeve Gastrectomy / Gastric Bypass", indiaCostUsd: "$4,800 – $6,500", usEuropeCostUsd: "$22,000 – $34,000", savings: "79%" }
+    ],
     conditionsTreated: [
       "Symptomatic Gallstones & Cholecystitis",
       "Inguinal, Umbilical, Incisional & Ventral Hernias",
@@ -569,6 +799,18 @@ export const treatmentsData: TreatmentItem[] = [
       {
         question: "How small are the incisions in laparoscopic hernia or gallbladder surgery?",
         answer: "Laparoscopic incisions are typically between 5mm to 10mm (less than half an inch), resulting in minimal discomfort, virtually invisible scars, and rapid healing."
+      },
+      {
+        question: "How soon after keyhole gallbladder or hernia surgery can I fly home?",
+        answer: "Most patients feel comfortable traveling 5 to 7 days after routine laparoscopic cholecystectomy or inguinal hernia repair."
+      },
+      {
+        question: "Are imported surgical meshes and bariatric staplers used?",
+        answer: "Yes. Partner hospitals use authentic Ethicon (Johnson & Johnson), Medtronic, and Bard meshes and automated staplers with barcoded trace labels."
+      },
+      {
+        question: "How long do bariatric surgery patients stay in hospital and Delhi NCR?",
+        answer: "Hospital stay after laparoscopic sleeve gastrectomy or gastric bypass is 2–3 days, with a recommended total stay of 8–10 days for leak check, nutrition review, and flight clearance."
       }
     ]
   },
@@ -580,6 +822,16 @@ export const treatmentsData: TreatmentItem[] = [
     badge: "Smile Care",
     image: "/images/dental-treatment.webp",
     overview: "Equipped with in-house CAD/CAM milling, 3D Cone Beam Computed Tomography (CBCT), and certified implantology systems (Nobel Biocare, Straumann), premier dental hospitals deliver same-day teeth and smile transformations.",
+    overviewParagraphs: [
+      "Accredited dental and maxillofacial surgery departments across Delhi NCR combine painless sedation dentistry, digital 3D intraoral optical scanners, CBCT jawbone mapping, and automated German CAD/CAM zirconia milling under strict hospital sterilization protocols.",
+      "International travelers restore single missing teeth, complete All-on-4 / All-on-6 arches, severe jawbone deficiencies (via zygomatic or basal implants), and multilayered porcelain smile makeovers within a single 7 to 10 day trip—at 75% to 87% lower cost than dental clinics in Europe, the UK, USA, or the Gulf."
+    ],
+    costComparison: [
+      { procedure: "Single Dental Implant (Straumann / Nobel Biocare) + Crown", indiaCostUsd: "$480 – $780", usEuropeCostUsd: "$2,800 – $4,800", savings: "83%" },
+      { procedure: "All-on-4 Full Mouth Fixed Implants (Per Arch)", indiaCostUsd: "$3,800 – $5,600", usEuropeCostUsd: "$18,000 – $28,000", savings: "80%" },
+      { procedure: "All-on-6 Zirconia Full Arch Rehabilitation (Per Arch)", indiaCostUsd: "$4,800 – $6,900", usEuropeCostUsd: "$24,000 – $36,000", savings: "80%" },
+      { procedure: "Multilayer German Zirconia Crown / E-max Veneer (Per Tooth)", indiaCostUsd: "$150 – $260", usEuropeCostUsd: "$1,200 – $2,000", savings: "87%" }
+    ],
     conditionsTreated: [
       "Complete or Severe Tooth Loss (Edentulism)",
       "Severe Periodontitis & Bone Resorption",
@@ -617,6 +869,18 @@ export const treatmentsData: TreatmentItem[] = [
       {
         question: "Can dental implants be placed if I have bone loss in my jaw?",
         answer: "Yes, modern techniques such as bone grafting, sinus lifts, and advanced zygomatic or basal implants allow secure tooth restoration even in cases of severe jaw bone atrophy."
+      },
+      {
+        question: "How long do zirconia veneers or All-on-4 dental implants take in Delhi NCR?",
+        answer: "Smile makeovers with zirconia crowns or veneers and immediate-loading All-on-4 protocols are typically completed in one 7 to 10 day visit."
+      },
+      {
+        question: "Do partner clinics provide warranty documentation for Straumann and Nobel Biocare implants?",
+        answer: "Yes. Patients receive sealed implant stickers, batch passports, and international manufacturer warranty documentation."
+      },
+      {
+        question: "Can I send a panoramic dental X-ray (OPG) for a quote before booking flights?",
+        answer: "Yes. Sharing your OPG X-ray lets prosthodontists map implant count, bone density, and total USD pricing before travel."
       }
     ]
   }

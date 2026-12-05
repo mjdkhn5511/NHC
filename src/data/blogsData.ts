@@ -519,41 +519,90 @@ export const blogsData: BlogPost[] = [
     ],
     sections: [
       {
-        h2: "Why Robotic Joint Replacement is Transforming Patient Outcomes",
+        h2: "Why Robotic Joint Replacement in Delhi NCR is Transforming Outcomes",
         paragraphs: [
-          "Severe osteoarthritis can rob individuals of their independence, turning simple acts like climbing stairs or walking to prayers into agonizing hurdles.",
-          "India's premier orthopedic centers utilize advanced Mako, Stryker, and Rosa robotic systems. Robotic surgery preserves healthy cruciate ligaments, minimizes muscle dissection, and enables patients to take their first assisted steps within 12 to 24 hours after surgery."
+          "Severe osteoarthritis, rheumatoid arthritis, and avascular necrosis can rob individuals of their independence, turning everyday movements such as climbing stairs, walking to the mosque or market, or getting out of a chair into constant pain. For international patients facing multi-year waiting lists or steep private surgical fees at home, Delhi NCR has become a premier destination for advanced joint arthroplasty.",
+          "India's leading orthopedic institutes utilize fourth-generation robotic platforms including Stryker Mako SmartRobotics, Zimmer Biomet ROSA Knee, and Smith & Nephew CORI surgical systems. Rather than relying solely on manual jigs, a 3D pre-operative CT bone model maps the patient's exact anatomy before a single millimeter of bone is shaved.",
+          "This computer-guided precision preserves healthy surrounding ligaments and soft tissues, balances knee tension across the full arc of motion, reduces blood loss, and significantly lowers post-operative pain. Most international patients take their first assisted steps with a walker within 12 to 24 hours of surgery."
+        ],
+        bulletPoints: [
+          "Sub-millimeter 3D alignment lowers long-term implant loosening and revision rates",
+          "Blood-conserving, muscle-sparing approaches reduce transfusion requirements",
+          "US-FDA and CE-approved titanium, oxinium, and cobalt-chromium implants (Stryker, Zimmer Biomet, DePuy Synthes, Smith & Nephew)",
+          "High-flexion knee designs engineered to support deep knee bending for daily comfort and cultural seating"
         ]
       },
       {
-        h2: "Cost Comparison for Joint Replacement (India vs. USA, UK & UAE)",
+        h2: "Orthopedic & Joint Replacement Procedures Covered",
         paragraphs: [
-          "All packages arranged through Nadwa Healthcare include US-FDA approved titanium/ceramic implants, robotic navigation charges, 4-5 days of hospital admission, and in-hospital daily physiotherapy."
+          "Senior orthopedic surgical teams in Delhi NCR tailor each procedure to the patient's joint damage, bone density, and mobility goals rather than using a one-size-fits-all protocol."
+        ],
+        h3List: [
+          {
+            h3: "Total & Partial Knee Replacement (Unilateral & Bilateral TKR)",
+            paragraphs: [
+              "When cartilage loss involves all three compartments of the knee, total knee arthroplasty resurfaces the femur, tibia, and patella. For patients with bilateral end-stage arthritis and good cardiopulmonary reserve, simultaneous bilateral knee replacement corrects both knees under a single anesthetic and single trip, minimizing recovery time and travel cost."
+            ]
+          },
+          {
+            h3: "Total Hip Replacement (Ceramic-on-Polyethylene & Direct Anterior Approach)",
+            paragraphs: [
+              "For hip osteoarthritis, hip fractures, or avascular necrosis of the femoral head, surgeons utilize wear-resistant Delta ceramic heads paired with cross-linked polyethylene liners. Minimally invasive muscle-sparing approaches accelerate hip stability and reduce dislocation risk."
+            ]
+          },
+          {
+            h3: "Complex Revision Arthroplasty & Sports Ligament Reconstruction",
+            paragraphs: [
+              "Specialized revision hubs also manage worn-out or infected prior implants using modular revision prostheses, alongside arthroscopic ACL/PCL ligament reconstructions and rotator cuff repairs."
+            ]
+          }
+        ]
+      },
+      {
+        h2: "Cost Comparison for Joint Replacement in Delhi NCR (India vs. USA, UK & UAE)",
+        paragraphs: [
+          "Comprehensive joint replacement packages coordinated through Nadwa Healthcare include US-FDA approved imported implants, robotic navigation fees, surgeon and anesthesia fees, 4 to 6 days of private hospital stay, routine post-op X-rays, and inpatient daily physiotherapy—saving international families 80% to 88% compared to Western and Gulf private hospitals."
         ],
         costTable: [
-          { procedure: "Unilateral Knee Replacement (Single Knee)", indiaCostUsd: "$3,800 – $4,800", westernCostUsd: "$35,000 – $48,000", savingsPercentage: "86%" },
-          { procedure: "Bilateral Total Knee Replacement (Both Knees)", indiaCostUsd: "$6,500 – $8,200", westernCostUsd: "$65,000 – $85,000", savingsPercentage: "87%" },
-          { procedure: "Total Hip Replacement (Ceramic-on-Polyethylene)", indiaCostUsd: "$4,500 – $5,800", westernCostUsd: "$42,000 – $55,000", savingsPercentage: "87%" },
-          { procedure: "Arthroscopic ACL / Meniscus Reconstruction", indiaCostUsd: "$2,200 – $3,200", westernCostUsd: "$18,000 – $25,000", savingsPercentage: "85%" }
+          { procedure: "Robotic Unilateral Knee Replacement (Single Knee)", indiaCostUsd: "$4,200 – $5,500", westernCostUsd: "$35,000 – $50,000", savingsPercentage: "87%" },
+          { procedure: "Bilateral Total Knee Replacement (Both Knees)", indiaCostUsd: "$6,800 – $8,800", westernCostUsd: "$65,000 – $88,000", savingsPercentage: "88%" },
+          { procedure: "Total Hip Replacement (Ceramic-on-Polyethylene)", indiaCostUsd: "$4,600 – $6,200", westernCostUsd: "$42,000 – $58,000", savingsPercentage: "88%" },
+          { procedure: "Complex Revision Knee / Hip Arthroplasty", indiaCostUsd: "$6,500 – $9,500", westernCostUsd: "$55,000 – $85,000", savingsPercentage: "87%" },
+          { procedure: "Arthroscopic ACL / Meniscus Reconstruction", indiaCostUsd: "$2,200 – $3,200", westernCostUsd: "$18,000 – $26,000", savingsPercentage: "85%" }
         ]
       },
       {
-        h2: "Recovery Timeline: When Can You Fly Back Home?",
+        h2: "Leading Orthopedic Hospitals & Joint Surgeons in Delhi NCR",
         paragraphs: [
-          "Days 1-4: Hospital stay. Physiotherapists guide you to stand and walk using a walker on Day 1. By Day 4, you can climb steps comfortably.",
-          "Days 5-14: Stay in a comfortable serviced hotel near the hospital. Continue outpatient physiotherapy sessions and wound checks.",
-          "Day 14: Suture removal and final X-ray review with your surgeon. You receive a medical 'Fit to Fly' certificate."
+          "Nadwa Healthcare connects international patients directly with top JCI and NABH accredited orthopedic departments including Medanta – The Medicity (led by Dr. Ashok Rajgopal), Indraprastha Apollo Hospital, Fortis Memorial Research Institute, Max Super Speciality Hospital Saket, and Manipal Hospital Dwarka. Patients receive transparent institutional packages and free Medical Visa Invitation Letters (VIL) within 24 to 48 hours."
+        ]
+      },
+      {
+        h2: "Day-by-Day Recovery Timeline & Fit-to-Fly Travel Guide",
+        paragraphs: [
+          "Day 0 (Surgery Day): Pain-controlled minimally invasive or robotic arthroplasty lasting 60–90 minutes per joint under regional spinal and epidural anesthesia.",
+          "Days 1–4 (Hospital Mobilization): Dedicated physiotherapists guide standing and walking with a walker within 24 hours. Pain management, gentle range-of-motion exercises, and stair-climbing training begin before discharge.",
+          "Days 5–14 (Hotel Rehab & Suture Removal): Patients recover comfortably in an accessible hotel or serviced apartment close to the hospital while attending outpatient physiotherapy and wound checks.",
+          "Days 14–16 (Final Review & Flight Clearance): Following stitch or staple removal and post-operative standing X-rays, the surgeon issues a formal Fit-to-Fly certificate along with DVT prophylaxis instructions and wheelchair transit support."
         ]
       }
     ],
     faqs: [
       {
-        question: "How long do robotic knee implants last?",
-        answer: "Modern US-FDA approved implants made of cobalt-chromium and cross-linked polyethylene typically last 20 to 25+ years with normal active living."
+        question: "How long do modern robotic knee and hip implants last?",
+        answer: "US-FDA approved cobalt-chromium, titanium, and ceramic implants accurately aligned through robotic navigation routinely function smoothly for 20 to 25+ years under normal daily activities."
       },
       {
-        question: "Can an international patient get both knees replaced in one trip?",
-        answer: "Yes. If the patient's heart and lungs are healthy, bilateral simultaneous knee replacement is safe and saves flight tickets, visa fees, and overall recovery time."
+        question: "Can an international patient get both knees replaced in a single trip?",
+        answer: "Yes. If pre-operative cardiac, renal, and pulmonary evaluations are healthy, simultaneous or staged bilateral knee replacement can be completed safely during a single 16-to-21-day medical visit, saving duplicate flights and recovery periods."
+      },
+      {
+        question: "Are imported implants from Stryker, Zimmer, or DePuy available in Delhi NCR?",
+        answer: "Yes. Accredited Delhi NCR partner hospitals stock authentic, barcoded US-FDA approved prosthetics from Stryker, Zimmer Biomet, DePuy Synthes (Johnson & Johnson), and Smith & Nephew, and provide implant warranty documentation upon discharge."
+      },
+      {
+        question: "What travel stay duration should I plan for knee or hip replacement in India?",
+        answer: "We recommend planning 14 to 18 days for a single knee or hip replacement and 18 to 21 days for bilateral knee replacement so physiotherapy milestones, suture removal, and deep vein thrombosis (DVT) checks are completed before flying."
       }
     ]
   },
@@ -597,26 +646,81 @@ export const blogsData: BlogPost[] = [
     ],
     sections: [
       {
-        h2: "Advanced Neuro-Surgical Technology in Delhi NCR",
+        h2: "Advanced Neurosurgical & Spine Technology in Delhi NCR",
         paragraphs: [
-          "The human brain and spinal cord require unmatched precision. Delhi NCR hospitals feature ultra-modern neuro-intensive care units, neuro-monitoring systems, and dedicated surgical microscopes from Carl Zeiss.",
-          "Patients traveling from Uzbekistan, Kazakhstan, and the Gulf receive world-class care for acoustic neuromas, pituitary adenomas, lumbar disc herniations, and spinal fusion at a fraction of worldwide rates."
+          "Surgeries involving the brain, skull base, and spinal cord demand millimeter-level accuracy and specialized neuro-intensive care. International patients from Uzbekistan, Kazakhstan, Russia, Iraq, Oman, Saudi Arabia, and Africa choose Delhi NCR because flagship centers deploy the exact surgical platforms used in leading North American and European neuro-institutes—without long waiting lists.",
+          "Operating theaters at partner centers feature Brainlab and Medtronic StealthStation neuronavigation suites, 3-Tesla intraoperative MRI (iMRI), Zeiss KINEVO surgical microscopes, intraoperative neurophysiological monitoring (IONM), and O-arm 3D spinal imaging. Continuous IONM tracks sensory and motor nerve signals in real time so surgeons can excise delicate tumors or decompress compressed nerve roots while safeguarding speech, vision, and limb strength."
+        ],
+        bulletPoints: [
+          "Intraoperative Neuromonitoring (IONM) & Awake Craniotomy for eloquent-area brain tumors",
+          "Endoscopic endonasal transsphenoidal pituitary surgery leaving zero external facial scars",
+          "Tubular & endoscopic keyhole spine decompression sparing back muscles and ligaments",
+          "Dedicated neuro-ICUs staffed 24/7 by neuro-intensivists and trained rehabilitation specialists"
         ]
       },
       {
-        h2: "Neurosurgery and Spine Cost Breakdown (in USD)",
+        h2: "Key Brain & Spine Procedures for International Patients",
+        paragraphs: [
+          "Whether treating acute nerve compression causing sciatica or complex intracranial lesions, Delhi NCR neurosurgeons evaluate DICOM MRI and CT scans prior to travel so patients arrive with a confirmed treatment roadmap."
+        ],
+        h3List: [
+          {
+            h3: "Minimally Invasive Spine Surgery (MISS, Microdiscectomy & Spinal Fusion)",
+            paragraphs: [
+              "Patients suffering from lumbar or cervical slip disc, spinal canal stenosis, or spondylolisthesis undergo tubular microdiscectomy, endoscopic foraminotomy, or navigated pedicle screw stabilization (TLIF / ACDF). Keyhole approaches dramatically reduce hospital stays to 2–4 days and allow walking within 24 hours."
+            ]
+          },
+          {
+            h3: "Brain Tumor Microsurgery, Awake Craniotomy & CyberKnife Radiosurgery",
+            paragraphs: [
+              "Meningiomas, gliomas, acoustic neuromas, and skull-base tumors are resected with fluorescence-guided 5-ALA visualization and ultrasonic aspirators. Non-invasive stereotactic radiosurgery (CyberKnife / Gamma Knife) is also available for inoperable or residual lesions."
+            ]
+          },
+          {
+            h3: "Deep Brain Stimulation (DBS) & Functional Neurosurgery",
+            paragraphs: [
+              "For advanced Parkinson's disease, essential tremor, and medication-refractory epilepsy, stereotactic neuro-teams implant rechargeable DBS systems and perform pre-surgical video-EEG epilepsy mapping."
+            ]
+          }
+        ]
+      },
+      {
+        h2: "Neurosurgery and Spine Cost Breakdown in Delhi NCR (in USD)",
+        paragraphs: [
+          "Institutional packages include surgeon and neuro-anesthesia fees, ICU monitoring, navigation consumables, titanium spinal implants (where applicable), and 3 to 7 days of inpatient care."
+        ],
         costTable: [
-          { procedure: "Microdiscectomy (Slip Disc / Sciatica Relief)", indiaCostUsd: "$3,200 – $4,500", westernCostUsd: "$28,000 – $40,000", savingsPercentage: "85%" },
-          { procedure: "Spinal Fusion (TLIF / Anterior Cervical ACDF)", indiaCostUsd: "$5,000 – $7,200", westernCostUsd: "$55,000 – $80,000", savingsPercentage: "88%" },
-          { procedure: "Craniotomy for Brain Tumor Resection", indiaCostUsd: "$5,500 – $8,500", westernCostUsd: "$75,000 – $110,000", savingsPercentage: "88%" },
-          { procedure: "DBS (Deep Brain Stimulation for Parkinson's)", indiaCostUsd: "$20,000 – $26,000", westernCostUsd: "$90,000 – $140,000", savingsPercentage: "78%" }
+          { procedure: "Endoscopic / Microdiscectomy (Slip Disc / Sciatica)", indiaCostUsd: "$3,400 – $4,800", westernCostUsd: "$28,000 – $42,000", savingsPercentage: "87%" },
+          { procedure: "Spinal Fusion & Decompression (TLIF / ACDF)", indiaCostUsd: "$5,200 – $7,500", westernCostUsd: "$55,000 – $82,000", savingsPercentage: "89%" },
+          { procedure: "Microsurgical Craniotomy for Brain Tumor", indiaCostUsd: "$5,800 – $8,800", westernCostUsd: "$75,000 – $115,000", savingsPercentage: "90%" },
+          { procedure: "Endoscopic Endonasal Pituitary Tumor Surgery", indiaCostUsd: "$5,500 – $7,800", westernCostUsd: "$60,000 – $95,000", savingsPercentage: "90%" },
+          { procedure: "Deep Brain Stimulation (DBS with IPG Device)", indiaCostUsd: "$20,000 – $26,500", westernCostUsd: "$95,000 – $145,000", savingsPercentage: "79%" }
+        ]
+      },
+      {
+        h2: "Top Delhi NCR Hospitals & Recovery Timeline",
+        paragraphs: [
+          "Complex neurosurgical and spinal procedures are coordinated at Fortis Memorial Research Institute, Medanta – The Medicity, Indraprastha Apollo Hospital, Max Super Speciality Hospital, and Sanar International Hospitals. Nadwa Healthcare coordinates free neurologist/neurosurgeon report reviews within 24 hours and official Medical Visa Invitation Letters (VIL) within 24 to 48 hours.",
+          "Recovery & Travel Stay: Patients undergoing minimally invasive spine surgery usually walk within 12–24 hours, discharge in 3–4 days, and are cleared to fly home after 10–14 days. Following a brain craniotomy, surgeons monitor ICU recovery for 48 hours, remove sutures around Day 10, confirm zero intracranial air on follow-up CT, and clear international air travel within 16–21 days."
         ]
       }
     ],
     faqs: [
       {
-        question: "When can a patient walk after endoscopic slip disc surgery?",
-        answer: "Most patients stand and walk with a supportive belt within 12 to 24 hours following minimally invasive microdiscectomy."
+        question: "When can a patient walk after endoscopic or microdiscectomy slip disc surgery?",
+        answer: "Most patients stand and walk comfortably with a supportive lumbar belt within 12 to 24 hours after minimally invasive microdiscectomy or endoscopic decompression."
+      },
+      {
+        question: "How soon after brain tumor craniotomy is it safe to fly home?",
+        answer: "Due to aircraft cabin pressure changes and intracranial air absorption, neurosurgeons perform a follow-up CT brain scan between 14 and 21 days post-surgery before issuing an official Fit-to-Fly certificate."
+      },
+      {
+        question: "What medical files should I share before traveling to India for spine or brain surgery?",
+        answer: "Please share contrast MRI/CT scans (preferably DICOM files or clear digital film screenshots), recent symptom notes, and any prior biopsy reports via WhatsApp or our enquiry form for a free surgeon evaluation."
+      },
+      {
+        question: "Are US-FDA approved spinal cages, screws, and DBS devices used in India?",
+        answer: "Yes. Partner hospitals use globally certified titanium cages, Medtronic, DePuy Synthes, and Stryker spinal hardware as well as Medtronic and Boston Scientific DBS generators."
       }
     ]
   },
@@ -660,25 +764,81 @@ export const blogsData: BlogPost[] = [
     ],
     sections: [
       {
-        h2: "Modern Urological Technologies in Delhi NCR",
+        h2: "Modern Urological & Renal Care Technologies in Delhi NCR",
         paragraphs: [
-          "Kidney stones and enlarged prostate conditions can cause severe discomfort and recurrent infections. Modern urology focuses on scarless, laser-powered outpatient solutions.",
-          "Our partner hospitals in Delhi NCR use advanced 100W Holmium and Thulium lasers, allowing international travelers to resolve complex stones in a brief 3 to 5 day trip."
+          "Painful kidney stones, recurring urinary blockages, enlarged prostate (BPH), and progressive kidney disease severely impair quality of life and carry long-term renal risk if untreated. Modern tertiary urology departments across Delhi NCR focus on scarless laser endourology, robotic-assisted nephron-sparing surgery, and legally compliant kidney transplantation.",
+          "Our JCI and NABH accredited partner hospitals deploy 100W Holmium:YAG and Thulium fiber laser platforms, flexible digital ureteroscopes, and fourth-generation da Vinci Xi surgical robots. These tools allow senior urologists to dust complex renal calculi cleanly through natural urinary channels or vaporize enlarged prostatic tissue with minimal bleeding—often requiring just a 24 to 48 hour hospital admission."
+        ],
+        bulletPoints: [
+          "100W Holmium & Thulium Laser Enucleation (HoLEP / ThuLEP) with virtually zero blood loss",
+          "Retrograde Intrarenal Surgery (RIRS) & Mini-PCNL avoiding open flank incisions",
+          "Robotic partial nephrectomy and pyeloplasty preserving healthy kidney parenchyma",
+          "Strict adherence to India's Transplantation of Human Organs Act (THOA) for related-donor transplants"
         ]
       },
       {
-        h2: "Cost Guide for Urology & Kidney Treatments (in USD)",
+        h2: "Key Urology & Nephrology Procedures Covered",
+        paragraphs: [
+          "International patients visiting Delhi NCR typically seek either short-stay laser urology procedures or comprehensive chronic renal disease and transplant programs."
+        ],
+        h3List: [
+          {
+            h3: "Laser Kidney Stone Removal (RIRS, URS & Mini-PCNL)",
+            paragraphs: [
+              "Stones smaller than 2 cm are fragmented into fine dust via RIRS (Retrograde Intrarenal Surgery) using a slim flexible scope passed through the urethra with no external cut. Larger staghorn stones are cleared cleanly through a tiny 5–8 mm Mini-PCNL tract."
+            ]
+          },
+          {
+            h3: "HoLEP Laser Prostate Surgery & Uro-Oncology",
+            paragraphs: [
+              "For men with benign prostatic hyperplasia (BPH), HoLEP removes obstructing prostate tissue safely even in very large prostates or patients on blood thinners. Robotic radical prostatectomy and partial nephrectomy are available for prostate and kidney tumors."
+            ]
+          },
+          {
+            h3: "Living-Related Kidney Transplantation & High-Flux Dialysis",
+            paragraphs: [
+              "End-stage renal disease (ESRD) patients with an eligible immediate family donor (spouse, parent, sibling, or adult child) can undergo laparoscopic donor nephrectomy and robotic or open kidney transplantation after official Authorization Committee and embassy relationship verification."
+            ]
+          }
+        ]
+      },
+      {
+        h2: "Cost Guide for Urology & Kidney Treatments in Delhi NCR (in USD)",
+        paragraphs: [
+          "Institutional quotes cover diagnostics (ultrasound KUB / CT urography), laser or robotic theater fees, DJ stent placement if needed, nursing care, and standard inpatient stay."
+        ],
         costTable: [
-          { procedure: "Laser Kidney Stone Removal (RIRS / PCNL)", indiaCostUsd: "$1,800 – $2,800", westernCostUsd: "$14,000 – $22,000", savingsPercentage: "86%" },
-          { procedure: "HoLEP Laser Prostate Surgery", indiaCostUsd: "$2,800 – $3,800", westernCostUsd: "$20,000 – $30,000", savingsPercentage: "86%" },
-          { procedure: "Hemodialysis Session (High-Flux)", indiaCostUsd: "$45 – $65", westernCostUsd: "$400 – $700", savingsPercentage: "89%" }
+          { procedure: "Laser Kidney Stone Removal (RIRS / Mini-PCNL)", indiaCostUsd: "$1,800 – $2,900", westernCostUsd: "$14,000 – $22,000", savingsPercentage: "86%" },
+          { procedure: "HoLEP / ThuLEP Laser Prostate Surgery", indiaCostUsd: "$2,800 – $3,900", westernCostUsd: "$20,000 – $32,000", savingsPercentage: "86%" },
+          { procedure: "Robotic Partial Nephrectomy (Kidney Tumor)", indiaCostUsd: "$6,500 – $8,500", westernCostUsd: "$48,000 – $68,000", savingsPercentage: "86%" },
+          { procedure: "Living-Related Kidney Transplant Package", indiaCostUsd: "$13,500 – $17,500", westernCostUsd: "$180,000 – $320,000", savingsPercentage: "92%" },
+          { procedure: "High-Flux Hemodialysis Session", indiaCostUsd: "$45 – $65", westernCostUsd: "$400 – $700", savingsPercentage: "89%" }
+        ]
+      },
+      {
+        h2: "Top Delhi NCR Hospitals, Doctors & Recovery Timeline",
+        paragraphs: [
+          "Nadwa Healthcare coordinates direct second opinions with senior urologists and transplant leaders such as Dr. Anant Kumar and Dr. Rajesh Ahlawat across Indraprastha Apollo Hospital, Medanta – The Medicity, Fortis Memorial Research Institute, Max Super Speciality Hospital, and Sanar International Hospitals.",
+          "Stay & Recovery Timeline: For laser RIRS stone surgery or HoLEP prostate procedures, hospital stay is 1–3 days and total Delhi NCR stay is 5–7 days before receiving Fit-to-Fly clearance. For living-related kidney transplantation, recipients stay hospitalized for 10–14 days and remain in Delhi NCR for 4–6 weeks for close creatinine and immunosuppressant monitoring."
         ]
       }
     ],
     faqs: [
       {
-        question: "How many days should I stay in India for laser kidney stone surgery?",
-        answer: "A short 4 to 6 day stay is typically sufficient. The hospital admission is usually 24 to 48 hours."
+        question: "How many days should I stay in India for laser kidney stone surgery (RIRS)?",
+        answer: "Most patients require only a 5 to 7 day stay in Delhi NCR. Hospital admission lasts 24 to 48 hours, followed by a brief outpatient check before returning home."
+      },
+      {
+        question: "Who is legally allowed to donate a kidney to an international patient in India?",
+        answer: "Under India's Transplantation of Human Organs Act (THOA), foreign patients must bring a healthy living related donor (spouse, parent, adult child, or sibling) verified through attested embassy and government relationship documents."
+      },
+      {
+        question: "Is HoLEP laser surgery better than traditional TURP for enlarged prostate?",
+        answer: "Yes. HoLEP removes the entire obstructing adenoma regardless of prostate size, carries lower bleeding risk, reduces catheter time to 1–2 days, and has extremely low retreatment rates."
+      },
+      {
+        question: "Does Nadwa Healthcare charge any coordination fee for urology or kidney transplant cases?",
+        answer: "No. Medical report evaluations, transparent hospital package quotes, and Medical Visa Invitation Letters (VIL) are coordinated 100% free of charge."
       }
     ]
   },
@@ -718,24 +878,82 @@ export const blogsData: BlogPost[] = [
     ],
     sections: [
       {
-        h2: "Specialized GI and Hepatic Care in Delhi NCR",
+        h2: "Specialized Gastroenterology, Hepatology & GI Surgery in Delhi NCR",
         paragraphs: [
-          "Gastroenterology and hepatology institutes in Delhi NCR feature high-definition endoscopes, endoscopic ultrasound (EUS), and intensive liver monitoring units. International patients receive rapid diagnostic evaluations and targeted therapies."
+          "Chronic liver cirrhosis, blocked bile ducts, severe pancreatitis, inflammatory bowel disease (ulcerative colitis and Crohn's disease), and complex digestive malignancies demand specialized tertiary coordination between medical gastroenterologists, interventional endoscopists, and GI surgeons.",
+          "Flagship institutes across Delhi NCR maintain high-volume endoscopic units equipped with SpyGlass DS II direct cholangioscopy, Endoscopic Ultrasound (EUS), FibroScan liver elastography, third-space POEM/ESD endoscopy suites, and 24/7 gastrointestinal bleed ICUs. International travelers benefit from same-week diagnostics and multidisciplinary evaluation without months of referral delays."
+        ],
+        bulletPoints: [
+          "Painless sedation-guided high-definition endoscopy, colonoscopy, and capsule endoscopy",
+          "Therapeutic ERCP and SpyGlass laser lithotripsy for stubborn common bile duct stones and strictures",
+          "Endoscopic Ultrasound (EUS) fine-needle biopsy and pancreatic pseudocyst drainage",
+          "Comprehensive medical management of hepatitis B/C, fatty liver disease (MASLD), and decompensated cirrhosis"
         ]
       },
       {
-        h2: "Digestive Care Cost Estimates (in USD)",
+        h2: "Diagnostic, Endoscopic & Surgical GI Procedures Covered",
+        paragraphs: [
+          "Treatment plans are individualized based on liver function panels, viral loads, contrast abdominal CT/MRI, and prior pathology."
+        ],
+        h3List: [
+          {
+            h3: "Therapeutic ERCP, SpyGlass & Bile Duct Interventions",
+            paragraphs: [
+              "When gallstones migrate into the common bile duct or biliary strictures cause obstructive jaundice, endoscopists perform therapeutic ERCP with stone extraction, balloon dilation, or metallic/plastic stent placement—avoiding open abdominal surgery."
+            ]
+          },
+          {
+            h3: "Cirrhosis Stabilization, TIPS & Hepatocellular Care",
+            paragraphs: [
+              "Hepatology teams manage portal hypertension, recurrent ascites, and esophageal varices through endoscopic variceal ligation (EVL), antiviral regimens, nutritional rehabilitation, and Transjugular Intrahepatic Portosystemic Shunt (TIPS) when indicated."
+            ]
+          },
+          {
+            h3: "Minimally Invasive Laparoscopic & Robotic GI Surgery",
+            paragraphs: [
+              "For complex gallbladder pathology, hiatal hernia/GERD (Nissen fundoplication), colorectal disorders, and hepatobiliary resections, senior GI surgical teams perform keyhole laparoscopic and da Vinci robotic operations."
+            ]
+          }
+        ]
+      },
+      {
+        h2: "Gastroenterology & Liver Care Cost Estimates in Delhi NCR (in USD)",
+        paragraphs: [
+          "Packages cover institutional procedure fees, anesthesia/sedation monitoring, disposable stents or consumables as specified, and inpatient recovery observation."
+        ],
         costTable: [
-          { procedure: "Diagnostic Upper GI Endoscopy & Colonoscopy", indiaCostUsd: "$250 – $450", westernCostUsd: "$2,500 – $4,500", savingsPercentage: "89%" },
-          { procedure: "Therapeutic ERCP with Stenting", indiaCostUsd: "$1,600 – $2,400", westernCostUsd: "$14,000 – $20,000", savingsPercentage: "87%" },
-          { procedure: "Laparoscopic Gallbladder Removal (Cholecystectomy)", indiaCostUsd: "$1,800 – $2,600", westernCostUsd: "$15,000 – $22,000", savingsPercentage: "88%" }
+          { procedure: "Diagnostic Upper GI Endoscopy & Colonoscopy (Sedated)", indiaCostUsd: "$280 – $480", westernCostUsd: "$2,800 – $4,800", savingsPercentage: "89%" },
+          { procedure: "Therapeutic ERCP with Bile Duct Stone Clearance / Stenting", indiaCostUsd: "$1,600 – $2,600", westernCostUsd: "$14,000 – $22,000", savingsPercentage: "87%" },
+          { procedure: "Endoscopic Ultrasound (EUS) with FNA Biopsy", indiaCostUsd: "$650 – $950", westernCostUsd: "$5,500 – $9,000", savingsPercentage: "88%" },
+          { procedure: "Laparoscopic Gallbladder Surgery (Cholecystectomy)", indiaCostUsd: "$1,800 – $2,700", westernCostUsd: "$14,000 – $22,000", savingsPercentage: "87%" },
+          { procedure: "TIPS Procedure for Portal Hypertension", indiaCostUsd: "$4,500 – $6,500", westernCostUsd: "$38,000 – $55,000", savingsPercentage: "88%" }
+        ]
+      },
+      {
+        h2: "Top Delhi NCR Liver & GI Hospitals + Recovery Timeline",
+        paragraphs: [
+          "Nadwa Healthcare connects overseas patients directly with renowned gastroenterology and hepatobiliary departments at Medanta – The Medicity, Indraprastha Apollo Hospital, Fortis Memorial Research Institute, Max Super Speciality Hospital, and Sanar International Hospitals—including 24–48h Visa Invitation Letters at zero cost.",
+          "Pre-Travel Checklist & Documents: Before traveling to Delhi NCR, share recent liver function tests (LFTs, INR, albumin), viral hepatitis markers, abdominal ultrasound or triphasic CT scans, prior endoscopy videos or biopsy slides, and current prescription lists along with passport copies for patient and attendant Visa Invitation Letters (VIL). Complimentary pickup from Indira Gandhi International Airport (DEL), nearby serviced apartments, and Arabic, Russian, or French interpreters are provided throughout inpatient admission.",
+          "Recovery & Travel Stay: Routine sedated endoscopy and EUS require only 2–3 days in Delhi NCR. Therapeutic ERCP and stenting usually involve a 1–2 night hospital observation and 5–7 days total stay. Laparoscopic GI surgery patients typically discharge within 48 hours and receive Fit-to-Fly clearance within 7–10 days."
         ]
       }
     ],
     faqs: [
       {
-        question: "Is endoscopy performed under sedation in India?",
-        answer: "Yes, painless monitored anesthesia care is standard practice across all top Delhi NCR hospitals."
+        question: "Are upper GI endoscopy and colonoscopy performed under sedation in India?",
+        answer: "Yes. Painless monitored anesthesia care (light sedation overseen by an anesthesiologist) is standard across accredited Delhi NCR hospitals."
+      },
+      {
+        question: "How long do I need to stay in Delhi NCR for therapeutic ERCP or bile duct stenting?",
+        answer: "Patients typically stay 5 to 7 days in total, including pre-procedure liver panel tests, 1 to 2 days of hospital observation after ERCP, and a follow-up bilirubin check before flying."
+      },
+      {
+        question: "Can international cirrhosis patients get an opinion on whether they need medical therapy or liver transplant?",
+        answer: "Yes. Sharing your MELD score blood tests, triphasic CT abdomen, and recent endoscopy report allows senior hepatologists to determine whether medical stabilization, TIPS, or living-donor liver transplantation is recommended."
+      },
+      {
+        question: "Are blood tests and FibroScan completed on the first consultation day?",
+        answer: "Yes. Accredited hospitals prioritize international OPD patients so blood panels, ultrasound, FibroScan, and endoscopy scheduling occur smoothly within 24–48 hours of arrival."
       }
     ]
   },
@@ -779,25 +997,82 @@ export const blogsData: BlogPost[] = [
     ],
     sections: [
       {
-        h2: "Why International Couples Choose Delhi NCR for Fertility Care",
+        h2: "Why International Couples Choose Delhi NCR for Fertility & ART Care",
         paragraphs: [
-          "Struggling with conception can be emotionally exhausting. In many Western and Middle Eastern nations, a single round of IVF can cost \$18,000 to \$25,000 with waiting lists stretching several months.",
-          "Delhi NCR features modern embryology laboratories with laminar airflow and laser-assisted hatching. India operates under strict ART regulations, ensuring transparency and patient privacy."
+          "Navigating infertility can be emotionally and financially overwhelming. In the United States, United Kingdom, Europe, and many Gulf nations, a single IVF cycle with medications and genetic screening routinely reaches $18,000 to $26,000—often with strict age caps or long waiting lists.",
+          "Delhi NCR's leading hospital-based fertility centers feature Class 10,000 clean-air embryology laboratories, benchtop time-lapse incubators (EmbryoScope), laser-assisted hatching, and strict quality control regulated under India's Assisted Reproductive Technology (Regulation) Act. Clinical pregnancy rates reach 60% to 75% in favorable prognosis cycles, while total costs remain 75% to 82% lower."
+        ],
+        bulletPoints: [
+          "Hospital-backed accredited embryology labs ensuring rigorous chain-of-custody witnessing",
+          "Customized mild or antagonist stimulation protocols preventing Ovarian Hyperstimulation Syndrome (OHSS)",
+          "Expertise in advanced male infertility using Micro-TESE and ICSI",
+          "Remote Day-2 synchronization options to reduce time away from work"
         ]
       },
       {
-        h2: "IVF & Fertility Cost Comparison (in USD)",
+        h2: "Fertility Treatments & Laboratory Procedures Available",
+        paragraphs: [
+          "Before travel, fertility specialists review AMH, AFC ultrasound, TSH, prolactin, and semen analysis results to design a bespoke stimulation and transfer calendar."
+        ],
+        h3List: [
+          {
+            h3: "IVF + ICSI & Blastocyst Culture",
+            paragraphs: [
+              "Using Intracytoplasmic Sperm Injection (ICSI), a single morphologically normal sperm is micro-injected directly into each mature oocyte. Embryos are cultured to the Day-5 blastocyst stage to optimize implantation potential before gentle ultrasound-guided transfer."
+            ]
+          },
+          {
+            h3: "Pre-Implantation Genetic Testing (PGT-A & PGT-M)",
+            paragraphs: [
+              "For couples experiencing recurrent miscarriages, advanced maternal age, or hereditary genetic conditions (such as thalassemia or sickle-cell trait), trophectoderm biopsy allows next-generation sequencing (NGS) chromosomal screening prior to frozen embryo transfer (FET)."
+            ]
+          },
+          {
+            h3: "Hysteroscopy, PRP & Male Andrology (TESA / Micro-TESE)",
+            paragraphs: [
+              "Diagnostic and operative hysteroscopy removes uterine polyps, fibroids, or adhesions prior to transfer. Men with obstructive or non-obstructive azoospermia benefit from microsurgical testicular sperm retrieval."
+            ]
+          }
+        ]
+      },
+      {
+        h2: "IVF & Fertility Cost Comparison in Delhi NCR (in USD)",
+        paragraphs: [
+          "Package estimates transparently separate clinical IVF cycle charges, ovarian stimulation medications, vitrification, and genetic testing so couples know exact expectations upfront."
+        ],
         costTable: [
-          { procedure: "Complete IVF Cycle with ICSI & Medications", indiaCostUsd: "$3,200 – $4,500", westernCostUsd: "$18,000 – $26,000", savingsPercentage: "81%" },
-          { procedure: "Laser-Assisted Hatching & Blastocyst Transfer", indiaCostUsd: "$450 – $750", westernCostUsd: "$2,800 – $4,500", savingsPercentage: "82%" },
-          { procedure: "Embryo Freezing (Cryopreservation - 1 Year)", indiaCostUsd: "$500 – $800", westernCostUsd: "$2,500 – $4,000", savingsPercentage: "80%" }
+          { procedure: "Complete IVF + ICSI Cycle (Including Medications & Monitoring)", indiaCostUsd: "$3,400 – $4,800", westernCostUsd: "$18,000 – $26,000", savingsPercentage: "81%" },
+          { procedure: "Frozen Embryo Transfer (FET) Cycle", indiaCostUsd: "$1,100 – $1,600", westernCostUsd: "$4,500 – $7,500", savingsPercentage: "77%" },
+          { procedure: "Micro-TESE / TESA + ICSI Male Factor Cycle", indiaCostUsd: "$4,200 – $5,600", westernCostUsd: "$22,000 – $30,000", savingsPercentage: "81%" },
+          { procedure: "PGT-A Genetic Screening (Up to 6 Embryos + Freeze-All)", indiaCostUsd: "$1,600 – $2,400", westernCostUsd: "$6,500 – $10,000", savingsPercentage: "76%" },
+          { procedure: "Operative Hysteroscopy (Polyp / Septum Correction)", indiaCostUsd: "$950 – $1,450", westernCostUsd: "$6,000 – $9,500", savingsPercentage: "85%" }
+        ]
+      },
+      {
+        h2: "Top Delhi NCR Fertility Centers & Stay Timeline",
+        paragraphs: [
+          "Nadwa Healthcare facilitates discreet, compassionate appointments at Indraprastha Apollo Hospital, Fortis Memorial Research Institute, and Max Super Speciality Hospital, alongside free Visa Invitation Letters (VIL) for married couples traveling on a Medical Visa.",
+          "Pre-Travel Documentation & Support: Prepare valid passports for both spouses, recent AMH/FSH/LH hormone results, pelvic ultrasound reports, semen analysis, and an English-translated copy of your official marriage certificate. Upon landing at DEL Airport, our team provides private airport transit, clean serviced-apartment accommodations near your clinic, and multilingual Arabic, Russian, or French interpreters for every scan and consent discussion.",
+          "Timeline & Travel: A fresh IVF/ICSI cycle from Day 2 of menstruation through ovarian stimulation, egg retrieval, Day-5 blastocyst transfer, and initial rest takes 18 to 22 days in Delhi NCR. Alternatively, couples may begin hormone injections under local gynecologist monitoring at home and spend just 10 to 12 days in India for retrieval and transfer, flying home safely 24–48 hours post-transfer."
         ]
       }
     ],
     faqs: [
       {
-        question: "How long must a married couple stay in India for an IVF cycle?",
-        answer: "A typical cycle requires 18 to 22 days, starting from Day 2 of the female partner's menstrual cycle through ovarian stimulation, egg retrieval, fertilization, and embryo transfer."
+        question: "How long must a married couple stay in India for a complete IVF cycle?",
+        answer: "A full fresh cycle takes 18 to 22 days starting from Day 2 of menstruation. If initial stimulation scans and injections are coordinated in your home country, the stay in India can be shortened to 10 to 12 days."
+      },
+      {
+        question: "What legal documents do foreign couples need for IVF in India?",
+        answer: "Married heterosexual couples need valid passports, Indian Medical Visas, and an official Marriage Certificate (translated into English if issued in another language) in accordance with India's ART Act."
+      },
+      {
+        question: "Is it safe to fly home soon after embryo transfer?",
+        answer: "Yes. Air travel does not affect embryo implantation. Specialists normally advise resting 24 to 48 hours after embryo transfer before taking your return flight, followed by a beta-hCG blood test 12–14 days post-transfer."
+      },
+      {
+        question: "Does IVF cost in India include fertility injections and anesthesia?",
+        answer: "Our partner hospitals provide itemized estimates clarifying both the clinical laboratory cycle fee and exact dosage-based stimulation medication ranges ($700–$1,200 depending on AMH and age)."
       }
     ]
   },
@@ -837,25 +1112,82 @@ export const blogsData: BlogPost[] = [
     ],
     sections: [
       {
-        h2: "Aesthetic Safety & Board-Certified Surgical Teams",
+        h2: "Hospital-Grade Aesthetic Safety & Board-Certified Plastic Surgeons in Delhi NCR",
         paragraphs: [
-          "Cosmetic procedures require artistic vision combined with strict hospital-grade sterile standards. In Delhi NCR, aesthetic procedures are conducted in JCI/NABH accredited hospital surgical suites rather than unvetted standalone clinics, ensuring safety."
+          "Aesthetic and reconstructive surgery demands not only refined surgical artistry, but also uncompromised operating-room sterility, board-certified anesthesiologists, and multi-specialty hospital safety backup. Unlike standalone outpatient strip clinics, partner cosmetic departments in Delhi NCR operate inside full-service JCI and NABH accredited quaternary hospitals.",
+          "Patients from the UAE, Saudi Arabia, Qatar, Oman, CIS nations, and the UK consult senior MCh-qualified aesthetic surgeons who perform ultrasonic VASER 360 liposculpture, structural preservation rhinoplasty, deep-plane facelifts, post-bariatric body lifts, and authentic Mentor/Motiva breast surgery with complete privacy and luxury recovery suites."
+        ],
+        bulletPoints: [
+          "Performed strictly inside accredited hospital surgical wings with full ICU and blood-bank backup",
+          "Board-certified MCh Plastic & Reconstructive Surgeons with international aesthetic fellowships",
+          "Authentic barcoded FDA/CE-approved silicone cohesive gel implants (Mentor, Motiva)",
+          "Discreet private wards, dedicated concierge chaperones, and private hotel recovery coordination"
         ]
       },
       {
-        h2: "Aesthetic Surgery Cost Breakdown (in USD)",
+        h2: "Popular Cosmetic & Reconstructive Procedures Covered",
+        paragraphs: [
+          "Pre-travel photo evaluations allow surgeons to map symmetrical proportions and estimate operating time before you book flights."
+        ],
+        h3List: [
+          {
+            h3: "Structural & Ultrasonic Rhinoplasty (Septorhinoplasty)",
+            paragraphs: [
+              "Corrects dorsal humps, boxy tips, deviated septums causing breathing obstruction, and post-traumatic deformities using piezoelectric ultrasonic tools that sculpt bone gently with reduced bruising and faster swelling resolution."
+            ]
+          },
+          {
+            h3: "VASER 360 Liposuction, Tummy Tuck & Mommy Makeover",
+            paragraphs: [
+              "Combines selective ultrasound-assisted fat emulsification with skin tightening and diastasis recti muscle repair (abdominoplasty) for sculpted waistlines and smooth skin retraction."
+            ]
+          },
+          {
+            h3: "Facial Rejuvenation, Blepharoplasty & Bio-FUE Hair Restoration",
+            paragraphs: [
+              "Includes SMAS and deep-plane facelifts, upper/lower eyelid rejuvenation, gynecomastia gland excision, and high-density sapphire FUE hair and beard transplants."
+            ]
+          }
+        ]
+      },
+      {
+        h2: "Cosmetic & Plastic Surgery Cost Breakdown in Delhi NCR (in USD)",
+        paragraphs: [
+          "Hospital packages cover surgeon and anesthesia fees, operating theater, standard inpatient stay (1–2 nights for major contouring), compression garments or splints, and follow-up dressings."
+        ],
         costTable: [
-          { procedure: "Open Rhinoplasty (Nose Reshaping)", indiaCostUsd: "$2,200 – $3,400", westernCostUsd: "$10,000 – $16,000", savingsPercentage: "78%" },
-          { procedure: "VASER 360 Liposuction (Abdomen & Flanks)", indiaCostUsd: "$2,500 – $3,800", westernCostUsd: "$12,000 – $18,000", savingsPercentage: "78%" },
-          { procedure: "Tummy Tuck (Abdominoplasty)", indiaCostUsd: "$3,200 – $4,600", westernCostUsd: "$14,000 – $22,000", savingsPercentage: "77%" },
-          { procedure: "FUE Bio-Hair Transplant (3,500 Grafts)", indiaCostUsd: "$1,200 – $1,900", westernCostUsd: "$8,000 – $14,000", savingsPercentage: "85%" }
+          { procedure: "Open / Ultrasonic Septorhinoplasty (Nose Surgery)", indiaCostUsd: "$2,200 – $3,600", westernCostUsd: "$10,000 – $16,500", savingsPercentage: "78%" },
+          { procedure: "VASER 360 High-Definition Liposuction", indiaCostUsd: "$2,600 – $4,000", westernCostUsd: "$12,000 – $18,500", savingsPercentage: "78%" },
+          { procedure: "Full Tummy Tuck (Abdominoplasty + Lipo)", indiaCostUsd: "$3,200 – $4,800", westernCostUsd: "$14,000 – $22,000", savingsPercentage: "78%" },
+          { procedure: "Breast Augmentation / Reduction (FDA Implants)", indiaCostUsd: "$3,000 – $4,500", westernCostUsd: "$11,000 – $18,000", savingsPercentage: "74%" },
+          { procedure: "Sapphire FUE Hair Transplant (3,500–4,500 Grafts)", indiaCostUsd: "$1,300 – $2,100", westernCostUsd: "$8,500 – $15,000", savingsPercentage: "85%" }
+        ]
+      },
+      {
+        h2: "Top Delhi NCR Hospitals & Recovery Timeline",
+        paragraphs: [
+          "Procedures are performed inside Indraprastha Apollo Hospital, Max Super Speciality Hospital, Medanta – The Medicity, and Artemis Hospital. Nadwa Healthcare coordinates confidential pre-travel surgeon video consultations and free Medical Visa assistance.",
+          "Pre-Travel Evaluation & Private Concierge: Simply share front, profile, and 45-degree photos alongside height, weight, allergies, and past surgical history so your surgeon can outline exact implant sizing, incision placement, and combined-procedure safety. Private DEL airport transfers, discreet nearby serviced suites or 5-star hotel recovery, compression garment fitting, lymphatic drainage sessions, wound scar-care ointments, 24/7 nursing follow-up calls, and native Arabic, Russian, or French coordinators ensure complete comfort and confidentiality.",
+          "Recovery & Flight Clearance: Hair transplants require only 3–4 days in Delhi NCR. Rhinoplasty requires 7–9 days until external nasal splints and stitches are removed. VASER liposuction, tummy tucks, and body lifts typically require 10–14 days for drain removal, lymphatic massage guidance, and safe Fit-to-Fly clearance."
         ]
       }
     ],
     faqs: [
       {
-        question: "How long should I wait in India before flying home after rhinoplasty?",
-        answer: "A stay of 7 to 9 days is recommended to allow the external nasal splint and stitches to be comfortably removed before your departure flight."
+        question: "How long should I wait in India before flying home after rhinoplasty or body contouring?",
+        answer: "Allow 7 to 9 days after rhinoplasty for splint and suture removal, and 10 to 14 days after abdominoplasty or multi-area VASER liposuction to minimize DVT risk and complete drain/dressing checks."
+      },
+      {
+        question: "Why is hospital-based cosmetic surgery safer than standalone beauty clinics?",
+        answer: "Inside JCI/NABH accredited hospitals, surgeries are supported by full-time board-certified anesthesiologists, sterile modular operating theaters, and immediate critical care backup."
+      },
+      {
+        question: "Can multiple aesthetic procedures be combined in one trip?",
+        answer: "Depending on your hemoglobin levels and anesthesia duration (typically kept safely under 5–6 hours), surgeons can often combine procedures such as tummy tuck with VASER liposuction or rhinoplasty with eyelid surgery."
+      },
+      {
+        question: "Are virtual pre-consultations possible using photos before booking tickets?",
+        answer: "Yes. You can share standard front, profile, and 45-degree photographs securely via WhatsApp or email to receive personalized surgical feedback and itemized pricing before traveling."
       }
     ]
   },
@@ -895,24 +1227,82 @@ export const blogsData: BlogPost[] = [
     ],
     sections: [
       {
-        h2: "Minimally Invasive Abdominal Surgery in Delhi NCR",
+        h2: "Minimally Invasive & Robotic General Surgery in Delhi NCR",
         paragraphs: [
-          "Conditions like inguinal hernia, symptomatic gallstones, and appendicitis can disrupt work and daily health. Modern laparoscopic surgery eliminates painful large scars and reduces recovery times to just a few days."
+          "Symptomatic gallstones, recurrent inguinal or ventral hernias, chronic acid reflux (hiatal hernia), appendicitis, and morbid obesity can interrupt daily work and travel plans. Modern general surgery departments across Delhi NCR perform these operations through tiny 5 mm keyhole incisions—or fourth-generation da Vinci Xi robotic arms for complex abdominal wall hernias and metabolic bariatric surgery.",
+          "Compared to traditional open abdominal cuts, 4K ultra-high-definition laparoscopy minimizes blood loss, reduces post-operative wound infection risk to near zero, eliminates large scars, and allows most international patients to walk within 4 to 6 hours of waking from anesthesia and return to hotel recovery within 24 to 48 hours."
+        ],
+        bulletPoints: [
+          "4K UHD laparoscopic towers and da Vinci Xi robotic surgical suites",
+          "US-FDA approved lightweight 3D macroporous and biological hernia meshes (Bard, Ethicon, Medtronic)",
+          "Zero-wait surgical scheduling—pre-op blood work and ultrasound completed within 24 hours",
+          "Bariatric metabolic programs helping achieve 60–75% excess weight loss and Type 2 diabetes remission"
         ]
       },
       {
-        h2: "General Surgery Package Pricing (in USD)",
+        h2: "Common Laparoscopic & Metabolic Procedures Covered",
+        paragraphs: [
+          "Senior minimal-access surgical teams evaluate abdominal ultrasounds, CT scans, and medical history prior to arrival so package pricing is transparent."
+        ],
+        h3List: [
+          {
+            h3: "Laparoscopic Cholecystectomy (Gallbladder Stone Removal)",
+            paragraphs: [
+              "Executed through three or four micro-punctures under general anesthesia, typically taking 45–60 minutes with next-day discharge."
+            ]
+          },
+          {
+            h3: "Robotic & Laparoscopic Hernia Repair (TEP, TAPP & eTEP-TAR)",
+            paragraphs: [
+              "Inguinal, femoral, umbilical, and large complex incisional ventral hernias are repaired tension-free with international 3D composite meshes, dramatically lowering recurrence rates."
+            ]
+          },
+          {
+            h3: "Bariatric Weight-Loss Surgery & Anti-Reflux Fundoplication",
+            paragraphs: [
+              "Laparoscopic Sleeve Gastrectomy, Roux-en-Y Gastric Bypass, and Nissen Fundoplication help patients resolve morbid obesity, sleep apnea, and severe GERD with long-term dietary counseling."
+            ]
+          }
+        ]
+      },
+      {
+        h2: "General & Laparoscopic Surgery Cost Breakdown in Delhi NCR (in USD)",
+        paragraphs: [
+          "All packages include surgeon and anesthesia fees, 4K laparoscopy/robotic theater charges, standard surgical meshes or staplers, routine blood work, and 1–3 days of hospital room care."
+        ],
         costTable: [
-          { procedure: "Laparoscopic Inguinal / Umbilical Hernia Repair", indiaCostUsd: "$1,800 – $2,500", westernCostUsd: "$12,000 – $18,000", savingsPercentage: "85%" },
-          { procedure: "Laparoscopic Cholecystectomy (Gallbladder Stones)", indiaCostUsd: "$1,900 – $2,700", westernCostUsd: "$13,000 – $19,000", savingsPercentage: "85%" },
-          { procedure: "Laparoscopic Appendectomy", indiaCostUsd: "$1,600 – $2,300", westernCostUsd: "$11,000 – $16,000", savingsPercentage: "85%" }
+          { procedure: "Laparoscopic Inguinal / Umbilical Hernia Repair (with Mesh)", indiaCostUsd: "$1,900 – $2,700", westernCostUsd: "$12,500 – $19,000", savingsPercentage: "85%" },
+          { procedure: "Laparoscopic Cholecystectomy (Gallbladder Stones)", indiaCostUsd: "$1,800 – $2,600", westernCostUsd: "$13,000 – $20,000", savingsPercentage: "86%" },
+          { procedure: "Complex Incisional / Ventral Hernia Repair (Lap / Robotic)", indiaCostUsd: "$3,200 – $4,800", westernCostUsd: "$24,000 – $36,000", savingsPercentage: "86%" },
+          { procedure: "Laparoscopic Sleeve Gastrectomy / Gastric Bypass", indiaCostUsd: "$4,800 – $6,500", westernCostUsd: "$22,000 – $34,000", savingsPercentage: "79%" },
+          { procedure: "Laparoscopic Appendectomy", indiaCostUsd: "$1,600 – $2,300", westernCostUsd: "$11,000 – $16,500", savingsPercentage: "85%" }
+        ]
+      },
+      {
+        h2: "Top Delhi NCR Hospitals & Rapid Recovery Timeline",
+        paragraphs: [
+          "Nadwa Healthcare coordinates keyhole surgeries across Medanta – The Medicity, Indraprastha Apollo Hospital, Max Super Speciality Hospital Saket, Fortis Memorial Research Institute, and Manipal Hospital Dwarka (just 10 minutes from IGI Airport DEL).",
+          "Pre-Travel Visa & Package Transparency: Submitting ultrasound or CT abdomen scans alongside passport copies lets Nadwa Healthcare secure fixed-package quotes and 24–48 hour Medical Visa Invitation Letters (VIL) at zero coordination charge. Airport pickup, bedside assistance, nutrition discharge sheets, and Arabic, Russian, or French translation are included so solitary travelers and families navigate pre-op workups effortlessly without hidden administrative fees or waiting queues.",
+          "Stay & Recovery Timeline: Patients arrive on Day 1 for pre-anesthesia checks, undergo surgery on Day 2, walk the same evening, and are typically discharged on Day 3 or Day 4. Fit-to-Fly clearance is normally issued 6 to 8 days after gallbladder or hernia repair, and 9 to 12 days after bariatric surgery."
         ]
       }
     ],
     faqs: [
       {
-        question: "How soon after laparoscopic gallbladder surgery can I fly?",
-        answer: "Most foreign patients can safely board their flight back home 5 to 7 days after laparoscopic surgery."
+        question: "How soon after laparoscopic gallbladder or hernia surgery can I fly home?",
+        answer: "Most international patients recover comfortably in 5 to 7 days and receive formal Fit-to-Fly clearance by Day 7 post-surgery, with minimal pain and absorbable subcuticular sutures."
+      },
+      {
+        question: "Are imported international hernia meshes and bariatric staplers used?",
+        answer: "Yes. Accredited Delhi NCR hospitals use US-FDA approved Johnson & Johnson (Ethicon), Medtronic, and Bard meshes and motorized endostaplers with barcoded serial stickers recorded on your discharge file."
+      },
+      {
+        question: "How long do I stay in the hospital after keyhole gallbladder surgery?",
+        answer: "Routine laparoscopic cholecystectomy requires only 24 to 48 hours of inpatient hospital stay, followed by 3–4 days of comfortable hotel rest before returning home."
+      },
+      {
+        question: "What reports should I send before booking my trip?",
+        answer: "Share your abdominal ultrasound or CT scan report, blood sugar/thyroid history, and list of daily medications via WhatsApp for a free surgeon opinion and package quote."
       }
     ]
   },
@@ -952,23 +1342,82 @@ export const blogsData: BlogPost[] = [
     ],
     sections: [
       {
-        h2: "Comprehensive Neurological Care Across Delhi NCR",
+        h2: "Comprehensive Neurological Diagnostics & Rehabilitation Across Delhi NCR",
         paragraphs: [
-          "Neurological conditions require thoughtful clinical assessment, advanced 3-Tesla MRI imaging, and structured physical rehabilitation. In Delhi NCR, international patients benefit from dedicated stroke care units and Parkinson's clinics."
+          "Chronic and acute disorders of the brain, spinal cord, peripheral nerves, and muscles—such as post-stroke paralysis, Parkinson's disease, drug-resistant epilepsy, multiple sclerosis, myasthenia gravis, and peripheral neuropathies—require methodical sub-specialty neurological evaluation rather than fragmented clinic visits.",
+          "Leading quaternary neurology institutes across Delhi NCR house dedicated 24/7 comprehensive stroke units, 3-Tesla digital MRI scanners with tractography, 24–72 hour Video-EEG epilepsy monitoring suites, electromyography (EMG/NCV) labs, plasmapheresis units, and hospital-integrated robotic neuro-rehabilitation gyms with speech, swallow, and occupational therapists under one roof."
+        ],
+        bulletPoints: [
+          "Integrated neuro-diagnostic battery completed within 48–72 hours of arrival",
+          "Intensive post-stroke robotic gait training, occupational therapy, and dysphagia swallow therapy",
+          "Precision immunomodulatory biologics and plasmapheresis for autoimmune neurological conditions",
+          "Export-stamped chronic medication prescriptions (3–6 months supply) with customs documentation"
         ]
       },
       {
-        h2: "Neurology Diagnostics & Therapy Estimates (in USD)",
+        h2: "Key Neurological Conditions & Non-Surgical Care Programs",
+        paragraphs: [
+          "Every international neurology case begins with a remote senior neurologist review of prior brain/spine MRIs, EEG tracings, and medication logs so inpatient diagnostics are targeted and cost-efficient."
+        ],
+        h3List: [
+          {
+            h3: "Stroke Recovery & Robotic Neuro-Rehabilitation",
+            paragraphs: [
+              "For ischemic or hemorrhagic stroke survivors experiencing hemiparesis, balance impairment, or aphasia, multidisciplinary teams combine body-weight-supported treadmill training, functional electrical stimulation, botulinum toxin spasticity therapy, and speech/swallow retraining."
+            ]
+          },
+          {
+            h3: "Parkinson's Disease, Movement Disorders & Tremor Optimization",
+            paragraphs: [
+              "Movement disorder specialists fine-tune dopaminergic drug regimens, administer ultrasound/EMG-guided botulinum toxin injections for cervical dystonia or hemifacial spasm, and evaluate candidacy for apomorphine pumps or Deep Brain Stimulation (DBS)."
+            ]
+          },
+          {
+            h3: "Refractory Epilepsy, Multiple Sclerosis & Autoimmune Neurology",
+            paragraphs: [
+              "Long-term Video-EEG telemetry pinpoints seizure foci, while dedicated neuro-immunology desks initiate disease-modifying therapies (ocrelizumab, rituximab, IVIG, plasmapheresis) safely under close monitoring."
+            ]
+          }
+        ]
+      },
+      {
+        h2: "Neurology Diagnostics & Rehabilitation Cost Estimates in Delhi NCR (in USD)",
+        paragraphs: [
+          "Transparent cost schedules allow families to budget clearly for diagnostic workups, intensive rehabilitation stays, and targeted biologics—saving 80% to 89% compared to Western neuro-centers."
+        ],
         costTable: [
-          { procedure: "Comprehensive Neuro Workup (3T MRI + EEG + EMG/NCV)", indiaCostUsd: "$400 – $750", westernCostUsd: "$4,500 – $7,500", savingsPercentage: "89%" },
-          { procedure: "Inpatient Neuro-Rehabilitation (Per Week Package)", indiaCostUsd: "$1,200 – $1,800", westernCostUsd: "$9,000 – $15,000", savingsPercentage: "87%" }
+          { procedure: "Comprehensive Neuro Workup (3T MRI Brain + Video EEG + EMG/NCV)", indiaCostUsd: "$450 – $850", westernCostUsd: "$4,800 – $8,000", savingsPercentage: "89%" },
+          { procedure: "Intensive Inpatient Neuro-Rehabilitation (Per Week Package)", indiaCostUsd: "$1,200 – $1,850", westernCostUsd: "$9,500 – $15,500", savingsPercentage: "87%" },
+          { procedure: "Plasmapheresis (PLEX) Autoimmune Cycle (5 Sessions)", indiaCostUsd: "$2,800 – $4,200", westernCostUsd: "$24,000 – $38,000", savingsPercentage: "88%" },
+          { procedure: "Botulinum Toxin Spasticity / Dystonia Therapy", indiaCostUsd: "$450 – $750", westernCostUsd: "$3,200 – $5,500", savingsPercentage: "86%" },
+          { procedure: "24–48 Hr Video-EEG Telemetry Monitoring Package", indiaCostUsd: "$600 – $950", westernCostUsd: "$5,500 – $9,000", savingsPercentage: "89%" }
+        ]
+      },
+      {
+        h2: "Top Delhi NCR Neurology Hospitals & Stay Planning",
+        paragraphs: [
+          "Nadwa Healthcare coordinates comprehensive neurological consultations and neuro-rehab admissions at Medanta – The Medicity, Indraprastha Apollo Hospital, Max Super Speciality Hospital Saket, Fortis Memorial Research Institute, and Sanar International Hospitals—complete with wheelchair airport assistance and Arabic, Russian, or French interpreters.",
+          "Pre-Travel Neurological File & Caregiver Support: Before flying, share prior 1.5T or 3T MRI scans, EEG/EMG records, current medication dosages, blood metabolic profiles, and mobility status so our partner hospital arranges step-free ICU or wheelchair ambulance reception at DEL Airport, disability-friendly hotel rooms nearby, daily caregiver education sessions, and dedicated translator support for caregiver training and home rehabilitation planning.",
+          "Recommended Stay & Recovery Timeline: Diagnostic evaluation and medication titration require 7 to 12 days in Delhi NCR. Patients enrolling in intensive post-stroke neuro-rehabilitation normally stay 3 to 4 weeks to achieve measurable gains in balance, arm function, and daily independence before returning home with a written home-therapy video plan."
         ]
       }
     ],
     faqs: [
       {
-        question: "How long should a stroke patient stay for neuro-rehabilitation in India?",
-        answer: "A dedicated 3 to 4 week intensive therapy stay yields substantial measurable gains in motor control, walking balance, and daily independence."
+        question: "How long should a stroke patient stay for intensive neuro-rehabilitation in India?",
+        answer: "A structured 3 to 4 week inpatient or day-care rehabilitation program delivers significant measurable progress in walking balance, spasticity control, speech clarity, and independent daily living."
+      },
+      {
+        question: "Can patients take 3 to 6 months of specialized neurological medications back home?",
+        answer: "Yes. Partner hospital pharmacies dispense sealed medications alongside an official stamped prescription and customs clearance letter for smooth international transit."
+      },
+      {
+        question: "What tests should I send before traveling for Parkinson's or epilepsy care?",
+        answer: "Send recent 1.5T/3T MRI brain films, prior EEG or EMG reports, a current list of exact dosages, and short smartphone videos showing tremor or walking difficulty for neurologist review."
+      },
+      {
+        question: "Is ongoing teleconsultation available after the patient returns home?",
+        answer: "Yes. Nadwa Healthcare schedules post-return video follow-ups with your Delhi NCR neurologist so drug adjustments and rehab milestones continue seamlessly with your local physician."
       }
     ]
   },
@@ -1089,26 +1538,82 @@ export const blogsData: BlogPost[] = [
     ],
     sections: [
       {
-        h2: "Why International Travelers Choose Delhi for Dental Care",
+        h2: "Why International Travelers Choose Delhi NCR for Dental Implants & Smile Design",
         paragraphs: [
-          "In the West and GCC countries, full-mouth dental restoration can easily cost \$20,000 to \$40,000, forcing many to settle for uncomfortable dentures.",
-          "Delhi NCR offers digital smile design studios equipped with CBCT 3D bone imaging and in-house CAD/CAM milling centers. Patients receive lifetime-warranty implants from Nobel Biocare (Switzerland) and Straumann."
+          "Full-mouth dental rehabilitation, multiple implants, and porcelain smile makeovers in the USA, UK, Canada, Europe, or GCC countries frequently exceed $20,000 to $45,000—often pushing patients toward uncomfortable removable dentures or postponing essential oral care.",
+          "Accredited hospital dental wings and super-specialty prosthodontic centers across Delhi NCR feature 3D Cone Beam Computed Tomography (CBCT), intraoral optical 3D scanners (eliminating messy putty impressions), guided keyhole implant surgery, and in-house digital CAD/CAM zirconia milling laboratories. Patients receive genuine lifetime-warranty Swiss and German implant fixtures from Nobel Biocare, Straumann, and Osstem at 75% to 85% savings."
+        ],
+        bulletPoints: [
+          "Authentic barcoded Swiss/Swedish/German dental implants (Straumann, Nobel Biocare) with global passport warranty",
+          "Immediate-loading Basal & All-on-4 / All-on-6 fixed teeth completed in a single 7–10 day trip",
+          "Metal-free multilayered German zirconia crowns and ultra-thin E-max porcelain veneers",
+          "Strict European Class-B autoclave sterilization and conscious sedation for anxious patients"
         ]
       },
       {
-        h2: "Dental Treatment Cost Comparison (in USD)",
+        h2: "Comprehensive Dental & Maxillofacial Procedures Covered",
+        paragraphs: [
+          "By reviewing your panoramic OPG X-ray or CBCT scan prior to flight booking, prosthodontists and maxillofacial surgeons prepare a day-by-day treatment timeline before you leave home."
+        ],
+        h3List: [
+          {
+            h3: "All-on-4 / All-on-6 Full Mouth Implants & Zygomatic Implants",
+            paragraphs: [
+              "Replaces an entire upper or lower arch of missing or failing teeth on four to six tilted titanium implants—even in patients with moderate jawbone loss using sinus lifts, bone grafting, or graftless zygomatic/basal protocols."
+            ]
+          },
+          {
+            h3: "Digital Smile Design, Zirconia Crowns & Porcelain Veneers",
+            paragraphs: [
+              "Intraoral 3D scanning and CAD/CAM milling craft precision-fit E-max lithium disilicate veneers and monolithic zirconia crowns within 48–72 hours for natural shade matching and bite harmony."
+            ]
+          },
+          {
+            h3: "Single-Sitting Laser Root Canals & Corrective Jaw Surgery",
+            paragraphs: [
+              "Rotary endodontics with dental operating microscopes resolve tooth infections painlessly in one visit, while maxillofacial teams handle impacted wisdom teeth and orthognathic jaw alignment."
+            ]
+          }
+        ]
+      },
+      {
+        h2: "Dental Treatment Cost Comparison in Delhi NCR (in USD)",
+        paragraphs: [
+          "Transparent dental package quotes include 3D CBCT scanning, implant surgery, abutments, digital impressions, and final zirconia or acrylic hybrid prosthetics."
+        ],
         costTable: [
-          { procedure: "Single Titanium Implant (Nobel Biocare / Straumann) + Crown", indiaCostUsd: "$450 – $750", westernCostUsd: "$2,800 – $4,500", savingsPercentage: "83%" },
-          { procedure: "All-on-4 Full Mouth Implants (Per Arch with Fixed Teeth)", indiaCostUsd: "$3,800 – $5,500", westernCostUsd: "$18,000 – $28,000", savingsPercentage: "80%" },
-          { procedure: "Premium Zirconia Crown (Per Tooth)", indiaCostUsd: "$150 – $250", westernCostUsd: "$1,200 – $2,000", savingsPercentage: "87%" },
-          { procedure: "Professional Laser Teeth Whitening", indiaCostUsd: "$180 – $280", westernCostUsd: "$800 – $1,400", savingsPercentage: "79%" }
+          { procedure: "Single Titanium Implant (Nobel Biocare / Straumann) + Crown", indiaCostUsd: "$480 – $780", westernCostUsd: "$2,800 – $4,800", savingsPercentage: "83%" },
+          { procedure: "All-on-4 Full Mouth Fixed Implants (Per Arch)", indiaCostUsd: "$3,800 – $5,600", westernCostUsd: "$18,000 – $28,000", savingsPercentage: "80%" },
+          { procedure: "All-on-6 Zirconia Full Arch Rehabilitation (Per Arch)", indiaCostUsd: "$4,800 – $6,900", westernCostUsd: "$24,000 – $36,000", savingsPercentage: "80%" },
+          { procedure: "Premium Multilayer Zirconia Crown / E-max Veneer (Per Tooth)", indiaCostUsd: "$150 – $260", westernCostUsd: "$1,200 – $2,000", savingsPercentage: "87%" },
+          { procedure: "Laser Teeth Whitening + Oral Prophylaxis", indiaCostUsd: "$180 – $290", westernCostUsd: "$800 – $1,400", savingsPercentage: "79%" }
+        ]
+      },
+      {
+        h2: "Top Delhi NCR Dental Centers & Travel Timeline",
+        paragraphs: [
+          "Dental and maxillofacial procedures are coordinated through accredited dental departments at Indraprastha Apollo Hospital, Medanta – The Medicity, and Max Super Speciality Hospital, alongside zero-fee scheduling and travel concierge from Nadwa Healthcare.",
+          "Pre-Travel Dental Assessment & Logistics: Sharing a digital panoramic OPG X-ray or clear smile photographs enables our prosthodontic teams to outline required implants, zirconia crown counts, bone-graft needs, and transparent pricing within 24 hours—paired with complimentary airport reception and interpreter assistance if needed.",
+          "Stay & Timeline: Digital smile makeovers, crowns, veneers, and immediate-loading All-on-4/Basal implants are completed cleanly within a single 7 to 10 day trip (Day 1 CBCT scan & smile design; Days 2–3 painless implant placement or tooth preparation; Days 6–8 final crown trial, bite calibration, and Fit-to-Fly clearance). Conventional two-stage bone-graft implants involve a 5-day first visit and a 7-day final crown visit 3–4 months later."
         ]
       }
     ],
     faqs: [
       {
-        question: "How many trips are needed for dental implants in India?",
-        answer: "With immediate-loading implants, many patients complete treatment in a single 7 to 10 day trip. For traditional two-stage implants, two brief visits separated by 3 months are recommended."
+        question: "How many days are needed in Delhi NCR for All-on-4 dental implants or porcelain veneers?",
+        answer: "Porcelain veneers, zirconia crowns, and immediate-loading full-mouth implants can usually be completed within a single 7 to 10 day visit thanks to in-house 3D CAD/CAM dental laboratories."
+      },
+      {
+        question: "Do dental implants placed in India use authentic global brands?",
+        answer: "Yes. Partner clinics use original sealed Nobel Biocare (Switzerland), Straumann (Switzerland), and Osstem implant systems with barcode stickers and international warranty cards."
+      },
+      {
+        question: "What if I have severe jawbone loss from wearing dentures for years?",
+        answer: "Specialists can evaluate your 3D CBCT scan for tilted All-on-4 placement, bone grafting, sinus lift, or cortical/zygomatic implants that anchor securely without months of grafting delay."
+      },
+      {
+        question: "Can I get a treatment plan and cost estimate before flying to India?",
+        answer: "Yes. Send a panoramic dental OPG X-ray (or recent photos) via WhatsApp or email to receive a preliminary dental treatment plan, exact session count, and USD quote within 24 hours."
       }
     ]
   },

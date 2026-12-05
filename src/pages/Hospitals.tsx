@@ -5,6 +5,8 @@ import { SEOHead } from "../components/SEOHead";
 import { Breadcrumb } from "../components/Breadcrumb";
 import { HospitalCard } from "../components/HospitalCard";
 import { hospitalsData } from "../data/hospitalsData";
+import { HOSPITALS_SEO_GUIDE } from "../data/seoContentData";
+import { SeoGuideSection } from "../components/SeoGuideSection";
 import { useLanguage } from "../context/LanguageContext";
 import { getLocalizedHospital, CITY_TRANSLATIONS, SPECIALTY_TRANSLATIONS } from "../utils/localizedData";
 
@@ -206,6 +208,8 @@ export const Hospitals: React.FC<HospitalsProps> = ({ onOpenConsultation }) => {
           )}
         </div>
       </section>
+
+      <SeoGuideSection dataByLang={HOSPITALS_SEO_GUIDE} />
     </main>
   );
 };

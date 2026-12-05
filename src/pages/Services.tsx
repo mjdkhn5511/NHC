@@ -9,6 +9,8 @@ import {
 import { SEOHead } from "../components/SEOHead";
 import { Breadcrumb } from "../components/Breadcrumb";
 import { servicesJourneyData, scopeBreakdown } from "../data/servicesData";
+import { SERVICES_SEO_GUIDE } from "../data/seoContentData";
+import { SeoGuideSection } from "../components/SeoGuideSection";
 import { useLanguage } from "../context/LanguageContext";
 import { getLocalizedServiceStep } from "../utils/localizedData";
 
@@ -245,6 +247,9 @@ export const Services: React.FC<ServicesProps> = ({ onOpenConsultation }) => {
           </div>
         </div>
       </section>
+
+      {/* Services Detailed Patient Guide & FAQs */}
+      <SeoGuideSection dataByLang={SERVICES_SEO_GUIDE} />
 
       {/* CTA Bottom Banner */}
       <section className="py-14 bg-[#08221E] text-white">

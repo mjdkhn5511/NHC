@@ -170,6 +170,11 @@ export const HOSPITAL_NAME_TRANSLATIONS: Record<string, Record<string, string>> 
     fr: "Hôpital Manipal, Dwarka",
     ru: "Клиника Манипал, Дварка",
   },
+  "Manipal Hospital Dwarka": {
+    ar: "مستشفى مانيبال دواركا",
+    fr: "Hôpital Manipal Dwarka",
+    ru: "Клиника Манипал Дварка",
+  },
   "Fortis Escorts Heart Institute (FEHI)": {
     ar: "معهد فورتيس إسكورتس للقلب (FEHI)",
     fr: "Institut de Cardiologie Fortis Escorts (FEHI)",

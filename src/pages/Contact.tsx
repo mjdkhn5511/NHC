@@ -14,6 +14,8 @@ import { SEOHead } from "../components/SEOHead";
 import { Breadcrumb } from "../components/Breadcrumb";
 import { EnquiryForm } from "../components/EnquiryForm";
 import { siteConfig, getWhatsAppUrl } from "../config/siteConfig";
+import { CONTACT_SEO_GUIDE } from "../data/seoContentData";
+import { SeoGuideSection } from "../components/SeoGuideSection";
 import { useLanguage } from "../context/LanguageContext";
 import { SocialLinks } from "../components/SocialLinks";
 
@@ -224,6 +226,8 @@ export const Contact: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <SeoGuideSection dataByLang={CONTACT_SEO_GUIDE} />
     </main>
   );
 };

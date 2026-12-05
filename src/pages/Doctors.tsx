@@ -4,6 +4,8 @@ import { SEOHead } from "../components/SEOHead";
 import { Breadcrumb } from "../components/Breadcrumb";
 import { DoctorCard } from "../components/DoctorCard";
 import { doctorsData } from "../data/doctorsData";
+import { DOCTORS_SEO_GUIDE } from "../data/seoContentData";
+import { SeoGuideSection } from "../components/SeoGuideSection";
 import { useLanguage } from "../context/LanguageContext";
 import { getLocalizedDoctor, CITY_TRANSLATIONS, SPECIALTY_TRANSLATIONS } from "../utils/localizedData";
 
@@ -188,6 +190,8 @@ export const Doctors: React.FC<DoctorsProps> = ({ onOpenConsultation }) => {
           )}
         </div>
       </section>
+
+      <SeoGuideSection dataByLang={DOCTORS_SEO_GUIDE} />
     </main>
   );
 };

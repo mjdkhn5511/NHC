@@ -5,9 +5,9 @@ import { doctorsData } from '../data/doctorsData.ts';
 import { hospitalsData } from '../data/hospitalsData.ts';
 import { treatmentsData } from '../data/treatmentsData.ts';
 import { blogsData } from '../data/blogsData.ts';
-import { servicesJourneyData } from '../data/servicesData.ts';
+import { servicesJourneyData, scopeBreakdown } from '../data/servicesData.ts';
 import { patientStoriesData } from '../data/patientStoriesData.ts';
-import { HOME_SEO_OVERVIEW, TREATMENTS_SEO_OVERVIEW } from '../data/seoContentData.ts';
+import { HOME_SEO_OVERVIEW, TREATMENTS_SEO_OVERVIEW, SERVICES_SEO_GUIDE, HOSPITALS_SEO_GUIDE, DOCTORS_SEO_GUIDE, CONTACT_SEO_GUIDE, type SeoOverviewData } from '../data/seoContentData.ts';
 import { getLocalizedTreatment, getLocalizedDoctor, getLocalizedHospital, getLocalizedHospitalName, getLocalizedServiceStep, getLocalizedPatientStory } from '../utils/localizedData.ts';
 import { getLocalizedBlog } from '../utils/localizedBlogData.ts';
 
@@ -30,6 +30,32 @@ function escapeHtml(text: string): string {
     .replace(/'/g, '&#39;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
+}
+
+function renderSeoGuideHtml(data: SeoOverviewData): string {
+  return `
+  <section class="py-12 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-6">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800">${escapeHtml(data.badge)}</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-3">${escapeHtml(data.h2Title)}</h2>
+      </div>
+      <div class="space-y-4 bg-white rounded-2xl p-6 border border-slate-200 text-sm text-slate-700 leading-relaxed">
+        ${data.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+      </div>
+      <div class="mt-8">
+        <h3 class="text-xl font-bold text-slate-900 mb-4">${escapeHtml(data.faqsTitle)}</h3>
+        <div class="space-y-3">
+          ${data.faqs.map(f => `
+            <article class="bg-white rounded-xl p-4 border border-slate-200">
+              <h4 class="text-sm font-bold text-slate-900 mb-1">${escapeHtml(f.question)}</h4>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(f.answer)}</p>
+            </article>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  </section>`;
 }
 
 function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
@@ -1097,6 +1123,7 @@ function getCriticalContactHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
           </div>
         </div>
       </section>
+      ${renderSeoGuideHtml(CONTACT_SEO_GUIDE[lang] || CONTACT_SEO_GUIDE.en)}
     </main>
 
     <!-- Semantic Footer -->
@@ -1357,6 +1384,102 @@ function getCriticalMedicalDisclaimerHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): stri
   </div>`;
 }
 
+function getCriticalServicesHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
+  const isAr = lang === 'ar';
+  const isFr = lang === 'fr';
+  const isRu = lang === 'ru';
+  const prefix = isAr ? '/ar' : isFr ? '/fr' : isRu ? '/ru' : '';
+
+  const deskTitle = isAr ? 'مكتب السياحة العلاجية' : isFr ? 'Bureau tourisme médical' : isRu ? 'Международный отдел' : 'Medical Tourism Desk';
+  const emergencyText = isAr ? 'مكتب الطوارئ 24/7: <bdi dir="ltr">+91 96485 78320</bdi>' : isFr ? 'Urgences 24/7 : +91 96485 78320' : isRu ? 'Экстренно 24/7: +91 96485 78320' : 'Emergency 24/7: +91 96485 78320';
+  const ctaConsult = isAr ? 'استشارة مجانية' : isFr ? 'Consultation' : isRu ? 'Консультация' : 'Get Free Consultation';
+  const breadcrumbHome = isAr ? 'الرئيسية' : isFr ? 'Accueil' : isRu ? 'Главная' : 'Home';
+  const breadcrumbServices = isAr ? 'الخدمات' : isFr ? 'Services' : isRu ? 'Услуги' : 'Services';
+  const badgeText = isAr ? 'خدمات المرضى الدوليين المتكاملة' : isFr ? 'Conciergerie Internationale de A à Z' : isRu ? 'Полное сопровождение пациентов' : 'End-to-End International Patient Concierge';
+  const h1Title = isAr ? 'خدمات المرضى الدوليين <span class="text-teal-400">ومسار الرحلة العلاجية</span>' : isFr ? 'Services aux Patients Internationaux <span class="text-teal-400">&amp; Parcours</span>' : isRu ? 'Услуги для Иностранных Пациентов <span class="text-teal-400">в Индии</span>' : 'International Patient <span class="text-teal-400">Services &amp; Journey</span>';
+  const leadDesc = isAr
+    ? 'نوفر دعماً منظماً وشاملاً طوال رحلتكم العلاجية في الهند عبر 11 خطوة واضحة تبدأ بالرأي الطبي المجاني وخطاب التأشيرة خلال 24-48 ساعة.'
+    : isFr
+    ? 'Nous offrons un accompagnement structuré en 11 étapes pour votre parcours médical en Inde : avis médical gratuit, lettre visa VIL en 24-48h, accueil aéroport et suivi.'
+    : isRu
+    ? 'Мы обеспечиваем полное 11-этапное сопровождение лечения в Индии: бесплатное мнение врача, приглашение VIL за 24-48 часов, трансфер и переводчики.'
+    : 'Structured, compassionate assistance throughout your medical travel to Delhi NCR, India—from free medical opinions and 24-48h Visa Invitation Letters (VIL) to airport transfers, Arabic/Russian/French interpreters, accommodation, and post-op follow-up.';
+  const timelineHeading = isAr ? 'الخطوات الـ 11 لرحلتك العلاجية' : isFr ? 'Les 11 Étapes de Votre Parcours Médical' : isRu ? '11 Этапов Вашего Лечения в Индии' : 'The 11 Milestones of Your Care Journey';
+  const seoGuide = SERVICES_SEO_GUIDE[lang] || SERVICES_SEO_GUIDE.en;
+
+  return `
+  <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
+    <div class="relative z-50 bg-[#051714] text-slate-300 text-xs py-1.5 px-4 border-b border-teal-950/80">
+      <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-2">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 text-teal-300 font-semibold">${deskTitle}</span>
+          <a href="tel:+919648578320">${emergencyText}</a>
+        </div>
+      </div>
+    </div>
+    <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg w-full">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-20">
+        <a href="${prefix || '/'}" class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md bg-teal-500/20 text-teal-300 font-black text-xs">NHC</span>
+          <span class="text-base sm:text-xl font-black text-white">Nadwa <span class="text-teal-400">Healthcare</span></span>
+        </a>
+        <a href="${prefix}/contact" class="px-3.5 py-1.5 rounded-full bg-teal-700 text-white font-bold text-xs sm:text-sm">${ctaConsult}</a>
+      </div>
+    </header>
+    <main id="main-content" tabindex="-1" class="flex-grow w-full min-w-0">
+      <section class="bg-[#08221E] text-white py-12 lg:py-16 border-b border-teal-900/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <nav aria-label="Breadcrumb" class="py-2 text-xs text-slate-300">
+            <a href="${prefix || '/'}" class="text-slate-300 hover:text-teal-300">${breadcrumbHome}</a> / <span class="font-semibold text-white">${breadcrumbServices}</span>
+          </nav>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-teal-500/20 text-teal-300 mt-3 mb-3">${badgeText}</span>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">${h1Title}</h1>
+          <p class="mt-3 text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">${leadDesc}</p>
+        </div>
+      </section>
+      <section class="py-12 bg-slate-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${timelineHeading}</h2>
+          <div class="space-y-4">
+            ${servicesJourneyData.map((step) => {
+              const locStep = getLocalizedServiceStep(step, lang);
+              return `
+              <article class="bg-white rounded-2xl p-6 border border-slate-200">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-bold uppercase text-teal-700">Step ${step.step} • ${escapeHtml(step.category)}</span>
+                  <span class="text-xs font-semibold text-slate-600">${escapeHtml(step.providerType)}</span>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">${escapeHtml(locStep.title)}</h3>
+                <p class="text-sm text-slate-700 leading-relaxed mb-3">${escapeHtml(locStep.shortDesc)}</p>
+                <ul class="space-y-1 text-xs sm:text-sm text-slate-600">
+                  ${locStep.detailedProcess.map(p => `<li>• ${escapeHtml(p)}</li>`).join('')}
+                </ul>
+              </article>`;
+            }).join('')}
+          </div>
+        </div>
+      </section>
+      <section class="py-12 bg-white border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-teal-50/50 rounded-2xl p-6 border border-teal-200">
+            <h2 class="text-lg font-bold text-slate-900 mb-3">Direct NHC Responsibilities (100% Free to Patients)</h2>
+            <ul class="space-y-2 text-sm text-slate-700">
+              ${scopeBreakdown.directNHC.map(item => `<li>✓ ${escapeHtml(item)}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200">
+            <h2 class="text-lg font-bold text-slate-900 mb-3">Hospital &amp; Partner Logistics (Paid Directly to Providers)</h2>
+            <ul class="space-y-2 text-sm text-slate-600">
+              ${scopeBreakdown.thirdPartyOrInstitutional.map(item => `<li>• ${escapeHtml(item)}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      </section>
+      ${renderSeoGuideHtml(seoGuide)}
+    </main>
+  </div>`;
+}
+
 function getDoctorsExtraHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
   const isAr = lang === 'ar';
   const isFr = lang === 'fr';
@@ -1473,9 +1596,26 @@ function getDoctorsExtraHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
               </div>
             </div>
           </div>
+          ${doctorsData.filter(d => d.slug !== 'dr-anant-kumar').slice(0, 8).map(doc => {
+            const locD = getLocalizedDoctor(doc, lang);
+            return `
+            <article class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold text-teal-700">${escapeHtml(locD.specialty)} • ${escapeHtml(doc.city)}</span>
+                <h3 class="text-base font-bold text-slate-900 mt-1"><a href="${prefix}/doctors/${doc.slug}">${escapeHtml(doc.name)}</a></h3>
+                <p class="text-xs text-slate-600 mt-1">${escapeHtml(locD.designation)} — ${escapeHtml(getLocalizedHospitalName(doc.hospitalName, lang))}</p>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">${escapeHtml(locD.bio)}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
+                <span class="text-slate-700">${escapeHtml(locD.experienceFormatted)}</span>
+                <a href="${prefix}/doctors/${doc.slug}" class="text-teal-700 hover:underline">${viewDoc}</a>
+              </div>
+            </article>`;
+          }).join('')}
         </div>
       </div>
-    </section>`;
+    </section>
+    ${renderSeoGuideHtml(DOCTORS_SEO_GUIDE[lang] || DOCTORS_SEO_GUIDE.en)}`;
 }
 
 function getHospitalsExtraHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
@@ -1619,9 +1759,26 @@ function getHospitalsExtraHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
               </div>
             </div>
           </div>
+          ${hospitalsData.filter(h => h.slug !== 'sanar-international-hospital').map(hosp => {
+            const locH = getLocalizedHospital(hosp, lang);
+            return `
+            <article class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold text-teal-700">${escapeHtml(locH.city)} • ${escapeHtml(hosp.accreditation.join(', '))}</span>
+                <h3 class="text-base font-bold text-slate-900 mt-1"><a href="${prefix}/hospitals/${hosp.slug}">${escapeHtml(getLocalizedHospitalName(hosp.name, lang))}</a></h3>
+                <p class="text-xs text-slate-600 mt-1">${escapeHtml(hosp.locationDetail)}</p>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">${escapeHtml(locH.shortDesc)}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
+                <span class="text-slate-700">${escapeHtml(locH.bedCapacity)} • ${escapeHtml(locH.distanceFromAirport)}</span>
+                <a href="${prefix}/hospitals/${hosp.slug}" class="text-teal-700 hover:underline">${viewHosp}</a>
+              </div>
+            </article>`;
+          }).join('')}
         </div>
       </div>
-    </section>`;
+    </section>
+    ${renderSeoGuideHtml(HOSPITALS_SEO_GUIDE[lang] || HOSPITALS_SEO_GUIDE.en)}`;
 }
 
 function getCriticalPageHeaderHtml(
@@ -1806,14 +1963,112 @@ function getCriticalTreatmentDetailsHtml(treat: any, lang: 'en' | 'ar' | 'fr' | 
                   />
                   <div class="absolute bottom-4 left-4 right-4 bg-[#08221E]/90 p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-white text-xs">
                     <span class="flex items-center gap-2 font-bold text-teal-300">
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-width="2"></circle><polyline points="12 6 12 12 16 14" stroke-width="2"></polyline></svg>
-                      <span>${recStayLabel} ${loc.recommendedStay}</span>
+                      <span>${recStayLabel} ${escapeHtml(loc.recommendedStay)}</span>
                     </span>
                     <span class="text-slate-200">
-                      ${recoveryLabel} ${loc.recoveryTimeline || treat.recoveryTimeline}
+                      ${recoveryLabel} ${escapeHtml(loc.recoveryTimeline || treat.recoveryTimeline)}
                     </span>
                   </div>
                 </div>
+
+                <div>
+                  <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3">${isAr ? 'نظرة سريرية عامة والتقنيات' : isFr ? 'Aperçu Clinique et Technologies' : isRu ? 'Клинический обзор и технологии' : 'Clinical Overview &amp; Technology'}</h2>
+                  <p class="text-sm text-slate-700 leading-relaxed mb-3">${escapeHtml(loc.overview || treat.overview)}</p>
+                  ${(treat.overviewParagraphs || []).map((p: string) => `<p class="text-sm text-slate-700 leading-relaxed mb-3">${escapeHtml(p)}</p>`).join('')}
+                </div>
+
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 mb-3">${isAr ? 'الحالات التي يتم تقييمها وعلاجها' : isFr ? 'Pathologies Évaluées et Traitées' : isRu ? 'Заболевания, подлежащие лечению' : 'Conditions Evaluated &amp; Treated'}</h3>
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700">
+                    ${(loc.conditionsTreated || treat.conditionsTreated || []).map((c: string) => `<li>✓ ${escapeHtml(c)}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 mb-3">${isAr ? 'الإجراءات والتدخلات الطبية المتقدمة' : isFr ? 'Procédures et Interventions Avancées' : isRu ? 'Передовые процедуры и операции' : 'Advanced Procedures &amp; Interventions'}</h3>
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700">
+                    ${(loc.treatmentOptions || treat.treatmentOptions || []).map((opt: string) => `<li>• ${escapeHtml(opt)}</li>`).join('')}
+                  </ul>
+                </div>
+
+                ${(treat.costComparison && treat.costComparison.length > 0) ? `
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 mb-3">${isAr ? 'مقارنة التكلفة التقديرية: الهند مقابل أمريكا وأوروبا' : isFr ? 'Comparatif des Coûts : Inde vs USA &amp; Europe' : isRu ? 'Сравнение стоимости: Индия, США и Европа' : 'Estimated Cost Comparison: India vs. US &amp; Europe'}</h3>
+                  <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-start border-collapse text-xs sm:text-sm">
+                      <thead>
+                        <tr class="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
+                          <th class="py-2.5 px-3 text-start">Procedure</th>
+                          <th class="py-2.5 px-3 text-start text-teal-800">India Cost (USD)</th>
+                          <th class="py-2.5 px-3 text-start">US / Europe</th>
+                          <th class="py-2.5 px-3 text-start text-emerald-700">Savings</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-100">
+                        ${treat.costComparison.map((row: any) => `
+                          <tr>
+                            <td class="py-2.5 px-3 font-semibold text-slate-900">${escapeHtml(row.procedure)}</td>
+                            <td class="py-2.5 px-3 font-bold text-teal-700">${escapeHtml(row.indiaCostUsd)}</td>
+                            <td class="py-2.5 px-3 text-slate-600">${escapeHtml(row.usEuropeCostUsd)}</td>
+                            <td class="py-2.5 px-3 font-bold text-emerald-700">${escapeHtml(row.savings)}</td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>` : ''}
+
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 mb-3">${isAr ? 'مسار علاج المريض في الهند' : isFr ? 'Parcours de Soins du Patient en Inde' : isRu ? 'Этапы лечения пациента в Индии' : 'Patient Treatment Pathway in India'}</h3>
+                  <div class="space-y-3">
+                    ${(loc.treatmentPathway || treat.treatmentPathway || []).map((step: any) => `
+                      <div class="p-4 rounded-xl bg-white border border-slate-200">
+                        <h4 class="text-sm font-bold text-slate-900">0${step.step}. ${escapeHtml(step.title)}</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">${escapeHtml(step.description)}</p>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                  <h3 class="text-base font-bold text-slate-900 mb-2">${isAr ? 'لماذا يختار المرضى الدوليون الهند' : isFr ? 'Pourquoi Choisir l\'Inde' : isRu ? 'Почему пациенты выбирают Индию' : `Why International Patients Choose India for ${escapeHtml(loc.title)}`}</h3>
+                  <ul class="space-y-1.5 text-sm text-slate-700">
+                    ${(loc.whyIndia || treat.whyIndia || []).map((r: string) => `<li>✓ ${escapeHtml(r)}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 mb-3">${isAr ? 'أفضل المستشفيات في دلهي إن سي آر' : isFr ? 'Hôpitaux Spécialisés à Delhi NCR' : isRu ? 'Ведущие клиники Дели NCR' : 'Specialized Hospital Centers in Delhi NCR'}</h3>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${hospitalsData.filter(h => (treat.hospitalIds || []).includes(h.id)).map(h => {
+                      const locH = getLocalizedHospital(h, lang);
+                      return `<a href="${prefix}/hospitals/${h.slug}" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 block"><strong class="text-sm text-slate-900 block">${escapeHtml(getLocalizedHospitalName(h.name, lang))}</strong><span class="text-xs text-slate-600">${escapeHtml(locH.city)} • ${escapeHtml(locH.bedCapacity)}</span></a>`;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 mb-3">${isAr ? 'كبار الأطباء والاستشاريين' : isFr ? 'Médecins Spécialistes et Chefs de Service' : isRu ? 'Ведущие врачи и заведующие отделениями' : 'Senior Consultants &amp; Department Leads'}</h3>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${doctorsData.filter(d => (treat.doctorIds || []).includes(d.id)).map(d => {
+                      const locD = getLocalizedDoctor(d, lang);
+                      return `<a href="${prefix}/doctors/${d.slug}" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 block"><strong class="text-sm text-slate-900 block">${escapeHtml(d.name)}</strong><span class="text-xs text-slate-600">${escapeHtml(locD.experienceFormatted)} • ${escapeHtml(getLocalizedHospitalName(d.hospitalName, lang))}</span></a>`;
+                    }).join('')}
+                  </div>
+                </div>
+
+                ${((loc.faqs || treat.faqs || []).length > 0) ? `
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 mb-3">${isAr ? 'الأسئلة الشائعة' : isFr ? 'Questions Fréquentes' : isRu ? 'Частые вопросы' : `Frequently Asked Questions on ${escapeHtml(loc.title)}`}</h3>
+                  <div class="space-y-3">
+                    ${(loc.faqs || treat.faqs || []).map((faq: any) => `
+                      <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                        <h4 class="text-sm font-bold text-slate-900 mb-1">${escapeHtml(faq.question)}</h4>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(faq.answer)}</p>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>` : ''}
               </div>
             </div>
           </div>
@@ -2132,15 +2387,70 @@ function getCriticalHospitalDetailsHtml(hosp: any, lang: 'en' | 'ar' | 'fr' | 'r
                   />
                   <div class="absolute bottom-4 left-4 right-4 bg-[#08221E]/90 p-3 rounded-2xl flex items-center justify-between text-white text-xs">
                     <span class="flex items-center gap-1.5 font-bold">
-                      <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path></svg>
-                      <span>${capacityLabel} ${loc.bedCapacity}</span>
+                      <span>${capacityLabel} ${escapeHtml(loc.bedCapacity)}</span>
                     </span>
                     <span class="flex items-center gap-1.5 text-teal-300">
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="m2 12 20-9-9 20-2-9-9-2Z"></path></svg>
-                      <span>${loc.distanceFromAirport}</span>
+                      <span>${escapeHtml(loc.distanceFromAirport)}</span>
                     </span>
                   </div>
                 </div>
+
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5">
+                  <h2 class="text-sm font-bold text-emerald-900 uppercase mb-2">${isAr ? 'معايير الجودة والاعتماد الدولي' : isFr ? 'Normes d\'Accréditation Vérifiées' : isRu ? 'Стандарты аккредитации и качества' : 'Verified Quality &amp; Accreditation Standards'}</h2>
+                  <p class="text-xs sm:text-sm font-bold text-emerald-800 mb-2">${(hosp.accreditation || []).map((a: string) => `✓ ${escapeHtml(a)}`).join(' • ')}</p>
+                  <p class="text-xs sm:text-sm text-emerald-900/80">${isAr ? 'تؤكد هذه الاعتمادات الالتزام الصارم بمعايير مكافحة العدوى وسلامة الجراحة.' : isFr ? 'Ces accréditations garantissent le strict respect des normes internationales de contrôle des infections et de sécurité chirurgicale.' : isRu ? 'Аккредитации подтверждают строгое соблюдение международных стандартов инфекционного контроля и хирургической безопасности.' : 'These accreditations signify rigorous adherence to international infection control, surgical safety benchmarks, and clinical governance.'}</p>
+                </div>
+
+                <div>
+                  <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-3">${isAr ? 'نظرة عامة والتميز الطبي' : isFr ? 'Présentation Générale et Excellence Médicale' : isRu ? 'Обзор клиники и медицинское превосходство' : 'Hospital Overview &amp; Medical Excellence'}</h2>
+                  <p class="text-sm text-slate-700 leading-relaxed mb-3">${escapeHtml(hosp.fullOverview || loc.shortDesc)}</p>
+                  ${(hosp.overviewParagraphs || []).map((p: string) => `<p class="text-sm text-slate-700 leading-relaxed mb-3">${escapeHtml(p)}</p>`).join('')}
+                </div>
+
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 mb-3">${isAr ? 'مراكز التميز السريري' : isFr ? 'Centres d\'Excellence Clinique' : isRu ? 'Ключевые клинические направления' : 'Centers of Clinical Excellence'}</h3>
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700">
+                    ${(hosp.specialties || []).map((s: string) => `<li>✓ ${escapeHtml(s)}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 mb-3">${isAr ? 'مرافق خدمة المرضى الدوليين' : isFr ? 'Services Dédiés aux Patients Internationaux' : isRu ? 'Услуги международного отдела' : 'International Patient Desk Facilities'}</h3>
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-700">
+                    ${(hosp.internationalFacilities || []).map((f: string) => `<li>• ${escapeHtml(f)}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 mb-3">${isAr ? 'البنية التحتية والتقنيات الجراحية' : isFr ? 'Infrastructure et Points Forts Chirurgicaux' : isRu ? 'Инфраструктура и хирургические возможности' : 'Infrastructure, Airport Distance &amp; Highlights'}</h3>
+                  <p class="text-sm text-slate-700 mb-2"><strong>IGI Airport Distance:</strong> ${escapeHtml(loc.distanceFromAirport)}</p>
+                  <ul class="space-y-1.5 text-sm text-slate-700">
+                    ${(hosp.keyHighlights || []).map((hl: string) => `<li>✦ ${escapeHtml(hl)}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 mb-3">${isAr ? 'كبار الأطباء في المستشفى' : isFr ? 'Spécialistes Principaux' : isRu ? 'Ведущие специалисты клиники' : `Key Specialists &amp; Department Chairs at ${escapeHtml(localizedName)}`}</h3>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    ${doctorsData.filter(d => d.hospitalSlug === hosp.slug || d.hospitalName.toLowerCase().includes(hosp.name.split('–')[0].trim().toLowerCase())).map(doc => {
+                      const locD = getLocalizedDoctor(doc, lang);
+                      return `<a href="${prefix}/doctors/${doc.slug}" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 block"><strong class="text-sm text-slate-900 block">${escapeHtml(doc.name)}</strong><span class="text-xs text-slate-600">${escapeHtml(locD.designation)} • ${escapeHtml(locD.experienceFormatted)}</span></a>`;
+                    }).join('')}
+                  </div>
+                </div>
+
+                ${(hosp.faqs && hosp.faqs.length > 0) ? `
+                <div>
+                  <h3 class="text-lg font-bold text-slate-900 mb-3">${isAr ? 'الأسئلة الشائعة' : isFr ? 'Questions Fréquentes' : isRu ? 'Частые вопросы' : `Frequently Asked Questions: ${escapeHtml(localizedName)}`}</h3>
+                  <div class="space-y-3">
+                    ${hosp.faqs.map((faq: any) => `
+                      <div class="p-4 rounded-xl border border-slate-200 bg-white">
+                        <h4 class="text-sm font-bold text-slate-900 mb-1">${escapeHtml(faq.question)}</h4>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(faq.answer)}</p>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>` : ''}
               </div>
             </div>
           </div>
@@ -2542,14 +2852,14 @@ function renderHtml(templateHtml: string, meta: PageMetadata): string {
   // 9. Inject Page-Specific Structured Data Schema (with matching id so SEOHead updates in-place without duplication)
   let schemaScript = '';
   if (meta.schema) {
-    schemaScript = `\n    <!-- Page Specific Structured Data -->\n    <script id="page-dynamic-schema" type="application/ld+json">\n${JSON.stringify(meta.schema, null, 2)}\n    </script>`;
+    schemaScript = `\n    <script id="page-dynamic-schema" type="application/ld+json">${JSON.stringify(meta.schema)}</script>`;
   }
 
   html = html.replace('</head>', `    ${hreflangTags}${schemaScript}\n  </head>`);
 
   // 9.5 Eliminate render-blocking CSS using layered critical CSS + non-blocking stylesheet loading
   // IMPORTANT: Tailwind v4 places utilities inside @layer utilities; unlayered CSS would override responsive utilities (e.g. hidden vs lg:flex)!
-  const criticalCss = `<style id="critical-css">@layer base{*,::before,::after{box-sizing:border-box}html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Plus Jakarta Sans",sans-serif;line-height:1.5;color:#1e293b;background:#fff;width:100%;max-width:100vw;overflow-x:clip;-webkit-text-size-adjust:100%}body{margin:0;padding:0;width:100%;max-width:100vw;overflow-x:clip;background:#fff}#root{min-height:100vh;display:flex;flex-direction:column;width:100%;max-width:100vw;overflow-x:clip}}@layer utilities{.min-h-screen{min-height:100vh}.overflow-hidden{overflow:hidden}.overflow-x-hidden{overflow-x:hidden}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.block{display:block}.inline-block{display:inline-block}.max-w-7xl{max-width:80rem;margin-left:auto;margin-right:auto}.max-w-4xl{max-width:56rem;margin-left:auto;margin-right:auto}.max-w-2xl{max-width:42rem;margin-left:auto;margin-right:auto}.mx-auto{margin-left:auto;margin-right:auto}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1\\.5{padding-top:.375rem;padding-bottom:.375rem}.py-3\\.5{padding-top:.875rem;padding-bottom:.875rem}.py-12{padding-top:3rem;padding-bottom:3rem}.pt-8{padding-top:2rem}.pb-12{padding-bottom:3rem}.pb-16{padding-bottom:4rem}.px-8{padding-left:2rem;padding-right:2rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-3\\.5{padding-left:.875rem;padding-right:.875rem}.mt-5{margin-top:1.25rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.mb-6{margin-bottom:1.5rem}.flex{display:flex}.inline-flex{display:inline-flex}.hidden{display:none}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.flex-grow{flex-grow:1}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-2{gap:.5rem}.gap-2\\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\\.5{gap:.875rem}.gap-6{gap:1.5rem}.w-full{width:100%}.h-16{height:4rem}.relative{position:relative}.sticky{position:sticky;top:0}.z-40{z-index:40}.z-50{z-index:50}.text-center{text-align:center}.text-xs{font-size:.75rem;line-height:1rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-black{font-weight:900}.tracking-tight{letter-spacing:-.025em}.leading-\\[1\\.15\\]{line-height:1.15}.leading-relaxed{line-height:1.625}.rounded-full{border-radius:9999px}.rounded-md{border-radius:.375rem}.bg-\\[\\#051714\\]{background-color:#051714}.bg-\\[\\#08221E\\]{background-color:#08221e}.bg-white{background-color:#fff}.bg-teal-700{background-color:#0f766e}.bg-teal-50{background-color:#f0fdfa}.bg-emerald-50{background-color:#ecfdf5}.bg-slate-100{background-color:#f1f5f9}.text-white{color:#fff}.text-slate-900{color:#0f172a}.text-slate-800{color:#1e293b}.text-slate-700{color:#334155}.text-slate-600{color:#475569}.text-slate-300{color:#cbd5e1}.text-slate-200{color:#e2e8f0}.text-teal-900{color:#134e4a}.text-teal-800{color:#115e59}.text-teal-400{color:#2dd4bf}.text-teal-300{color:#5eead4}.text-emerald-900{color:#064e3b}.text-transparent{color:transparent}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops,#0d9488,#059669))}.border{border-width:1px;border-style:solid}.border-b{border-bottom-width:1px;border-bottom-style:solid}.border-slate-300{border-color:#cbd5e1}.border-teal-200,.border-teal-200\\/80{border-color:#99f6e4}.border-teal-300{border-color:#5eead4}.border-emerald-300{border-color:#6ee7b7}.border-teal-900\\/60{border-color:rgba(19,78,74,.6)}.border-teal-950\\/80{border-color:rgba(4,47,46,.8)}@media(min-width:640px){.sm\\:inline{display:inline}.sm\\:inline-block{display:inline-block}.sm\\:inline-flex{display:inline-flex}.sm\\:hidden{display:none}.sm\\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\\:h-20{height:5rem}.sm\\:flex-row{flex-direction:row}.sm\\:w-auto{width:auto}.sm\\:text-5xl{font-size:3rem;line-height:1}.sm\\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\\:text-base{font-size:1rem;line-height:1.5rem}.sm\\:text-sm{font-size:.875rem;line-height:1.25rem}}@media(min-width:768px){.md\\:flex{display:flex}.md\\:inline{display:inline}}@media(min-width:1024px){.lg\\:flex{display:flex}.lg\\:inline-flex{display:inline-flex}.lg\\:hidden{display:none}.lg\\:px-8{padding-left:2rem;padding-right:2rem}.lg\\:pt-14{padding-top:3.5rem}.lg\\:pb-16{padding-bottom:4rem}.lg\\:py-16{padding-top:4rem;padding-bottom:4rem}.lg\\:text-6xl{font-size:3.75rem;line-height:1}}@media(min-width:1280px){.xl\\:inline{display:inline}}}</style>`;
+  const criticalCss = `<style id="critical-css">@layer base{*,::before,::after{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;max-width:100vw;overflow-x:clip;background:#fff;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5;color:#1e293b;-webkit-text-size-adjust:100%}#root{min-height:100vh;display:flex;flex-direction:column;width:100%;max-width:100vw;overflow-x:clip}}@layer utilities{.min-h-screen{min-height:100vh}.overflow-hidden{overflow:hidden}.overflow-x-hidden{overflow-x:hidden}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.block{display:block}.inline-block{display:inline-block}.max-w-7xl{max-width:80rem;margin:0 auto}.max-w-4xl{max-width:56rem;margin:0 auto}.max-w-2xl{max-width:42rem;margin:0 auto}.mx-auto{margin-left:auto;margin-right:auto}.px-3{padding:0 .75rem}.px-4{padding:0 1rem}.px-7{padding:0 1.75rem}.px-8{padding:0 2rem}.px-3\\.5{padding:0 .875rem}.py-1\\.5{padding:.375rem 0}.py-3\\.5{padding:.875rem 0}.py-4{padding:1rem 0}.py-12{padding:3rem 0}.pt-8{padding-top:2rem}.pb-12{padding-bottom:3rem}.pb-16{padding-bottom:4rem}.mt-5{margin-top:1.25rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.mb-6{margin-bottom:1.5rem}.flex{display:flex}.inline-flex{display:inline-flex}.hidden{display:none}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.flex-grow{flex-grow:1}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-2{gap:.5rem}.gap-2\\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\\.5{gap:.875rem}.gap-6{gap:1.5rem}.w-full{width:100%}.h-16{height:4rem}.relative{position:relative}.sticky{position:sticky;top:0}.z-40{z-index:40}.z-50{z-index:50}.text-center{text-align:center}.text-xs{font-size:.75rem;line-height:1rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-black{font-weight:900}.tracking-tight{letter-spacing:-.025em}.leading-\\[1\\.15\\]{line-height:1.15}.leading-relaxed{line-height:1.625}.rounded-full{border-radius:9999px}.rounded-md{border-radius:.375rem}.bg-\\[\\#051714\\]{background-color:#051714}.bg-\\[\\#08221E\\]{background-color:#08221e}.bg-white{background-color:#fff}.bg-teal-700{background-color:#0f766e}.bg-teal-50{background-color:#f0fdfa}.bg-emerald-50{background-color:#ecfdf5}.bg-slate-100{background-color:#f1f5f9}.text-white{color:#fff}.text-slate-900{color:#0f172a}.text-slate-800{color:#1e293b}.text-slate-700{color:#334155}.text-slate-600{color:#475569}.text-slate-300{color:#cbd5e1}.text-slate-200{color:#e2e8f0}.text-teal-900{color:#134e4a}.text-teal-800{color:#115e59}.text-teal-400{color:#2dd4bf}.text-teal-300{color:#5eead4}.text-emerald-900{color:#064e3b}.text-transparent{color:transparent}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops,#0d9488,#059669))}.border{border:1px solid}.border-b{border-bottom:1px solid}.border-slate-300{border-color:#cbd5e1}.border-teal-200,.border-teal-200\\/80{border-color:#99f6e4}.border-teal-300{border-color:#5eead4}.border-emerald-300{border-color:#6ee7b7}.border-teal-900\\/60{border-color:rgba(19,78,74,.6)}.border-teal-950\\/80{border-color:rgba(4,47,46,.8)}@media(min-width:640px){.sm\\:inline{display:inline}.sm\\:inline-block{display:inline-block}.sm\\:inline-flex{display:inline-flex}.sm\\:hidden{display:none}.sm\\:px-6{padding:0 1.5rem}.sm\\:h-20{height:5rem}.sm\\:flex-row{flex-direction:row}.sm\\:w-auto{width:auto}.sm\\:text-5xl{font-size:3rem;line-height:1}.sm\\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\\:text-base{font-size:1rem;line-height:1.5rem}.sm\\:text-sm{font-size:.875rem;line-height:1.25rem}}@media(min-width:768px){.md\\:flex{display:flex}.md\\:inline{display:inline}}@media(min-width:1024px){.lg\\:flex{display:flex}.lg\\:inline-flex{display:inline-flex}.lg\\:hidden{display:none}.lg\\:px-8{padding:0 2rem}.lg\\:pt-14{padding-top:3.5rem}.lg\\:pb-16{padding-bottom:4rem}.lg\\:py-16{padding:4rem 0}.lg\\:text-6xl{font-size:3.75rem;line-height:1}}@media(min-width:1280px){.xl\\:inline{display:inline}}}</style>`;
   html = html.replace(
     /<link\s+rel="stylesheet"([^>]*?)href="([^"]+\.css)"([^>]*?)>/gi,
     (_m, pre, href, post) =>
@@ -2575,6 +2885,9 @@ function renderHtml(templateHtml: string, meta: PageMetadata): string {
   } else if (cleanRoutePrefix === '/contact') {
     const criticalContactHtml = getCriticalContactHtml(lang as 'en' | 'ar' | 'fr' | 'ru');
     html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${criticalContactHtml}</div>`);
+  } else if (cleanRoutePrefix === '/services') {
+    const criticalServicesHtml = getCriticalServicesHtml(lang as 'en' | 'ar' | 'fr' | 'ru');
+    html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${criticalServicesHtml}</div>`);
   } else if (cleanRoutePrefix === '/doctors') {
     const bLabel = lang === 'ar' ? 'الأطباء' : lang === 'fr' ? 'Médecins' : lang === 'ru' ? 'Врачи' : 'Doctors';
     const bBadge = lang === 'ar' ? 'نخبة من كبار الأطباء الجراحين' : lang === 'fr' ? 'Médecins experts vérifiés' : lang === 'ru' ? 'Ведущие врачи и профессора' : 'Verified Medical Leaders';
@@ -3167,7 +3480,7 @@ export function prerenderSSGPlugin(): Plugin {
         pages.push({
           route: `/hospitals/${hosp.slug}`,
           title: `${hosp.name} - ${hosp.city} | Nadwa Healthcare`.slice(0, 58),
-          description: `${hosp.name} in ${hosp.locationDetail}. ${hosp.bedCapacity} beds, accredited by ${hosp.accreditation.join(', ')}. Free patient coordination and medical visa assistance.`,
+          description: `${hosp.name} in ${hosp.locationDetail}. ${hosp.bedCapacity}, accredited by ${hosp.accreditation.join(', ')}. Free patient coordination and medical visa assistance.`,
           canonicalUrl: `https://www.nadwahealthcare.com/hospitals/${hosp.slug}`,
           ogImage: hosp.image,
           schema: {

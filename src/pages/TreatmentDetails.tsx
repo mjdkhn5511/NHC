@@ -155,13 +155,18 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
               </div>
 
               {/* 1. Clinical Overview */}
-              <div className="content-auto">
+              <div className="content-auto space-y-3">
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mb-4">
                   {t("treatmentDetails.overviewTitle", "Clinical Overview & Technology")}
                 </h2>
                 <p className="text-sm text-slate-600 leading-relaxed">
                   {localizedTreatment.overview || treatment.overview}
                 </p>
+                {treatment.overviewParagraphs?.map((para, idx) => (
+                  <p key={idx} className="text-sm text-slate-600 leading-relaxed">
+                    {para}
+                  </p>
+                ))}
               </div>
 
               {/* 2. Conditions Treated */}
@@ -199,6 +204,43 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
                   ))}
                 </div>
               </div>
+
+              {/* 3.5 Cost Comparison in India vs US/Europe */}
+              {treatment.costComparison && treatment.costComparison.length > 0 && (
+                <div className="content-auto">
+                  <h3 className="text-lg font-bold text-slate-900 mb-4">
+                    {currentLang === "ar"
+                      ? `مقارنة التكلفة في الهند مقابل أمريكا وأوروبا (${localizedTreatment.title})`
+                      : currentLang === "fr"
+                      ? `Comparatif des coûts en Inde vs USA / Europe (${localizedTreatment.title})`
+                      : currentLang === "ru"
+                      ? `Сравнение стоимости в Индии и США/Европе (${localizedTreatment.title})`
+                      : `Estimated Cost Comparison: India vs. US & Europe`}
+                  </h3>
+                  <div className="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table className="w-full text-start border-collapse text-xs sm:text-sm">
+                      <thead>
+                        <tr className="bg-slate-100 text-slate-800 font-bold border-b border-slate-200">
+                          <th className="py-3 px-4 text-start">{currentLang === "ar" ? "الإجراء" : currentLang === "fr" ? "Procédure" : currentLang === "ru" ? "Процедура" : "Procedure"}</th>
+                          <th className="py-3 px-4 text-start text-teal-800">{currentLang === "ar" ? "الهند (USD)" : currentLang === "fr" ? "Inde (USD)" : currentLang === "ru" ? "Индия (USD)" : "India Cost (USD)"}</th>
+                          <th className="py-3 px-4 text-start">{currentLang === "ar" ? "أمريكا / أوروبا" : currentLang === "fr" ? "USA / Europe" : currentLang === "ru" ? "США / Европа" : "US / Europe"}</th>
+                          <th className="py-3 px-4 text-start text-emerald-700">{currentLang === "ar" ? "التوفير" : currentLang === "fr" ? "Économie" : currentLang === "ru" ? "Экономия" : "Savings"}</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 bg-white">
+                        {treatment.costComparison.map((row, idx) => (
+                          <tr key={idx}>
+                            <td className="py-3 px-4 font-semibold text-slate-900">{row.procedure}</td>
+                            <td className="py-3 px-4 font-bold text-teal-700">{row.indiaCostUsd}</td>
+                            <td className="py-3 px-4 text-slate-600 line-through">{row.usEuropeCostUsd}</td>
+                            <td className="py-3 px-4 font-bold text-emerald-700">{row.savings}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
 
               {/* 4. Potential 5-Step Treatment Pathway */}
               <div className="content-auto">

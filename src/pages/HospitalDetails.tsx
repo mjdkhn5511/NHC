@@ -189,13 +189,18 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
               </div>
 
               {/* Full Overview */}
-              <div className="content-auto">
+              <div className="content-auto space-y-3">
                 <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mb-4">
                   {t("hospitalDetails.overviewTitle", "Hospital Overview & Medical Excellence")}
                 </h2>
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  {localizedHospital.shortDesc || hospital.fullOverview}
+                  {hospital.fullOverview || localizedHospital.shortDesc}
                 </p>
+                {hospital.overviewParagraphs?.map((para, idx) => (
+                  <p key={idx} className="text-sm text-slate-600 leading-relaxed">
+                    {para}
+                  </p>
+                ))}
               </div>
 
               {/* Key Clinical Specialties */}
@@ -301,6 +306,29 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
                         </Link>
                       );
                     })}
+                  </div>
+                </div>
+              )}
+
+              {/* Hospital FAQs */}
+              {hospital.faqs && hospital.faqs.length > 0 && (
+                <div className="content-auto pt-4 border-t border-slate-200">
+                  <h3 className="text-lg font-bold text-slate-900 mb-4">
+                    {currentLang === "ar"
+                      ? `الأسئلة الشائعة حول ${getLocalizedHospitalName(hospital.name, currentLang)}`
+                      : currentLang === "fr"
+                      ? `Questions fréquentes sur ${getLocalizedHospitalName(hospital.name, currentLang)}`
+                      : currentLang === "ru"
+                      ? `Частые вопросы о клинике ${getLocalizedHospitalName(hospital.name, currentLang)}`
+                      : `Frequently Asked Questions: ${hospital.name}`}
+                  </h3>
+                  <div className="space-y-3">
+                    {hospital.faqs.map((faq, idx) => (
+                      <div key={idx} className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h4 className="text-xs sm:text-sm font-bold text-slate-900 mb-1.5">{faq.question}</h4>
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{faq.answer}</p>
+                      </div>
+                    ))}
                   </div>
                 </div>
               )}
