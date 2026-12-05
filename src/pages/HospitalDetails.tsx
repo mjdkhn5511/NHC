@@ -19,6 +19,7 @@ import { doctorsData } from "../data/doctorsData";
 import { getWhatsAppUrl } from "../config/siteConfig";
 import { useLanguage } from "../context/LanguageContext";
 import { getLocalizedHospital, getLocalizedHospitalName, getLocalizedDoctor } from "../utils/localizedData";
+import { getHospitalPostalMeta } from "../utils/schemaHelpers";
 
 interface HospitalDetailsProps {
   onOpenConsultation: (hospitalName?: string) => void;
@@ -55,21 +56,24 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
     (d) => d.hospitalSlug === hospital.slug || d.hospitalName.toLowerCase().includes(hospital.name.split("–")[0].trim().toLowerCase())
   );
 
+  const hospMeta = getHospitalPostalMeta(hospital.slug, hospital.city, hospital.locationDetail, hospital.image);
   const hospitalSchema = {
     "@context": "https://schema.org",
     "@type": "Hospital",
     "name": hospital.name,
+    "telephone": hospMeta.telephone,
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": hospital.locationDetail,
-      "addressLocality": hospital.city,
-      "addressRegion": "Delhi NCR",
-      "addressCountry": "India"
+      "streetAddress": hospMeta.streetAddress,
+      "addressLocality": hospMeta.addressLocality,
+      "addressRegion": hospMeta.addressRegion,
+      "postalCode": hospMeta.postalCode,
+      "addressCountry": hospMeta.addressCountry
     },
     "medicalSpecialty": hospital.specialties,
     "description": localizedHospital.shortDesc,
     "url": currentLang === "en" ? `https://www.nadwahealthcare.com/hospitals/${hospital.slug}` : `https://www.nadwahealthcare.com/${currentLang}/hospitals/${hospital.slug}`,
-    "image": hospital.image.startsWith("http") ? hospital.image : `https://www.nadwahealthcare.com${hospital.image}`
+    "image": hospMeta.image
   };
 
   const localizedCanonicalUrl = currentLang === "en"

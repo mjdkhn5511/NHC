@@ -10,6 +10,7 @@ import { patientStoriesData } from '../data/patientStoriesData.ts';
 import { HOME_SEO_OVERVIEW, TREATMENTS_SEO_OVERVIEW, SERVICES_SEO_GUIDE, HOSPITALS_SEO_GUIDE, DOCTORS_SEO_GUIDE, CONTACT_SEO_GUIDE, type SeoOverviewData } from '../data/seoContentData.ts';
 import { getLocalizedTreatment, getLocalizedDoctor, getLocalizedHospital, getLocalizedHospitalName, getLocalizedServiceStep, getLocalizedPatientStory } from '../utils/localizedData.ts';
 import { getLocalizedBlog } from '../utils/localizedBlogData.ts';
+import { buildPhysicianSchema, getHospitalPostalMeta } from '../utils/schemaHelpers.ts';
 
 interface PageMetadata {
   route: string; // e.g. "/doctors/dr-anant-kumar" or "/ar/hospitals"
@@ -3423,47 +3424,25 @@ export function prerenderSSGPlugin(): Plugin {
       doctorsData.forEach((doc) => {
         const hospShort = doc.hospitalName.split('–')[0].trim();
         const localizedCanonical = `https://www.nadwahealthcare.com/doctors/${doc.slug}`;
-        const physicianObj: any = {
-          '@type': 'Physician',
-          'name': doc.name,
-          'medicalSpecialty': doc.specialty,
-          'jobTitle': doc.designation,
-          'hospitalAffiliation': doc.hospitalName,
-          'description': doc.bio,
-          'url': localizedCanonical,
-          'image': doc.image.startsWith('http') ? doc.image : `https://www.nadwahealthcare.com${doc.image}`,
-          ...(doc.awardsAndAchievements && doc.awardsAndAchievements.length > 0 ? { 'award': doc.awardsAndAchievements } : {})
-        };
-
-        const schema = doc.faqs && doc.faqs.length > 0
-          ? {
-              '@context': 'https://schema.org',
-              '@graph': [
-                physicianObj,
-                {
-                  '@type': 'FAQPage',
-                  'mainEntity': doc.faqs.map((f: any) => ({
-                    '@type': 'Question',
-                    'name': f.question,
-                    'acceptedAnswer': {
-                      '@type': 'Answer',
-                      'text': f.answer
-                    }
-                  }))
-                }
-              ]
-            }
-          : {
-              '@context': 'https://schema.org',
-              ...physicianObj
-            };
-
-                const defaultDoctorTitle = `${doc.name}: Appointment, OPD Fees & ${hospShort}`.length <= 58
+        const defaultDoctorTitle = `${doc.name}: Appointment, OPD Fees & ${hospShort}`.length <= 58
           ? `${doc.name}: Appointment, OPD Fees & ${hospShort}`
           : `${doc.name} Appointment & Fees | ${hospShort}`.slice(0, 58);
 
         const pageTitle = doctorCustomTitles[doc.slug] || defaultDoctorTitle;
         const pageDescription = `Book direct appointment with ${doc.name} at ${hospShort}. Check consultation OPD fees, surgery cost estimates, verified reviews & free medical opinion.`.slice(0, 158);
+        const schema = buildPhysicianSchema({
+          name: doc.name,
+          jobTitle: doc.designation,
+          medicalSpecialty: doc.specialty,
+          description: doc.bio,
+          url: localizedCanonical,
+          image: doc.image,
+          hospitalName: doc.hospitalName,
+          hospitalSlug: doc.hospitalSlug,
+          city: doc.city,
+          awards: doc.awardsAndAchievements,
+          faqs: doc.faqs,
+        });
 
         pages.push({
           route: `/doctors/${doc.slug}`,
@@ -3477,6 +3456,7 @@ export function prerenderSSGPlugin(): Plugin {
 
       // F. All 10 Hospitals (Dynamic Profiles)
       hospitalsData.forEach((hosp) => {
+        const hospMeta = getHospitalPostalMeta(hosp.slug, hosp.city, hosp.locationDetail, hosp.image);
         pages.push({
           route: `/hospitals/${hosp.slug}`,
           title: `${hosp.name} - ${hosp.city} | Nadwa Healthcare`.slice(0, 58),
@@ -3487,15 +3467,18 @@ export function prerenderSSGPlugin(): Plugin {
             '@context': 'https://schema.org',
             '@type': 'Hospital',
             'name': hosp.name,
+            'telephone': hospMeta.telephone,
             'address': {
               '@type': 'PostalAddress',
-              'streetAddress': hosp.locationDetail,
-              'addressLocality': hosp.city,
-              'addressCountry': 'India'
+              'streetAddress': hospMeta.streetAddress,
+              'addressLocality': hospMeta.addressLocality,
+              'addressRegion': hospMeta.addressRegion,
+              'postalCode': hospMeta.postalCode,
+              'addressCountry': hospMeta.addressCountry
             },
             'description': hosp.fullOverview,
             'url': `https://www.nadwahealthcare.com/hospitals/${hosp.slug}`,
-            'image': hosp.image.startsWith('http') ? hosp.image : `https://www.nadwahealthcare.com${hosp.image}`
+            'image': hospMeta.image
           }
         });
       });
@@ -3572,40 +3555,19 @@ export function prerenderSSGPlugin(): Plugin {
           }
 
           const localizedCanonical = `https://www.nadwahealthcare.com/${lang}/doctors/${doc.slug}`;
-          const physicianObj: any = {
-            '@type': 'Physician',
-            'name': doc.name,
-            'medicalSpecialty': loc.specialty,
-            'jobTitle': loc.designation,
-            'hospitalAffiliation': doc.hospitalName,
-            'description': description,
-            'url': localizedCanonical,
-            'image': doc.image.startsWith('http') ? doc.image : `https://www.nadwahealthcare.com${doc.image}`,
-            ...(doc.awardsAndAchievements && doc.awardsAndAchievements.length > 0 ? { 'award': doc.awardsAndAchievements } : {})
-          };
-
-          const schema = loc.faqs && loc.faqs.length > 0
-            ? {
-                '@context': 'https://schema.org',
-                '@graph': [
-                  physicianObj,
-                  {
-                    '@type': 'FAQPage',
-                    'mainEntity': loc.faqs.map((f: any) => ({
-                      '@type': 'Question',
-                      'name': f.question,
-                      'acceptedAnswer': {
-                        '@type': 'Answer',
-                        'text': f.answer
-                      }
-                    }))
-                  }
-                ]
-              }
-            : {
-                '@context': 'https://schema.org',
-                ...physicianObj
-              };
+          const schema = buildPhysicianSchema({
+            name: doc.name,
+            jobTitle: loc.designation,
+            medicalSpecialty: loc.specialty,
+            description,
+            url: localizedCanonical,
+            image: doc.image,
+            hospitalName: doc.hospitalName,
+            hospitalSlug: doc.hospitalSlug,
+            city: doc.city,
+            awards: doc.awardsAndAchievements,
+            faqs: loc.faqs,
+          });
 
           pages.push({
             route: `/${lang}/doctors/${doc.slug}`,

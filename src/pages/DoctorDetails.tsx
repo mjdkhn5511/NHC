@@ -17,6 +17,7 @@ import { getDoctorBySlug, doctorsData, type DoctorHighlight, type DoctorFAQ } fr
 import { getWhatsAppUrl } from "../config/siteConfig";
 import { useLanguage } from "../context/LanguageContext";
 import { getLocalizedDoctor, getLocalizedHospitalName } from "../utils/localizedData";
+import { buildPhysicianSchema } from "../utils/schemaHelpers";
 
 interface DoctorDetailsProps {
   onOpenConsultation: (doctorName?: string) => void;
@@ -92,43 +93,19 @@ export const DoctorDetails: React.FC<DoctorDetailsProps> = ({ onOpenConsultation
     ? `https://www.nadwahealthcare.com/doctors/${doctor.slug}`
     : `https://www.nadwahealthcare.com/${currentLang}/doctors/${doctor.slug}`;
 
-  const physicianSchema = {
-    "@type": "Physician",
-    "name": doctor.name,
-    "jobTitle": localizedDoctor.designation,
-    "medicalSpecialty": localizedDoctor.specialty,
-    "worksFor": {
-      "@type": "Hospital",
-      "name": doctor.hospitalName
-    },
-    "description": seoDesc,
-    "url": localizedCanonicalUrl,
-    "image": doctor.image.startsWith("http") ? doctor.image : `https://www.nadwahealthcare.com${doctor.image}`,
-    ...(doctor.awardsAndAchievements && doctor.awardsAndAchievements.length > 0 ? { "award": doctor.awardsAndAchievements } : {})
-  };
-
-  const doctorSchema = localizedDoctor.faqs && localizedDoctor.faqs.length > 0
-    ? {
-        "@context": "https://schema.org",
-        "@graph": [
-          physicianSchema,
-          {
-            "@type": "FAQPage",
-            "mainEntity": localizedDoctor.faqs.map((faq: DoctorFAQ) => ({
-              "@type": "Question",
-              "name": faq.question,
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": faq.answer
-              }
-            }))
-          }
-        ]
-      }
-    : {
-        "@context": "https://schema.org",
-        ...physicianSchema
-      };
+  const doctorSchema = buildPhysicianSchema({
+    name: doctor.name,
+    jobTitle: localizedDoctor.designation,
+    medicalSpecialty: localizedDoctor.specialty,
+    description: seoDesc,
+    url: localizedCanonicalUrl,
+    image: doctor.image,
+    hospitalName: doctor.hospitalName,
+    hospitalSlug: doctor.hospitalSlug,
+    city: doctor.city,
+    awards: doctor.awardsAndAchievements,
+    faqs: localizedDoctor.faqs,
+  });
 
   return (
     <div className="bg-white min-h-screen w-full max-w-full min-w-0">
