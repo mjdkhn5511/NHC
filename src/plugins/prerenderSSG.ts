@@ -7,8 +7,9 @@ import { treatmentsData } from '../data/treatmentsData.ts';
 import { blogsData } from '../data/blogsData.ts';
 import { servicesJourneyData, scopeBreakdown } from '../data/servicesData.ts';
 import { patientStoriesData } from '../data/patientStoriesData.ts';
+import { faqsData } from '../data/faqsData.ts';
 import { HOME_SEO_OVERVIEW, TREATMENTS_SEO_OVERVIEW, SERVICES_SEO_GUIDE, HOSPITALS_SEO_GUIDE, DOCTORS_SEO_GUIDE, CONTACT_SEO_GUIDE, type SeoOverviewData } from '../data/seoContentData.ts';
-import { getLocalizedTreatment, getLocalizedDoctor, getLocalizedHospital, getLocalizedHospitalName, getLocalizedServiceStep, getLocalizedPatientStory } from '../utils/localizedData.ts';
+import { getLocalizedTreatment, getLocalizedDoctor, getLocalizedHospital, getLocalizedHospitalName, getLocalizedServiceStep, getLocalizedPatientStory, getLocalizedFAQ } from '../utils/localizedData.ts';
 import { getLocalizedBlog } from '../utils/localizedBlogData.ts';
 import { buildPhysicianSchema, getHospitalPostalMeta } from '../utils/schemaHelpers.ts';
 
@@ -2979,6 +2980,87 @@ function renderHtml(templateHtml: string, meta: PageMetadata): string {
   } else if (cleanRoutePrefix === '/medical-disclaimer') {
     const criticalHtml = getCriticalMedicalDisclaimerHtml(lang as 'en' | 'ar' | 'fr' | 'ru');
     html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${criticalHtml}</div>`);
+  } else if (cleanRoutePrefix === '/faqs') {
+    const l = lang as 'en' | 'ar' | 'fr' | 'ru';
+    const bLabel = l === 'ar' ? 'الأسئلة الشائعة' : l === 'fr' ? 'FAQ' : l === 'ru' ? 'Вопросы' : 'FAQs';
+    const bBadge = l === 'ar' ? 'دليل أسئلة المرضى' : l === 'fr' ? 'Base de Connaissances Patients' : l === 'ru' ? 'База знаний пациентов' : 'Patient Knowledgebase &amp; Guidance';
+    const bTitle = l === 'ar' ? 'الأسئلة <span class="text-teal-400">الشائعة</span>' : l === 'fr' ? 'Questions <span class="text-teal-400">Fréquentes</span>' : l === 'ru' ? 'Частые <span class="text-teal-400">вопросы</span>' : 'Frequently Asked <span class="text-teal-400">Questions</span>';
+    const bDesc = l === 'ar'
+      ? 'إجابات طبية واضحة وشفافة حول السفر العلاجي إلى الهند، وتأشيرات العلاج، وتنسيق المستشفيات، وضمانات السلامة.'
+      : l === 'fr'
+      ? 'Réponses claires et médicalement responsables sur les soins en Inde, les visas médicaux et la coordination hospitalière.'
+      : l === 'ru'
+      ? 'Четкие ответы о медицинском туризме в Индию, оформлении виз, координации клиник и гарантиях безопасности.'
+      : 'Transparent, medically responsible answers regarding medical travel to India, visa protocols, hospital coordination, and safety guarantees.';
+    const extraFaqs = `<section class="py-12 bg-slate-50"><div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">${faqsData.map((f) => {
+      const lf = getLocalizedFAQ(f, l);
+      return `<article class="bg-white rounded-2xl p-5 border border-slate-200"><h2 class="text-base font-bold text-slate-900 mb-1.5">${escapeHtml(lf.question)}</h2><p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(lf.answer)}</p></article>`;
+    }).join('')}</div></section>`;
+    html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${getCriticalPageHeaderHtml(l, bLabel, bBadge, bTitle, bDesc, extraFaqs)}</div>`);
+  } else if (cleanRoutePrefix === '/patient-stories') {
+    const l = lang as 'en' | 'ar' | 'fr' | 'ru';
+    const bLabel = l === 'ar' ? 'قصص المرضى' : l === 'fr' ? 'Témoignages' : l === 'ru' ? 'Истории пациентов' : 'Patient Stories';
+    const bBadge = l === 'ar' ? 'رحلات مرضى موثقة' : l === 'fr' ? 'Parcours Patients Documentés' : l === 'ru' ? 'Истории лечения' : 'Documented Patient Journeys';
+    const bTitle = l === 'ar' ? 'قصص وتجارب <span class="text-teal-400">المرضى الدوليين</span>' : l === 'fr' ? 'Témoignages de <span class="text-teal-400">Patients Internationaux</span>' : l === 'ru' ? 'Истории <span class="text-teal-400">международных пациентов</span>' : 'International Patient <span class="text-teal-400">Case Studies</span>';
+    const bDesc = l === 'ar'
+      ? 'ملخصات واقعية وموثقة لرحلات مرضى دوليين تلقوا العلاج في كبرى المستشفيات المعتمدة في دلهي إن سي آر.'
+      : l === 'fr'
+      ? 'Récits factuels de patients internationaux soignés dans des hôpitaux accrédités de Delhi NCR via NadwaHealthcare.'
+      : l === 'ru'
+      ? 'Документированные истории иностранных пациентов, прошедших лечение в аккредитованных клиниках Дели NCR.'
+      : 'Transparent, factual accounts of international patients treated at accredited Delhi NCR medical centers. We do not invent reviews or publish unverified testimonials.';
+    const extraStories = `<section class="py-12 bg-slate-50"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">${patientStoriesData.map((s) => {
+      const ls = getLocalizedPatientStory(s, l);
+      return `<article class="bg-white rounded-2xl p-6 border border-slate-200 space-y-2"><span class="text-xs font-bold text-teal-700">${escapeHtml(ls.country)} • ${escapeHtml(ls.treatmentCategory)}</span><h2 class="text-base font-bold text-slate-900">${escapeHtml(ls.summaryTitle)}</h2><p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(ls.patientNarrative)}</p><p class="text-xs text-slate-600"><strong>Hospital:</strong> ${escapeHtml(ls.hospitalName)} • <strong>Stay:</strong> ${escapeHtml(ls.lengthOfStay)}</p><p class="text-xs text-slate-600"><strong>Outcome:</strong> ${escapeHtml(ls.keyOutcomes)}</p></article>`;
+    }).join('')}</div></section>`;
+    html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${getCriticalPageHeaderHtml(l, bLabel, bBadge, bTitle, bDesc, extraStories)}</div>`);
+  } else if (cleanRoutePrefix === '/privacy-policy') {
+    const l = lang as 'en' | 'ar' | 'fr' | 'ru';
+    const bLabel = l === 'ar' ? 'سياسة الخصوصية' : l === 'fr' ? 'Politique de Confidentialité' : l === 'ru' ? 'Политика конфиденциальности' : 'Privacy Policy';
+    const bBadge = l === 'ar' ? 'التزام سرية بيانات المرضى' : l === 'fr' ? 'Confidentialité Médicale' : l === 'ru' ? 'Защита медицинских данных' : 'Patient Confidentiality Commitment';
+    const bTitle = l === 'ar' ? 'سياسة الخصوصية وحماية <span class="text-teal-400">البيانات الطبية</span>' : l === 'fr' ? 'Politique de <span class="text-teal-400">Confidentialité</span>' : l === 'ru' ? 'Политика <span class="text-teal-400">конфиденциальности</span>' : 'Privacy Policy &amp; <span class="text-teal-400">Medical Data Protection</span>';
+    const bDesc = 'NadwaHealthcare treats all diagnostic imaging, pathology notes, clinical summaries, and patient contact identifiers with strict confidentiality.';
+    const extraPrivacy = `<section class="py-12 bg-white"><div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 text-sm text-slate-700 leading-relaxed">
+      <p>NadwaHealthcare ("NHC") treats all diagnostic imaging, pathology notes, clinical summaries, passport records for visa coordination, and patient contact identifiers with strict privacy and HIPAA/GDPR-aligned discretion.</p>
+      <h2 class="text-lg font-bold text-slate-900">1. Information We Collect</h2>
+      <p>When international patients or authorized caregivers submit consultation requests or WhatsApp inquiries, we may collect:</p>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li><strong>Personal Identifiers:</strong> Patient full legal name, date of birth, age, gender, nationality, country of residence, and passport copy solely when issuing official Hospital Medical Visa Invitation Letters.</li>
+        <li><strong>Contact Details:</strong> WhatsApp number, telephone number, email address, and emergency family contact details.</li>
+        <li><strong>Medical Diagnostic Records:</strong> Clinical history notes, pathology biopsy slides/reports, MRI/CT/PET scan DICOM imaging, blood panels, and operative summaries from your home physicians.</li>
+        <li><strong>Travel &amp; Logistics Information:</strong> Flight itineraries, medical companion names, halal or dietary preferences, and wheelchair/ambulance requirements.</li>
+      </ul>
+      <h2 class="text-lg font-bold text-slate-900">2. How We Use Patient Information</h2>
+      <p>Your clinical data is utilized strictly for medical coordination purposes:</p>
+      <ul class="list-disc pl-5 space-y-1.5">
+        <li>Transmitting diagnostic scans to accredited partner hospital tumor boards, department chairs, and senior specialists across Delhi NCR for expert medical opinions and transparent USD estimates.</li>
+        <li>Coordinating official Hospital Medical Visa Invitation Letters (VIL) required by Indian embassies and the e-Medical Visa portal.</li>
+        <li>Arranging complimentary DEL airport transfers, verified local guest accommodations, native-speaking interpreters, and ongoing hospital communication.</li>
+      </ul>
+      <h2 class="text-lg font-bold text-slate-900">3. Strict Privacy &amp; Non-Disclosure</h2>
+      <p>We never sell, rent, or commercialize patient information. Clinical files are shared solely with accredited partner hospitals (Medanta, Apollo, Fortis, Max, Sanar, Manipal) evaluating your case, Indian diplomatic missions when required for visa endorsement, and essential verified transport/lodging operators.</p>
+      <h2 class="text-lg font-bold text-slate-900">4. Data Security &amp; Patient Rights</h2>
+      <p>All website transmissions use SSL/TLS encryption and restricted coordinator access. Patients retain full rights to request copies, corrections, or deletion of non-regulatory records by emailing info@nadwahealthcare.com.</p>
+    </div></section>`;
+    html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${getCriticalPageHeaderHtml(l, bLabel, bBadge, bTitle, bDesc, extraPrivacy)}</div>`);
+  } else if (cleanRoutePrefix === '/terms-and-conditions') {
+    const l = lang as 'en' | 'ar' | 'fr' | 'ru';
+    const bLabel = l === 'ar' ? 'الشروط والأحكام' : l === 'fr' ? 'Conditions Générales' : l === 'ru' ? 'Условия и положения' : 'Terms and Conditions';
+    const bBadge = l === 'ar' ? 'شروط الخدمة' : l === 'fr' ? 'Conditions de Service' : l === 'ru' ? 'Условия обслуживания' : 'Service Terms';
+    const bTitle = l === 'ar' ? 'الشروط <span class="text-teal-400">والأحكام</span>' : l === 'fr' ? 'Conditions <span class="text-teal-400">Générales</span>' : l === 'ru' ? 'Условия <span class="text-teal-400">использования</span>' : 'Terms and <span class="text-teal-400">Conditions</span>';
+    const bDesc = 'Terms and conditions governing medical tourism facilitation and patient coordination services provided by NadwaHealthcare (NHC).';
+    const extraTerms = `<section class="py-12 bg-white"><div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 text-sm text-slate-700 leading-relaxed">
+      <p>By accessing our website or utilizing our medical travel coordination desk, you acknowledge and agree to the following service terms.</p>
+      <h2 class="text-lg font-bold text-slate-900">1. Nature of Services</h2>
+      <p>NadwaHealthcare ("NHC") is an international medical travel facilitator, liaison, and patient concierge coordinator operating in India. NHC is not a healthcare provider, hospital, clinic, or licensed physician. We do not diagnose, prescribe, or perform surgery. All clinical evaluations, surgeries, diagnostics, and prescriptions are administered solely by independent JCI/NABH accredited hospitals and licensed doctors in India.</p>
+      <h2 class="text-lg font-bold text-slate-900">2. Estimates and Direct Hospital Payments</h2>
+      <p>All treatment cost estimates are non-binding institutional approximations issued by partner hospitals from initial reports. Final billing may vary based on in-person clinical findings, selected implants or prosthetics, ICU duration, or co-existing conditions. Patients pay all medical fees directly to the hospital billing counter with zero NHC coordination surcharge.</p>
+      <h2 class="text-lg font-bold text-slate-900">3. Travel &amp; Visa Disclaimers</h2>
+      <p>NHC coordinates free official Hospital Medical Visa Invitation Letters (VIL). However, visa approval, duration, or rejection remains solely under the sovereign authority of the Government of India and Indian embassies.</p>
+      <h2 class="text-lg font-bold text-slate-900">4. Limitation of Liability &amp; Governing Law</h2>
+      <p>The clinical care agreement exists exclusively between the patient and the treating hospital/physician. These Terms and Conditions are governed by the laws of the Republic of India, with exclusive jurisdiction in the courts of New Delhi, India.</p>
+    </div></section>`;
+    html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${getCriticalPageHeaderHtml(l, bLabel, bBadge, bTitle, bDesc, extraTerms)}</div>`);
   }
 
   return html;
