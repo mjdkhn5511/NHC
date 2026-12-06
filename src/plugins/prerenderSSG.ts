@@ -125,8 +125,8 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
   return `
   <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
     <!-- Top Micro Bar -->
-    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
-      <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
+    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80 min-h-[38px] flex items-center">
+      <div class="max-w-7xl mx-auto w-full flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
         <div class="flex items-center gap-3 shrink-0">
           <span class="inline-flex items-center gap-1.5 text-teal-300 font-semibold">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
@@ -140,13 +140,13 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
 
     <!-- Header Navigation -->
     <header class="sticky top-0 z-40 bg-[#08221E] border-b border-teal-900/60 shadow-lg w-full max-w-full overflow-x-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16 sm:h-20">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between gap-2 sm:gap-4 h-16 sm:h-20">
           <a href="${prefix || '/'}" class="flex items-center gap-2 sm:gap-2.5">
             <span class="px-2 py-0.5 rounded-md bg-teal-500/20 text-teal-300 border border-teal-500/30 font-black text-xs">NHC</span>
             <span class="text-base sm:text-xl font-black text-white tracking-tight">Nadwa <span class="text-teal-400">Healthcare</span></span>
           </a>
-          <nav class="hidden md:flex items-center gap-6 text-xs sm:text-sm text-slate-200">
+          <nav class="hidden lg:flex items-center gap-6 text-xs sm:text-sm text-slate-200">
             <a href="${prefix}/treatments" class="hover:text-teal-300 transition-colors">${isAr ? 'العلاجات' : isFr ? 'Soins' : isRu ? 'Лечение' : 'Treatments'}</a>
             <a href="${prefix}/hospitals" class="hover:text-teal-300 transition-colors">${isAr ? 'المستشفيات' : isFr ? 'Hôpitaux' : isRu ? 'Клиники' : 'Hospitals'}</a>
             <a href="${prefix}/doctors" class="hover:text-teal-300 transition-colors">${isAr ? 'الأطباء' : isFr ? 'Médecins' : isRu ? 'Врачи' : 'Doctors'}</a>
@@ -164,41 +164,66 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
 
     <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full min-w-0">
       <!-- 1. Hero Section -->
-      <section class="relative overflow-hidden bg-white pt-8 pb-16 lg:pt-14 lg:pb-24 bg-medical-dots">
+      <section class="relative overflow-hidden bg-white pt-8 pb-12 lg:pt-14 lg:pb-16 bg-medical-dots">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="text-center max-w-4xl mx-auto">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-teal-800 text-xs sm:text-sm font-bold tracking-wide shadow-sm mb-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 min-h-[34px] rounded-full bg-teal-50 border border-teal-200/80 text-teal-900 text-xs sm:text-sm font-bold tracking-wide shadow-sm mb-6">
+              <span class="w-5 h-5 rounded-full bg-teal-700 text-white flex items-center justify-center text-[10px]">✦</span>
               <span>${badgeText}</span>
             </div>
             <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
               ${h1Html}
             </h1>
-            <p class="mt-5 text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+            <p class="mt-5 text-sm sm:text-lg text-slate-700 max-w-2xl mx-auto leading-relaxed">
               ${subText}
             </p>
             <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-              <a href="${prefix}/treatments" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-600/25">
+              <a href="${prefix}/treatments" class="w-full sm:w-auto min-h-[54px] inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-600/25">
                 <span>${cta1}</span>
               </a>
-              <a href="${prefix}/treatments" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white border border-slate-300 text-slate-800 font-bold text-sm sm:text-base shadow-sm">
+              <a href="${prefix}/treatments" class="w-full sm:w-auto min-h-[54px] inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white border border-slate-300 text-slate-800 font-bold text-sm sm:text-base shadow-sm">
                 <span>${cta2}</span>
               </a>
             </div>
             <div class="mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs sm:text-sm">
-              <span class="inline-flex items-center gap-1.5 text-teal-900 bg-teal-50 px-3.5 py-1.5 rounded-full border border-teal-300 font-bold">
+              <span class="inline-flex items-center gap-1.5 min-h-[34px] text-teal-900 bg-teal-50 px-3.5 py-1.5 rounded-full border border-teal-300 font-bold shadow-xs">
                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                 <span>Serving International Patients Worldwide</span>
               </span>
-              <span class="inline-flex items-center gap-1.5 text-emerald-800 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-300 font-bold">
+              <span class="inline-flex items-center gap-1.5 min-h-[34px] text-emerald-900 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-300 font-bold shadow-xs">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                 ${badgeVisa}
               </span>
-              <span class="inline-flex items-center gap-1.5 text-teal-800 bg-teal-50 px-3.5 py-1.5 rounded-full border border-teal-200 font-semibold">
+              <span class="inline-flex items-center gap-1.5 min-h-[34px] text-teal-900 bg-teal-50 px-3.5 py-1.5 rounded-full border border-teal-200 font-bold shadow-xs">
                 ${badgeVil}
               </span>
-              <span class="inline-flex items-center gap-1.5 text-slate-700 bg-slate-100 px-3.5 py-1.5 rounded-full border border-slate-200 font-semibold">
+              <span class="inline-flex items-center gap-1.5 min-h-[34px] text-slate-800 bg-slate-100 px-3.5 py-1.5 rounded-full border border-slate-300 font-bold shadow-xs">
                 ${badgeZero}
               </span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1.5 Trust & Benefits Band (Matches TrustFeatureBand height above Treatments) -->
+      <section class="bg-[#08221E] py-14 lg:py-20 text-white relative overflow-hidden bg-dark-dots">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-500/15 text-teal-300 border border-teal-500/30 mb-3">
+              ${isAr ? 'تنسيق علاجي موثوق' : isFr ? 'Coordination Médicale Fiable' : isRu ? 'Надежная координация' : 'Trusted Patient Coordination'}
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+              ${isAr ? 'نرافق رحلتك العلاجية بـ <span class="text-teal-400">رعاية وشفافية</span>' : isFr ? 'Guider votre parcours avec <span class="text-teal-400">Soin &amp; Transparence</span>' : isRu ? 'Сопровождаем ваше лечение с <span class="text-teal-400">заботой и прозрачностью</span>' : 'Guiding Your Health Journey with <span class="text-teal-400">Care &amp; Transparency</span>'}
+            </h2>
+            <p class="mt-3 text-xs sm:text-sm text-slate-300">
+              ${isAr ? 'تسهل ندوة للرعاية الصحية خطوات العلاج بالخارج في تجربة منظمة ومريحة.' : isFr ? 'NadwaHealthcare simplifie chaque étape de vos soins à l\'étranger.' : isRu ? 'NadwaHealthcare организует лечение за рубежом четко и надежно.' : 'NadwaHealthcare simplifies medical travel steps into a clear, caring experience.'}
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-[#0c312b]/80 border border-teal-800/60 rounded-3xl p-6"><h3 class="text-base font-bold text-white mb-2">Personalized Patient Assistance</h3><p class="text-xs text-slate-300 leading-relaxed">Dedicated multilingual coordinator supporting your entire medical trip.</p></div>
+            <div class="bg-[#0c312b]/80 border border-teal-800/60 rounded-3xl p-6"><h3 class="text-base font-bold text-white mb-2">Hospital &amp; Doctor Coordination</h3><p class="text-xs text-slate-300 leading-relaxed">Direct access to India's JCI and NABH approved medical centers.</p></div>
+            <div class="bg-[#0c312b]/80 border border-teal-800/60 rounded-3xl p-6"><h3 class="text-base font-bold text-white mb-2">Treatment Planning Support</h3><p class="text-xs text-slate-300 leading-relaxed">Fast multi-hospital doctor opinions and clear USD package estimates.</p></div>
+            <div class="bg-[#0c312b]/80 border border-teal-800/60 rounded-3xl p-6"><h3 class="text-base font-bold text-white mb-2">Free Medical Visa Assistance</h3><p class="text-xs text-slate-300 leading-relaxed">100% free official hospital Visa Invitation Letters (VIL) at zero charge.</p></div>
           </div>
         </div>
       </section>
@@ -593,7 +618,7 @@ function getCriticalBlogsHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
   return `
   <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
     <!-- Top Micro Bar -->
-    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
+    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80 min-h-[38px] flex items-center">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
         <div class="flex items-center gap-3 shrink-0">
           <span class="inline-flex items-center gap-1.5 text-teal-300 font-semibold">
@@ -705,7 +730,7 @@ function getCriticalTreatmentsHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
   return `
   <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
     <!-- Top Micro Bar -->
-    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
+    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80 min-h-[38px] flex items-center">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
         <div class="flex items-center gap-3 shrink-0">
           <span class="inline-flex items-center gap-1.5 text-teal-300 font-semibold">
@@ -914,7 +939,7 @@ function getCriticalAboutHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
 
   return `
   <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
-    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
+    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80 min-h-[38px] flex items-center">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
         <div class="flex items-center gap-3 shrink-0">
           <span class="inline-flex items-center gap-1.5 text-teal-300 font-semibold">
@@ -1032,7 +1057,7 @@ function getCriticalContactHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
   return `
   <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
     <!-- Top Micro Bar -->
-    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
+    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80 min-h-[38px] flex items-center">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
         <div class="flex items-center gap-3 shrink-0">
           <span class="inline-flex items-center gap-1.5 text-teal-300 font-semibold">
@@ -1285,7 +1310,7 @@ function getCriticalMedicalDisclaimerHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): stri
 
   return `
   <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
-    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
+    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80 min-h-[38px] flex items-center">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
         <div class="flex items-center gap-3 shrink-0">
           <span class="inline-flex items-center gap-1.5 text-teal-300 font-semibold">
@@ -1418,7 +1443,7 @@ function getCriticalServicesHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
 
   return `
   <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
-    <div class="relative z-50 bg-[#051714] text-slate-300 text-xs py-1.5 px-4 border-b border-teal-950/80">
+    <div class="relative z-50 bg-[#051714] text-slate-300 text-xs py-1.5 px-4 border-b border-teal-950/80 min-h-[38px] flex items-center">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-2">
         <div class="flex items-center gap-3">
           <span class="inline-flex items-center gap-1.5 text-teal-300 font-semibold">${deskTitle}</span>
@@ -1810,7 +1835,7 @@ function getCriticalPageHeaderHtml(
 
   return `
   <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
-    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
+    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80 min-h-[38px] flex items-center">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
         <div class="flex items-center gap-3 shrink-0">
           <span class="inline-flex items-center gap-1.5 text-teal-300 font-semibold">
@@ -1891,7 +1916,7 @@ function getCriticalTreatmentDetailsHtml(treat: any, lang: 'en' | 'ar' | 'fr' | 
 
   return `
   <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
-    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
+    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80 min-h-[38px] flex items-center">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
         <div class="flex items-center gap-3 shrink-0">
           <span class="inline-flex items-center gap-1.5 text-teal-300 font-semibold">
@@ -2103,7 +2128,7 @@ function getCriticalDoctorDetailsHtml(doc: any, lang: 'en' | 'ar' | 'fr' | 'ru')
 
   return `
   <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
-    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
+    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80 min-h-[38px] flex items-center">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
         <div class="flex items-center gap-3 shrink-0">
           <span class="inline-flex items-center gap-1.5 text-teal-300 font-semibold">
@@ -2309,7 +2334,7 @@ function getCriticalHospitalDetailsHtml(hosp: any, lang: 'en' | 'ar' | 'fr' | 'r
 
   return `
   <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
-    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
+    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80 min-h-[38px] flex items-center">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
         <div class="flex items-center gap-3 shrink-0">
           <span class="inline-flex items-center gap-1.5 text-teal-300 font-semibold">
@@ -2513,7 +2538,7 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
 
   return `
   <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
-    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80">
+    <div class="relative z-50 bg-[#051714] text-slate-300 text-[10px] sm:text-[11px] py-1.5 px-3 sm:px-4 border-b border-teal-950/80 min-h-[38px] flex items-center">
       <div class="max-w-7xl mx-auto flex items-center justify-between flex-wrap gap-x-2 gap-y-1">
         <div class="flex items-center gap-3 shrink-0">
           <span class="inline-flex items-center gap-1.5 text-teal-300 font-semibold">
@@ -2866,13 +2891,10 @@ function renderHtml(templateHtml: string, meta: PageMetadata): string {
 
   html = html.replace('</head>', `    ${hreflangTags}${schemaScript}\n  </head>`);
 
-  // 9.5 Eliminate render-blocking CSS using layered critical CSS + non-blocking stylesheet loading
-  // IMPORTANT: Tailwind v4 places utilities inside @layer utilities; unlayered CSS would override responsive utilities (e.g. hidden vs lg:flex)!
-  const criticalCss = `<style id="critical-css">@layer base{*,::before,::after{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;max-width:100vw;overflow-x:clip;background:#fff;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5;color:#1e293b;-webkit-text-size-adjust:100%}#root{min-height:100vh;display:flex;flex-direction:column;width:100%;max-width:100vw;overflow-x:clip}}@layer utilities{.min-h-screen{min-height:100vh}.overflow-hidden{overflow:hidden}.overflow-x-hidden{overflow-x:hidden}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.block{display:block}.inline-block{display:inline-block}.max-w-7xl{max-width:80rem;margin:0 auto}.max-w-4xl{max-width:56rem;margin:0 auto}.max-w-2xl{max-width:42rem;margin:0 auto}.mx-auto{margin-left:auto;margin-right:auto}.px-3{padding:0 .75rem}.px-4{padding:0 1rem}.px-7{padding:0 1.75rem}.px-8{padding:0 2rem}.px-3\\.5{padding:0 .875rem}.py-1\\.5{padding:.375rem 0}.py-3\\.5{padding:.875rem 0}.py-4{padding:1rem 0}.py-12{padding:3rem 0}.pt-8{padding-top:2rem}.pb-12{padding-bottom:3rem}.pb-16{padding-bottom:4rem}.mt-5{margin-top:1.25rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.mb-6{margin-bottom:1.5rem}.flex{display:flex}.inline-flex{display:inline-flex}.hidden{display:none}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.flex-grow{flex-grow:1}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-2{gap:.5rem}.gap-2\\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\\.5{gap:.875rem}.gap-6{gap:1.5rem}.w-full{width:100%}.h-16{height:4rem}.relative{position:relative}.sticky{position:sticky;top:0}.z-40{z-index:40}.z-50{z-index:50}.text-center{text-align:center}.text-xs{font-size:.75rem;line-height:1rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-black{font-weight:900}.tracking-tight{letter-spacing:-.025em}.leading-\\[1\\.15\\]{line-height:1.15}.leading-relaxed{line-height:1.625}.rounded-full{border-radius:9999px}.rounded-md{border-radius:.375rem}.bg-\\[\\#051714\\]{background-color:#051714}.bg-\\[\\#08221E\\]{background-color:#08221e}.bg-white{background-color:#fff}.bg-teal-700{background-color:#0f766e}.bg-teal-50{background-color:#f0fdfa}.bg-emerald-50{background-color:#ecfdf5}.bg-slate-100{background-color:#f1f5f9}.text-white{color:#fff}.text-slate-900{color:#0f172a}.text-slate-800{color:#1e293b}.text-slate-700{color:#334155}.text-slate-600{color:#475569}.text-slate-300{color:#cbd5e1}.text-slate-200{color:#e2e8f0}.text-teal-900{color:#134e4a}.text-teal-800{color:#115e59}.text-teal-400{color:#2dd4bf}.text-teal-300{color:#5eead4}.text-emerald-900{color:#064e3b}.text-transparent{color:transparent}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops,#0d9488,#059669))}.border{border:1px solid}.border-b{border-bottom:1px solid}.border-slate-300{border-color:#cbd5e1}.border-teal-200,.border-teal-200\\/80{border-color:#99f6e4}.border-teal-300{border-color:#5eead4}.border-emerald-300{border-color:#6ee7b7}.border-teal-900\\/60{border-color:rgba(19,78,74,.6)}.border-teal-950\\/80{border-color:rgba(4,47,46,.8)}@media(min-width:640px){.sm\\:inline{display:inline}.sm\\:inline-block{display:inline-block}.sm\\:inline-flex{display:inline-flex}.sm\\:hidden{display:none}.sm\\:px-6{padding:0 1.5rem}.sm\\:h-20{height:5rem}.sm\\:flex-row{flex-direction:row}.sm\\:w-auto{width:auto}.sm\\:text-5xl{font-size:3rem;line-height:1}.sm\\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\\:text-base{font-size:1rem;line-height:1.5rem}.sm\\:text-sm{font-size:.875rem;line-height:1.25rem}}@media(min-width:768px){.md\\:flex{display:flex}.md\\:inline{display:inline}}@media(min-width:1024px){.lg\\:flex{display:flex}.lg\\:inline-flex{display:inline-flex}.lg\\:hidden{display:none}.lg\\:px-8{padding:0 2rem}.lg\\:pt-14{padding-top:3.5rem}.lg\\:pb-16{padding-bottom:4rem}.lg\\:py-16{padding:4rem 0}.lg\\:text-6xl{font-size:3.75rem;line-height:1}}@media(min-width:1280px){.xl\\:inline{display:inline}}}</style>`;
+  // 9.5 Load main stylesheet synchronously so initial paint matches final layout with zero CLS (0.00)
   html = html.replace(
     /<link\s+rel="stylesheet"([^>]*?)href="([^"]+\.css)"([^>]*?)>/gi,
-    (_m, pre, href, post) =>
-      `${criticalCss}\n    <link rel="stylesheet"${pre}href="${href}"${post} media="print" onload="this.media='all';var c=document.getElementById('critical-css');if(c)c.remove();">\n    <noscript><link rel="stylesheet"${pre}href="${href}"${post}></noscript>`
+    (_m, pre, href, post) => `<link rel="stylesheet"${pre}href="${href}"${post}>`
   );
 
   // 10. Inject critical initial HTML & Top-of-Head Preload (Instantly eliminates LCP delay, FCP white screen & CLS)

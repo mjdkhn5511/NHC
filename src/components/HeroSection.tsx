@@ -18,7 +18,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConsultation }) 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-4xl mx-auto">
           {/* Top Pill Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 border border-teal-200/80 text-teal-900 text-xs sm:text-sm font-bold tracking-wide shadow-sm mb-6 animate-in fade-in slide-in-from-top-2 duration-300">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 min-h-[34px] rounded-full bg-teal-50 border border-teal-200/80 text-teal-900 text-xs sm:text-sm font-bold tracking-wide shadow-sm mb-6">
             <span className="w-5 h-5 rounded-full bg-teal-700 text-white flex items-center justify-center text-[10px]">
               <Sparkles className="w-3 h-3" />
             </span>
@@ -43,7 +43,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConsultation }) 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <button
               onClick={onOpenConsultation}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-700/25 hover:shadow-teal-700/40 transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer"
+              className="w-full sm:w-auto min-h-[54px] inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-700/25 hover:shadow-teal-700/40 transition-colors duration-200 cursor-pointer"
             >
               <span>{t("hero.ctaConsultation", "Get Free Consultation")}</span>
               <ArrowRight className={`w-5 h-5 ${isRTL ? "rotate-180" : ""}`} />
@@ -51,7 +51,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConsultation }) 
 
             <Link
               to={localizeUrl("/treatments")}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white hover:bg-slate-50 border border-slate-300 hover:border-teal-600 text-slate-800 font-bold text-sm sm:text-base transition-all duration-200 shadow-sm"
+              className="w-full sm:w-auto min-h-[54px] inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white hover:bg-slate-50 border border-slate-300 hover:border-teal-600 text-slate-800 font-bold text-sm sm:text-base transition-colors duration-200 shadow-sm"
             >
               <span>{t("hero.ctaExplore", "Explore Treatments")}</span>
             </Link>
@@ -59,18 +59,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConsultation }) 
 
           {/* High-Impact Free Medical Visa Trust Badges */}
           <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs sm:text-sm">
-            <span className="inline-flex items-center gap-1.5 text-teal-900 bg-teal-50 px-3.5 py-1.5 rounded-full border border-teal-300 font-bold shadow-xs">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="inline-flex items-center gap-1.5 min-h-[34px] text-teal-900 bg-teal-50 px-3.5 py-1.5 rounded-full border border-teal-300 font-bold shadow-xs">
+              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
               <span>Serving International Patients Worldwide</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 text-emerald-900 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-300 font-bold shadow-xs">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="inline-flex items-center gap-1.5 min-h-[34px] text-emerald-900 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-300 font-bold shadow-xs">
+              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
               {t("hero.badgeVisa", "100% Free Medical Visa for India Assistance")}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-teal-900 bg-teal-50 px-3 py-1.5 rounded-full border border-teal-200 font-bold shadow-xs">
+            <span className="inline-flex items-center gap-1.5 min-h-[34px] text-teal-900 bg-teal-50 px-3 py-1.5 rounded-full border border-teal-200 font-bold shadow-xs">
               <span>{t("hero.badgeVil", "⚡ Fast 24–48h Hospital Invitation Letter (VIL)")}</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 text-slate-800 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-300 font-bold shadow-xs">
+            <span className="inline-flex items-center gap-1.5 min-h-[34px] text-slate-800 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-300 font-bold shadow-xs">
               <span>{t("hero.badgeZeroFee", "🛡️ Zero Service Fee")}</span>
             </span>
           </div>
