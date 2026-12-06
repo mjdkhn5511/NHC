@@ -3085,6 +3085,37 @@ function renderHtml(templateHtml: string, meta: PageMetadata): string {
     html = html.replace(/<div id="root"[^>]*><\/div>/, `<div id="root">${getCriticalPageHeaderHtml(l, bLabel, bBadge, bTitle, bDesc, extraTerms)}</div>`);
   }
 
+  // 11. Optimize <head> resource priority:
+  // - Strip any eager <link rel="modulepreload"> tags
+  // - Put Preflight margin reset (<style id="critical-css"> inside @layer base) + synchronous <link rel="stylesheet">
+  //   at the very top of <head> right after viewport, ABOVE all <script> tags
+  // - Place <script type="module"> at the bottom of <head> so 13KB CSS never queues behind JS chunks
+  html = html.replace(/<link\b[^>]*\brel="modulepreload"[^>]*>\s*/gi, '');
+  html = html.replace(/<style\b[^>]*\bid="critical-css"[^>]*>[\s\S]*?<\/style>\s*/gi, '');
+
+  const stylesheets: string[] = [];
+  html = html.replace(/<link\b[^>]*\brel="stylesheet"[^>]*>\s*/gi, (match) => {
+    stylesheets.push(match.trim());
+    return '';
+  });
+
+  const moduleScripts: string[] = [];
+  html = html.replace(/<script\b[^>]*\btype="module"[^>]*><\/script>\s*/gi, (match) => {
+    moduleScripts.push(match.trim());
+    return '';
+  });
+
+  const criticalCss = `<style id="critical-css">@layer base{*,::before,::after{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#1e293b;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.5}h1,h2,h3,h4,h5,h6,p,ul,ol{margin:0;padding:0}#root{min-height:100vh;display:flex;flex-direction:column}}</style>`;
+  const topCssBlock = [criticalCss, ...stylesheets].join('\n    ');
+  html = html.replace(
+    '<meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+    `<meta name="viewport" content="width=device-width, initial-scale=1.0" />\n    ${topCssBlock}`
+  );
+
+  if (moduleScripts.length > 0) {
+    html = html.replace('</head>', `    ${moduleScripts.join('\n    ')}\n  </head>`);
+  }
+
   return html;
 }
 

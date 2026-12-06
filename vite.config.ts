@@ -11,6 +11,7 @@ export default defineConfig({
     prerenderSSGPlugin(),
   ],
   build: {
+    modulePreload: false,
     rollupOptions: {
       output: {
         manualChunks(id) {
