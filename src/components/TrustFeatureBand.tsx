@@ -3,7 +3,7 @@ import { UserCheck, GitFork, ClipboardCheck, Globe2, Building2, Stethoscope, Lan
 import { useLanguage } from "../context/LanguageContext";
 
 export const TrustFeatureBand: React.FC = () => {
-  const { t, isRTL } = useLanguage();
+  const { t } = useLanguage();
 
   const fourBenefits = [
     {
@@ -63,7 +63,7 @@ export const TrustFeatureBand: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Heading */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-500/15 text-teal-300 border border-teal-500/30 mb-3">
             {t("trustBand.badge", "Trusted Patient Coordination")}
           </span>
@@ -76,29 +76,25 @@ export const TrustFeatureBand: React.FC = () => {
           </p>
         </div>
 
-        {/* Four Benefits Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Four Benefits Grid (Compact sizing matching bottom highlight cards) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {fourBenefits.map((item, index) => {
             const Icon = item.icon;
             return (
               <div
                 key={index}
-                className="bg-[#0c312b]/80 border border-teal-800/60 rounded-3xl p-6 hover:bg-[#103a33] hover:border-teal-500/50 transition-all duration-300 group flex flex-col justify-between"
+                className="bg-[#0c312b]/80 border border-teal-800/60 rounded-2xl p-4 sm:p-5 hover:bg-[#103a33] hover:border-teal-500/50 transition-all duration-300 group flex items-center gap-3.5"
               >
-                <div>
-                  <div className="w-12 h-12 rounded-2xl bg-teal-500/20 text-teal-300 border border-teal-500/30 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-teal-500 group-hover:text-[#08221E] transition-all duration-300">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-base font-bold text-white mb-2 group-hover:text-teal-300 transition-colors">
+                <div className="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-300 border border-teal-500/30 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-teal-500 group-hover:text-[#08221E] transition-all duration-300">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-xs sm:text-sm font-bold text-white leading-snug group-hover:text-teal-300 transition-colors">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-[11px] text-slate-300 leading-snug mt-0.5 line-clamp-2">
                     {item.desc}
                   </p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-teal-900/60 flex items-center gap-1.5 text-[11px] text-teal-400 font-semibold">
-                  <span>{t("trustBand.learnMore", "Learn more")}</span>
-                  <span className={isRTL ? "rotate-180" : ""}>→</span>
                 </div>
               </div>
             );
@@ -106,7 +102,7 @@ export const TrustFeatureBand: React.FC = () => {
         </div>
 
         {/* Compact Verified Service Highlights */}
-        <div className="mt-12 pt-10 border-t border-teal-900/70">
+        <div className="mt-6 pt-6 border-t border-teal-900/70">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {serviceHighlights.map((stat, i) => {
               const Icon = stat.icon;
