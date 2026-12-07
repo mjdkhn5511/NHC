@@ -359,7 +359,6 @@ export const DoctorDetails: React.FC<DoctorDetailsProps> = ({ onOpenConsultation
                 <QuickConsultationForm
                   relatedType="doctor"
                   pageContextName={doctor.name}
-                  formTitle={currentLang === "ar" ? `احصل على استشارة من ${doctor.name}` : currentLang === "fr" ? `Consulter le ${doctor.name}` : currentLang === "ru" ? `Консультация с врачом ${doctor.name}` : `Consult ${doctor.name}`}
                 />
 
                 <div className="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm space-y-2.5 text-xs text-slate-700">

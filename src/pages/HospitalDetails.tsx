@@ -344,7 +344,6 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
                 <QuickConsultationForm
                   relatedType="hospital"
                   pageContextName={hospital.name}
-                  formTitle={currentLang === "ar" ? `استشر الأطباء في ${getLocalizedHospitalName(hospital.name, currentLang)}` : currentLang === "fr" ? `Consulter à ${getLocalizedHospitalName(hospital.name, currentLang)}` : currentLang === "ru" ? `Лечение в клинике ${getLocalizedHospitalName(hospital.name, currentLang)}` : `Consult at ${hospital.name}`}
                 />
 
                 <div className="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm space-y-2.5 text-xs text-slate-700">

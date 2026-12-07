@@ -408,7 +408,6 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
                 <QuickConsultationForm
                   relatedType="treatment"
                   pageContextName={localizedTreatment.title}
-                  formTitle={t("treatmentDetails.getEstimateFor", "Get an Estimate for") + " " + localizedTreatment.title}
                 />
 
                 <div className="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm space-y-2.5 text-xs text-slate-700">

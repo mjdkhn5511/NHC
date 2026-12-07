@@ -445,8 +445,8 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
             </p>
           </div>
 
-          <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-teal-100">
-            <Suspense fallback={<div className="h-96 rounded-2xl bg-slate-50 animate-pulse" />}>
+          <div className="max-w-md mx-auto">
+            <Suspense fallback={<div className="h-[430px] rounded-3xl bg-[#ebf9f6] border border-[#bae8dc] animate-pulse" />}>
               <EnquiryForm />
             </Suspense>
           </div>

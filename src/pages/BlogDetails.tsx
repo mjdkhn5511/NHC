@@ -11,7 +11,7 @@ import { treatmentsData } from "../data/treatmentsData";
 import { getWhatsAppUrl } from "../config/siteConfig";
 import { useLanguage } from "../context/LanguageContext";
 import { getLocalizedBlog } from "../utils/localizedBlogData";
-import { submitPatientInquiry } from "../services/inquiryService";
+import { QuickConsultationForm } from "../components/QuickConsultationForm";
 
 interface BlogDetailsProps {
   onOpenConsultation: (preselectedTopic?: string) => void;
@@ -142,16 +142,6 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
   const { t, isRTL, currentLang, localizeUrl } = useLanguage();
   const [copied, setCopied] = useState(false);
 
-  // Quick Consultation Form State
-  const [quickForm, setQuickForm] = useState({
-    fullName: "",
-    email: "",
-    phone: "",
-    country: "",
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
   // Client-side permanent redirect for legacy slugs
   if (slug === "heart-surgery-india-cost-guide") {
     const target = currentLang === "en"
@@ -185,31 +175,6 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
       navigator.clipboard.writeText(window.location.href);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
-    }
-  };
-
-  const handleQuickSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!quickForm.fullName || !quickForm.email) return;
-
-    setIsSubmitting(true);
-    try {
-      await submitPatientInquiry({
-        fullName: quickForm.fullName,
-        email: quickForm.email,
-        callingCode: "",
-        phone: quickForm.phone || "",
-        country: quickForm.country || "International",
-        treatment: blog.category,
-        preferredCity: "Delhi NCR",
-        message: `Quick appointment form submission from blog: ${blog.h1Title}`,
-      });
-      setIsSubmitted(true);
-    } catch (err) {
-      console.error("Submission failed:", err);
-      setIsSubmitted(true);
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
@@ -365,89 +330,12 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
             {/* ================= LEFT SIDEBAR (STICKY ON DESKTOP) ================= */}
             <aside className="w-full max-w-full lg:w-80 lg:shrink-0 lg:sticky lg:top-24 space-y-6 order-2 lg:order-1 min-w-0">
               
-              {/* COMPACT APPOINTMENT / CONSULTATION FORM (Exact match to requested widget) */}
-              <div className="bg-[#f0f9f8] rounded-2xl p-5 border border-teal-200/90 shadow-md">
-                <div className="text-center mb-4">
-                  <h3 className="font-extrabold text-lg sm:text-xl text-[#0b5e54] tracking-tight">
-                    {t("blogDetails.quickFormTitle", "Book an Appointment Now")}
-                  </h3>
-                  <p className="font-bold text-xs sm:text-sm text-slate-800 mt-1">
-                    {t("blogDetails.quickFormSubtitle", "Consult Top Indian Specialists")}
-                  </p>
-                </div>
-
-                {isSubmitted ? (
-                  <div className="bg-white rounded-xl p-5 border border-emerald-300 text-center space-y-2">
-                    <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
-                    <h4 className="font-bold text-slate-900 text-sm">
-                      {t("blogDetails.formSuccessTitle", "Inquiry Received Successfully!")}
-                    </h4>
-                    <p className="text-xs text-slate-600 leading-relaxed">
-                      {t("blogDetails.formSuccessDesc", "Our senior international coordinator will contact you shortly via WhatsApp or Email.")}
-                    </p>
-                  </div>
-                ) : (
-                  <form onSubmit={handleQuickSubmit} className="space-y-3">
-                    <input
-                      id="blog-quick-fullname"
-                      type="text"
-                      name="fullName"
-                      autoComplete="name"
-                      required
-                      value={quickForm.fullName}
-                      onChange={(e) => setQuickForm({ ...quickForm, fullName: e.target.value })}
-                      placeholder={t("blogDetails.namePlaceholder", "Enter Full Name")}
-                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all"
-                    />
-                    
-                    <input
-                      id="blog-quick-phone"
-                      type="tel"
-                      name="phone"
-                      autoComplete="tel"
-                      value={quickForm.phone}
-                      onChange={(e) => setQuickForm({ ...quickForm, phone: e.target.value })}
-                      placeholder={t("blogDetails.phonePlaceholder", "Enter Phone Number")}
-                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all"
-                    />
-
-                    <input
-                      id="blog-quick-email"
-                      type="email"
-                      name="email"
-                      autoComplete="email"
-                      required
-                      value={quickForm.email}
-                      onChange={(e) => setQuickForm({ ...quickForm, email: e.target.value })}
-                      placeholder={t("blogDetails.emailPlaceholder", "Enter Email Address")}
-                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all"
-                    />
-
-                    <input
-                      id="blog-quick-country"
-                      type="text"
-                      name="country"
-                      autoComplete="country-name"
-                      value={quickForm.country}
-                      onChange={(e) => setQuickForm({ ...quickForm, country: e.target.value })}
-                      placeholder={t("blogDetails.countryPlaceholder", "Preferred Location / Country")}
-                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 transition-all"
-                    />
-
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full mt-1 py-3 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm shadow-md shadow-emerald-700/15 transition-all active:scale-[0.98] disabled:opacity-70 cursor-pointer"
-                    >
-                      {isSubmitting ? "..." : t("blogDetails.bookBtn", "Book Your Appointment")}
-                    </button>
-
-                    <div className="text-[11px] text-slate-600 text-center pt-1 font-medium">
-                      🔒 {t("blogDetails.formPrivacy", "100% Confidential • Free Doctor Opinion")}
-                    </div>
-                  </form>
-                )}
-              </div>
+              {/* COMPACT APPOINTMENT / CONSULTATION FORM */}
+              <QuickConsultationForm
+                relatedType="treatment"
+                pageContextName={blog.category}
+                customDefaultMessage={`Quick appointment form submission from blog: ${blog.h1Title}`}
+              />
 
               {/* TABLE OF CONTENTS CARD */}
               {blog.sections && blog.sections.length > 0 && (

@@ -164,23 +164,9 @@ export const Contact: React.FC = () => {
               </div>
             </div>
 
-            {/* Right 7 Cols: Full Enquiry Form */}
-            <div className="lg:col-span-7">
-              <div className="bg-white rounded-3xl p-6 sm:p-10 border border-teal-100 shadow-xl space-y-6">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
-                    {t("nav.emergencyBadge", "Online Consultation Desk")}
-                  </span>
-                  <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
-                    {t("form.title", "Submit Medical Enquiry & Reports")}
-                  </h2>
-                  <p className="text-xs sm:text-sm text-slate-700 mt-1">
-                    {t("form.subtitle", "Fill in your details and required treatment. We will gather verified opinions from Delhi NCR specialists without any upfront fee.")}
-                  </p>
-                </div>
-
-                <EnquiryForm />
-              </div>
+            {/* Right 7 Cols: Unified Appointment Form */}
+            <div className="lg:col-span-7 flex items-start justify-center">
+              <EnquiryForm className="w-full max-w-md" />
             </div>
           </div>
 
