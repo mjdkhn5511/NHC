@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.nadwahealthcare.com/sitemap.xml
+Agentmap: https://www.nadwahealthcare.com/.well-known/ard.json

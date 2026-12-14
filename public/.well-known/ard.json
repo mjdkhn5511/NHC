@@ -1,0 +1,33 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Nadwa Healthcare",
+    "url": "https://www.nadwahealthcare.com",
+    "description": "International medical tourism facilitator connecting global patients with JCI & NABH accredited hospitals and top specialist doctors in Delhi NCR, India."
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:nadwahealthcare.com:docs:llms-overview",
+      "displayName": "Nadwa Healthcare Clinical & Hospital Directory Guide",
+      "type": "text/markdown",
+      "url": "https://www.nadwahealthcare.com/llms.txt",
+      "description": "Structured overview of Nadwa Healthcare medical specialties, partner JCI/NABH hospitals in Delhi NCR, specialist doctors, and free Medical Visa Invitation Letter (VIL) services.",
+      "representativeQueries": [
+        "best accredited hospitals in Delhi NCR for international patients",
+        "free Indian medical visa invitation letter and cost estimate",
+        "top cardiac, oncology, transplant, and orthopedic doctors in India"
+      ]
+    },
+    {
+      "identifier": "urn:air:nadwahealthcare.com:catalog:sitemap",
+      "displayName": "Nadwa Healthcare Multilingual Page Index",
+      "type": "application/xml",
+      "url": "https://www.nadwahealthcare.com/sitemap.xml",
+      "description": "Complete XML index of all 308 localized pages across English, Arabic, French, and Russian covering treatments, hospitals, doctors, and patient guides.",
+      "representativeQueries": [
+        "find Arabic French Russian medical tourism guides for India",
+        "compare hospital profiles and specialist doctor pages in Delhi NCR"
+      ]
+    }
+  ]
+}
