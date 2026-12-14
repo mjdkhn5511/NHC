@@ -16,7 +16,12 @@ import { QuickConsultationForm } from "../components/QuickConsultationForm";
 import { getDoctorBySlug, doctorsData, type DoctorHighlight, type DoctorFAQ } from "../data/doctorsData";
 import { getWhatsAppUrl } from "../config/siteConfig";
 import { useLanguage } from "../context/LanguageContext";
-import { getLocalizedDoctor, getLocalizedHospitalName } from "../utils/localizedData";
+import {
+  getLocalizedDoctor,
+  getBilingualDoctorName,
+  getBilingualHospitalName,
+  getLocalizedDoctorSeoMeta
+} from "../utils/localizedData";
 import { buildPhysicianSchema } from "../utils/schemaHelpers";
 
 interface DoctorDetailsProps {
@@ -78,16 +83,17 @@ export const DoctorDetails: React.FC<DoctorDetailsProps> = ({ onOpenConsultation
   let seoTitle = doctorCustomTitles[doctor.slug] || defaultTitle;
   let seoDesc = `Book direct consultation with ${doctor.name} at ${hospShort}. Check OPD fees, surgery cost estimates, verified reviews & free medical opinion via Nadwa.`;
 
-  if (currentLang === "fr") {
-    seoTitle = `${doctor.name} : Rendez-vous et Tarifs | ${hospShort}`.slice(0, 56);
-    seoDesc = `Consultez le ${doctor.name} (${localizedDoctor.designation} à ${hospShort}). Obtenez un avis médical gratuit, estimation du coût et prise de rendez-vous rapide.`;
-  } else if (currentLang === "ar") {
-    seoTitle = `${doctor.name}: حجز موعد والرسوم | ${hospShort}`.slice(0, 56);
-    seoDesc = `احجز موعداً واستشارة مجانية مع ${doctor.name} (${localizedDoctor.designation} في ${hospShort}). تقييم التقارير الطبية وتكلفة العلاج بدون أي رسوم.`;
-  } else if (currentLang === "ru") {
-    seoTitle = `${doctor.name}: Запись на прием и цены | ${hospShort}`.slice(0, 56);
-    seoDesc = `Консультация с ${doctor.name} (${localizedDoctor.designation} в ${hospShort}). Бесплатное второе мнение и расчет стоимости лечения в Индии.`;
+  const localizedDoctorSeo = currentLang !== "en"
+    ? getLocalizedDoctorSeoMeta(doctor, currentLang, localizedDoctor.designation, localizedDoctor.specialty)
+    : null;
+
+  if (localizedDoctorSeo) {
+    seoTitle = localizedDoctorSeo.title;
+    seoDesc = localizedDoctorSeo.description;
   }
+
+  const displayDoctorHeading = getBilingualDoctorName(doctor.name, currentLang);
+  const displayHospitalHeading = getBilingualHospitalName(doctor.hospitalName, currentLang);
 
   const localizedCanonicalUrl = currentLang === "en"
     ? `https://www.nadwahealthcare.com/doctors/${doctor.slug}`
@@ -123,7 +129,7 @@ export const DoctorDetails: React.FC<DoctorDetailsProps> = ({ onOpenConsultation
           <Breadcrumb
             items={[
               { label: t("nav.doctors", "Doctors"), href: "/doctors" },
-              { label: doctor.name }
+              { label: displayDoctorHeading }
             ]}
           />
 
@@ -133,15 +139,20 @@ export const DoctorDetails: React.FC<DoctorDetailsProps> = ({ onOpenConsultation
                 {localizedDoctor.specialty}
               </span>
               <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight break-words">
-                {doctor.name}
+                {displayDoctorHeading}
               </h1>
               <p className="mt-2 text-xs sm:text-sm text-teal-300 font-medium">
                 {localizedDoctor.designation}
               </p>
               <p className="mt-1 text-xs text-slate-300 flex items-center gap-2">
                 <Building className="w-4 h-4 text-teal-400 shrink-0" />
-                <span>{getLocalizedHospitalName(doctor.hospitalName, currentLang)} ({localizedDoctor.city})</span>
+                <span>{displayHospitalHeading} ({localizedDoctor.city})</span>
               </p>
+              {localizedDoctorSeo && (
+                <p className="mt-3 text-xs sm:text-sm text-slate-200 leading-relaxed max-w-3xl">
+                  {localizedDoctorSeo.openingSummary}
+                </p>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -215,7 +226,7 @@ export const DoctorDetails: React.FC<DoctorDetailsProps> = ({ onOpenConsultation
                       to={localizeUrl(`/hospitals/${doctor.hospitalSlug}`)}
                       className="text-xs sm:text-sm font-semibold text-teal-700 hover:underline"
                     >
-                      {getLocalizedHospitalName(doctor.hospitalName, currentLang)} →
+                      {displayHospitalHeading} →
                     </Link>
                   </div>
                 </div>

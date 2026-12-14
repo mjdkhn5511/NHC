@@ -9,7 +9,19 @@ import { servicesJourneyData, scopeBreakdown } from '../data/servicesData.ts';
 import { patientStoriesData } from '../data/patientStoriesData.ts';
 import { faqsData } from '../data/faqsData.ts';
 import { HOME_SEO_OVERVIEW, TREATMENTS_SEO_OVERVIEW, SERVICES_SEO_GUIDE, HOSPITALS_SEO_GUIDE, DOCTORS_SEO_GUIDE, CONTACT_SEO_GUIDE, type SeoOverviewData } from '../data/seoContentData.ts';
-import { getLocalizedTreatment, getLocalizedDoctor, getLocalizedHospital, getLocalizedHospitalName, getLocalizedServiceStep, getLocalizedPatientStory, getLocalizedFAQ } from '../utils/localizedData.ts';
+import {
+  getLocalizedTreatment,
+  getLocalizedDoctor,
+  getLocalizedHospital,
+  getLocalizedHospitalName,
+  getLocalizedServiceStep,
+  getLocalizedPatientStory,
+  getLocalizedFAQ,
+  getBilingualDoctorName,
+  getBilingualHospitalName,
+  getLocalizedDoctorSeoMeta,
+  getLocalizedHospitalSeoMeta
+} from '../utils/localizedData.ts';
 import { getLocalizedBlog } from '../utils/localizedBlogData.ts';
 import { buildPhysicianSchema, getHospitalPostalMeta } from '../utils/schemaHelpers.ts';
 
@@ -2119,6 +2131,11 @@ function getCriticalDoctorDetailsHtml(doc: any, lang: 'en' | 'ar' | 'fr' | 'ru')
   const prefix = isAr ? '/ar' : isFr ? '/fr' : isRu ? '/ru' : '';
 
   const loc = getLocalizedDoctor(doc, lang);
+  const displayDoctorHeading = getBilingualDoctorName(doc.name, lang);
+  const displayHospitalHeading = getBilingualHospitalName(doc.hospitalName, lang);
+  const localizedDoctorSeo = lang !== 'en'
+    ? getLocalizedDoctorSeoMeta(doc, lang, loc.designation, loc.specialty)
+    : null;
   const deskTitle = isAr ? 'مكتب السياحة العلاجية' : isFr ? 'Bureau tourisme médical' : isRu ? 'Международный отдел' : 'Medical Tourism Desk';
   const emergencyText = isAr ? 'مكتب الطوارئ 24/7: <bdi dir="ltr">+91 96485 78320</bdi>' : isFr ? 'Urgences 24/7 : +91 96485 78320' : isRu ? 'Экстренно 24/7: +91 96485 78320' : 'Emergency 24/7: +91 96485 78320';
   const ctaConsult = isAr ? 'استشارة مجانية' : isFr ? 'Consultation' : isRu ? 'Консультация' : 'Get Free Consultation';
@@ -2165,7 +2182,7 @@ function getCriticalDoctorDetailsHtml(doc: any, lang: 'en' | 'ar' | 'fr' | 'ru')
                 <li><span class="text-slate-400">/</span></li>
                 <li><a href="${prefix}/doctors" class="text-slate-300 hover:text-teal-300 font-medium">${breadcrumbDoctors}</a></li>
                 <li><span class="text-slate-400">/</span></li>
-                <li><span class="font-semibold text-white" aria-current="page">${doc.name}</span></li>
+                <li><span class="font-semibold text-white" aria-current="page">${escapeHtml(displayDoctorHeading)}</span></li>
               </ol>
             </nav>
             <div class="mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -2174,15 +2191,16 @@ function getCriticalDoctorDetailsHtml(doc: any, lang: 'en' | 'ar' | 'fr' | 'ru')
                   ${loc.specialty}
                 </span>
                 <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-                  ${doc.name}
+                  ${escapeHtml(displayDoctorHeading)}
                 </h1>
                 <p class="mt-2 text-xs sm:text-sm text-teal-300 font-medium">
                   ${loc.designation}
                 </p>
                 <p class="mt-1 text-xs text-slate-300 flex items-center gap-2">
                   <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path></svg>
-                  <span>${doc.hospitalName} (${loc.city})</span>
+                  <span>${escapeHtml(displayHospitalHeading)} (${loc.city})</span>
                 </p>
+                ${localizedDoctorSeo ? `<p class="mt-3 text-xs sm:text-sm text-slate-200 leading-relaxed max-w-3xl">${escapeHtml(localizedDoctorSeo.openingSummary)}</p>` : ''}
               </div>
               <div class="flex flex-wrap items-center gap-3">
                 <a href="${prefix}/doctors" class="px-6 py-3 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-teal-600/25">
@@ -2209,13 +2227,13 @@ function getCriticalDoctorDetailsHtml(doc: any, lang: 'en' | 'ar' | 'fr' | 'ru')
                     class="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl object-cover object-top border-2 border-white shadow-md shrink-0 mx-auto sm:mx-0 aspect-square"
                   />
                   <div class="space-y-3 flex-1 text-center sm:text-left">
-                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">${doc.name}</h2>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-900">${escapeHtml(displayDoctorHeading)}</h2>
                     <p class="text-xs font-semibold text-teal-700">${loc.designation}</p>
                     <div class="text-xs text-slate-700">
                       <strong>${isAr ? 'المؤهلات:' : isFr ? 'Qualifications :' : isRu ? 'Квалификация:' : 'Qualifications:'}</strong> ${doc.qualifications}
                     </div>
                     <div class="text-xs text-slate-700">
-                      <strong>${isAr ? 'المستشفى:' : isFr ? 'Hôpital :' : isRu ? 'Клиника:' : 'Hospital:'}</strong> ${doc.hospitalName} (${loc.city})
+                      <strong>${isAr ? 'المستشفى:' : isFr ? 'Hôpital :' : isRu ? 'Клиника:' : 'Hospital:'}</strong> ${escapeHtml(displayHospitalHeading)} (${loc.city})
                     </div>
                   </div>
                 </div>
@@ -2321,7 +2339,10 @@ function getCriticalHospitalDetailsHtml(hosp: any, lang: 'en' | 'ar' | 'fr' | 'r
   const prefix = isAr ? '/ar' : isFr ? '/fr' : isRu ? '/ru' : '';
 
   const loc = getLocalizedHospital(hosp, lang);
-  const localizedName = getLocalizedHospitalName(hosp.name, lang);
+  const localizedName = getBilingualHospitalName(hosp.name, lang);
+  const localizedHospSeo = lang !== 'en'
+    ? getLocalizedHospitalSeoMeta(hosp, lang, loc.city, loc.bedCapacity)
+    : null;
   const deskTitle = isAr ? 'مكتب السياحة العلاجية' : isFr ? 'Bureau tourisme médical' : isRu ? 'Международный отдел' : 'Medical Tourism Desk';
   const emergencyText = isAr ? 'مكتب الطوارئ 24/7: <bdi dir="ltr">+91 96485 78320</bdi>' : isFr ? 'Urgences 24/7 : +91 96485 78320' : isRu ? 'Экстренно 24/7: +91 96485 78320' : 'Emergency 24/7: +91 96485 78320';
   const ctaConsult = isAr ? 'استشارة مجانية' : isFr ? 'Consultation' : isRu ? 'Консультация' : 'Get Free Consultation';
@@ -2391,6 +2412,7 @@ function getCriticalHospitalDetailsHtml(hosp: any, lang: 'en' | 'ar' | 'fr' | 'r
                   <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"></path></svg>
                   <span>${hosp.locationDetail}</span>
                 </p>
+                ${localizedHospSeo ? `<p class="mt-3 text-xs sm:text-sm text-slate-200 leading-relaxed max-w-3xl">${escapeHtml(localizedHospSeo.openingSummary)}</p>` : ''}
               </div>
               <div class="flex flex-wrap items-center gap-3">
                 <a href="${prefix}/hospitals" class="px-6 py-3 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-teal-600/25">
@@ -2880,6 +2902,9 @@ function renderHtml(templateHtml: string, meta: PageMetadata): string {
   const hreflangTags = [
     `<!-- Google Multilingual Hreflang Tags -->`,
     `<link rel="alternate" hreflang="en" href="${domain}${normalizedRoute || '/'}" />`,
+    `<link rel="alternate" hreflang="ar" href="${domain}/ar${normalizedRoute}" />`,
+    `<link rel="alternate" hreflang="fr" href="${domain}/fr${normalizedRoute}" />`,
+    `<link rel="alternate" hreflang="ru" href="${domain}/ru${normalizedRoute}" />`,
     `<link rel="alternate" hreflang="x-default" href="${domain}${normalizedRoute || '/'}" />`
   ].join('\n    ');
 
@@ -3664,11 +3689,11 @@ export function prerenderSSGPlugin(): Plugin {
 
         hospitalsData.forEach((hosp) => {
           const loc = getLocalizedHospital(hosp, lang);
-          const inIndiaTitle = lang === 'ar' ? `مستشفى ${hosp.name} في ${loc.city}` : lang === 'fr' ? `${hosp.name} à ${loc.city}` : `${hosp.name} в г. ${loc.city}`;
+          const hospSeo = getLocalizedHospitalSeoMeta(hosp, lang, loc.city, loc.bedCapacity);
           pages.push({
             route: `/${lang}/hospitals/${hosp.slug}`,
-            title: `${inIndiaTitle} | Nadwa`.slice(0, 58),
-            description: `${loc.shortDesc}`,
+            title: hospSeo.title,
+            description: hospSeo.description,
             canonicalUrl: `https://www.nadwahealthcare.com/${lang}/hospitals/${hosp.slug}`,
             ogImage: hosp.image,
             lang: lang,
@@ -3678,23 +3703,9 @@ export function prerenderSSGPlugin(): Plugin {
 
         doctorsData.forEach((doc) => {
           const loc = getLocalizedDoctor(doc, lang);
-          const hospShort = doc.hospitalName.split('–')[0].split(',')[0].trim();
-          const defaultDoctorTitle = `${doc.name}: Appointment, OPD Fees & ${hospShort}`.length <= 58
-            ? `${doc.name}: Appointment, OPD Fees & ${hospShort}`
-            : `${doc.name} Appointment & Fees | ${hospShort}`.slice(0, 58);
-          let title = doctorCustomTitles[doc.slug] || defaultDoctorTitle;
-          let description = `Book direct appointment with ${doc.name} at ${hospShort}. Check consultation OPD fees, surgery cost estimates, verified reviews & free medical opinion.`.slice(0, 158);
-
-          if (lang === 'fr') {
-            title = `${doc.name} : Rendez-vous et Tarifs | ${hospShort}`.slice(0, 56);
-            description = `Consultez le ${doc.name} (${loc.designation} à ${hospShort}). Obtenez un avis médical gratuit, estimation du coût et prise de rendez-vous rapide.`;
-          } else if (lang === 'ar') {
-            title = `${doc.name}: حجز موعد والرسوم | ${hospShort}`.slice(0, 56);
-            description = `احجز موعداً واستشارة مجانية مع ${doc.name} (${loc.designation} في ${hospShort}). تقييم التقارير الطبية وتكلفة العلاج بدون أي رسوم.`;
-          } else if (lang === 'ru') {
-            title = `${doc.name}: Запись на прием и цены | ${hospShort}`.slice(0, 56);
-            description = `Консультация с ${doc.name} (${loc.designation} в ${hospShort}). Бесплатное второе мнение и расчет стоимости лечения в Индии.`;
-          }
+          const docSeo = getLocalizedDoctorSeoMeta(doc, lang, loc.designation, loc.specialty);
+          const title = docSeo.title;
+          const description = docSeo.description;
 
           const localizedCanonical = `https://www.nadwahealthcare.com/${lang}/doctors/${doc.slug}`;
           const schema = buildPhysicianSchema({
@@ -3861,6 +3872,9 @@ export function prerenderSSGPlugin(): Plugin {
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
     <xhtml:link rel="alternate" hreflang="en" href="${domain}${norm || '/'}" />
+    <xhtml:link rel="alternate" hreflang="ar" href="${domain}/ar${norm}" />
+    <xhtml:link rel="alternate" hreflang="fr" href="${domain}/fr${norm}" />
+    <xhtml:link rel="alternate" hreflang="ru" href="${domain}/ru${norm}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${domain}${norm || '/'}" />
   </url>`;
       });

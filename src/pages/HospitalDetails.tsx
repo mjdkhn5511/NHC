@@ -18,7 +18,13 @@ import { getHospitalBySlug, hospitalsData } from "../data/hospitalsData";
 import { doctorsData } from "../data/doctorsData";
 import { getWhatsAppUrl } from "../config/siteConfig";
 import { useLanguage } from "../context/LanguageContext";
-import { getLocalizedHospital, getLocalizedHospitalName, getLocalizedDoctor } from "../utils/localizedData";
+import {
+  getLocalizedHospital,
+  getLocalizedHospitalName,
+  getLocalizedDoctor,
+  getBilingualHospitalName,
+  getLocalizedHospitalSeoMeta
+} from "../utils/localizedData";
 import { getHospitalPostalMeta } from "../utils/schemaHelpers";
 
 interface HospitalDetailsProps {
@@ -80,11 +86,14 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
     ? `https://www.nadwahealthcare.com/hospitals/${hospital.slug}`
     : `https://www.nadwahealthcare.com/${currentLang}/hospitals/${hospital.slug}`;
 
+  const localizedHospSeo = getLocalizedHospitalSeoMeta(hospital, currentLang, localizedHospital.city, localizedHospital.bedCapacity);
+  const displayHospitalHeading = getBilingualHospitalName(hospital.name, currentLang);
+
   return (
     <div className="bg-white min-h-screen w-full max-w-full min-w-0">
       <SEOHead
-        title={`${hospital.name} - ${localizedHospital.city} | Nadwa Healthcare`}
-        description={`${hospital.name} in ${hospital.locationDetail}. Accreditations: ${hospital.accreditation.join(", ")}. Bed capacity: ${localizedHospital.bedCapacity}.`}
+        title={localizedHospSeo.title}
+        description={localizedHospSeo.description}
         canonicalUrl={localizedCanonicalUrl}
         schemaData={hospitalSchema}
         ogImage={hospital.image.startsWith("http") ? hospital.image : `https://www.nadwahealthcare.com${hospital.image}`}
@@ -96,7 +105,7 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
           <Breadcrumb
             items={[
               { label: t("nav.hospitals", "Hospitals"), href: "/hospitals" },
-              { label: getLocalizedHospitalName(hospital.name, currentLang) }
+              { label: displayHospitalHeading }
             ]}
           />
 
@@ -111,12 +120,17 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
                 </span>
               </div>
               <h1 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight break-words">
-                {getLocalizedHospitalName(hospital.name, currentLang)}
+                {displayHospitalHeading}
               </h1>
               <p className="mt-2 text-xs sm:text-sm text-slate-300 flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-teal-400 shrink-0" />
                 <span>{hospital.locationDetail}</span>
               </p>
+              {currentLang !== "en" && (
+                <p className="mt-3 text-xs sm:text-sm text-slate-200 leading-relaxed max-w-3xl">
+                  {localizedHospSeo.openingSummary}
+                </p>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-3">

@@ -110,16 +110,11 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
 
       const hreflangConfigs = [
         { lang: 'en', href: `${domain}${normalizedPath || '/'}` },
+        { lang: 'ar', href: `${domain}/ar${normalizedPath}` },
+        { lang: 'fr', href: `${domain}/fr${normalizedPath}` },
+        { lang: 'ru', href: `${domain}/ru${normalizedPath}` },
         { lang: 'x-default', href: `${domain}${normalizedPath || '/'}` },
       ];
-
-      // Remove any non-live hreflang alternates (ar, fr, ru)
-      ['ar', 'fr', 'ru'].forEach((deprecatedLang) => {
-        const oldTag = document.querySelector(`link[rel="alternate"][hreflang="${deprecatedLang}"]`);
-        if (oldTag && oldTag.parentNode) {
-          oldTag.parentNode.removeChild(oldTag);
-        }
-      });
 
       hreflangConfigs.forEach(({ lang, href }) => {
         let hlTag = document.querySelector(`link[rel="alternate"][hreflang="${lang}"]`);

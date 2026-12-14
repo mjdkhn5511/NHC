@@ -137,13 +137,13 @@ export const HOSPITAL_NAME_TRANSLATIONS: Record<string, Record<string, string>> 
   },
   "Medanta – The Medicity": {
     ar: "مستشفى ميدانتا – ذا ميديستي",
-    fr: "Medanta – The Medicity",
-    ru: "Меданта – Зе Медисити",
+    fr: "Hôpital Medanta – The Medicity",
+    ru: "Клиника Меданта – Зе Медисити",
   },
   "Medanta - The Medicity": {
     ar: "مستشفى ميدانتا – ذا ميديستي",
-    fr: "Medanta – The Medicity",
-    ru: "Меданта – Зе Медисити",
+    fr: "Hôpital Medanta – The Medicity",
+    ru: "Клиника Меданта – Зе Медисити",
   },
   "Indraprastha Apollo Hospitals": {
     ar: "مستشفيات إندرابراستا أبولو",
@@ -201,6 +201,181 @@ export const HOSPITAL_NAME_TRANSLATIONS: Record<string, Record<string, string>> 
     ru: "Госпиталь Амрита, Фаридабад",
   },
 };
+
+const HOSPITAL_SHORT_TRANSLATIONS: Record<string, { en: string; ar: string; fr: string; ru: string }> = {
+  "Sanar International Hospitals": { en: "Sanar", ar: "مستشفى سانار", fr: "Hôpital Sanar", ru: "клиника Санар" },
+  "Sanar International Hospital": { en: "Sanar", ar: "مستشفى سانار", fr: "Hôpital Sanar", ru: "клиника Санар" },
+  "Medanta – The Medicity": { en: "Medanta", ar: "مستشفى ميدانتا", fr: "Hôpital Medanta", ru: "клиника Меданта" },
+  "Medanta - The Medicity": { en: "Medanta", ar: "مستشفى ميدانتا", fr: "Hôpital Medanta", ru: "клиника Меданта" },
+  "Indraprastha Apollo Hospitals": { en: "Apollo Delhi", ar: "مستشفى أبولو", fr: "Hôpital Apollo", ru: "клиника Аполло" },
+  "Fortis Memorial Research Institute (FMRI)": { en: "Fortis FMRI", ar: "مستشفى فورتيس", fr: "Hôpital Fortis FMRI", ru: "клиника Фортис" },
+  "Max Super Speciality Hospital, Saket": { en: "Max Saket", ar: "مستشفى ماكس", fr: "Hôpital Max Saket", ru: "клиника Макс" },
+  "Artemis Hospital": { en: "Artemis", ar: "مستشفى أرتيميس", fr: "Hôpital Artemis", ru: "клиника Артемис" },
+  "Manipal Hospital, Dwarka": { en: "Manipal Dwarka", ar: "مستشفى مانيبال", fr: "Hôpital Manipal", ru: "клиника Манипал" },
+  "Manipal Hospital Dwarka": { en: "Manipal Dwarka", ar: "مستشفى مانيبال", fr: "Hôpital Manipal", ru: "клиника Манипал" },
+  "Fortis Escorts Heart Institute (FEHI)": { en: "Fortis Escorts", ar: "معهد فورتيس", fr: "Fortis Escorts", ru: "Фортис Эскортс" },
+  "Fortis Escorts Heart Institute": { en: "Fortis Escorts", ar: "معهد فورتيس", fr: "Fortis Escorts", ru: "Фортис Эскортс" },
+  "Jaypee Hospital": { en: "Jaypee", ar: "مستشفى جايبي", fr: "Hôpital Jaypee", ru: "клиника Джейпи" },
+  "Amrita Hospital": { en: "Amrita", ar: "مستشفى أمريتا", fr: "Hôpital Amrita", ru: "госпиталь Амрита" },
+  "Amrita Hospital, Faridabad": { en: "Amrita", ar: "مستشفى أمريتا", fr: "Hôpital Amrita", ru: "госпиталь Амрита" },
+};
+
+export const DOCTOR_NAME_TRANSLATIONS: Record<string, { ar: string; fr: string; ru: string }> = {
+  "Dr. Naresh Trehan": { ar: "دكتور ناريش تريهان", fr: "Dr Naresh Trehan", ru: "Доктор Нареш Трехан" },
+  "Dr. Ashok Seth": { ar: "دكتور أشوك سيث", fr: "Dr Ashok Seth", ru: "Доктор Ашок Сет" },
+  "Dr. Arvinder Singh Soin": { ar: "دكتور أرفيندر سينغ سوين", fr: "Dr Arvinder Singh Soin", ru: "Доктор Арвиндер Сингх Соин" },
+  "Dr. Subhash Gupta": { ar: "دكتور سوبهاش غوبتا", fr: "Dr Subhash Gupta", ru: "Доктор Субхаш Гупта" },
+  "Dr. Ashok Rajgopal": { ar: "دكتور أشوك راجغوبال", fr: "Dr Ashok Rajgopal", ru: "Доктор Ашок Раджгопал" },
+  "Dr. Rana Patir": { ar: "دكتور رانا باتير", fr: "Dr Rana Patir", ru: "Доктор Рана Патир" },
+  "Dr. Vinod Raina": { ar: "دكتور فينود راينا", fr: "Dr Vinod Raina", ru: "Доктор Винод Райна" },
+  "Dr. Ashok Kumar Vaid": { ar: "دكتور أشوك فايد", fr: "Dr Ashok Kumar Vaid", ru: "Доктор Ашок Вайд" },
+  "Dr. Harit Chaturvedi": { ar: "دكتور هاريت شاتورفيدي", fr: "Dr Harit Chaturvedi", ru: "Доктор Харит Чатурведи" },
+  "Dr. Rajesh Kumar Ahlawat": { ar: "دكتور راجيش أهلاوات", fr: "Dr Rajesh Kumar Ahlawat", ru: "Доктор Раджеш Ахлават" },
+  "Dr. Anant Kumar": { ar: "دكتور أنانت كومار", fr: "Dr Anant Kumar", ru: "Доктор Анант Кумар" },
+  "Dr. Y. K. Mishra": { ar: "دكتور واي كيه ميشرا", fr: "Dr Y. K. Mishra", ru: "Доктор Й. К. Мишра" },
+  "Dr. Balram Airan": { ar: "دكتور بالرام أيران", fr: "Dr Balram Airan", ru: "Доктор Балрам Айран" },
+  "Dr. S. K. S. Marya": { ar: "دكتور إس كيه إس ماريا", fr: "Dr S. K. S. Marya", ru: "Доктор С. К. С. Марья" },
+  "Dr. Subhash Jangid": { ar: "دكتور سوبهاش جانغيد", fr: "Dr Subhash Jangid", ru: "Доктор Субхаш Джангид" },
+  "Dr. I. P. S. Oberoi": { ar: "دكتور آي بي إس أوبيروي", fr: "Dr I. P. S. Oberoi", ru: "Доктор И. П. С. Оберой" },
+  "Dr. Sandeep Vaishya": { ar: "دكتور سانديب فايشيا", fr: "Dr Sandeep Vaishya", ru: "Доктор Сандип Вайшья" },
+  "Dr. Aditya Gupta": { ar: "دكتور أديتيا غوبتا", fr: "Dr Aditya Gupta", ru: "Доктор Адитья Гупта" },
+  "Dr. Randhir Sud": { ar: "دكتور راندهير سود", fr: "Dr Randhir Sud", ru: "Доктор Рандхир Суд" },
+  "Dr. Sunil Choudhary": { ar: "دكتور سونيل تشودهاري", fr: "Dr Sunil Choudhary", ru: "Доктор Сунил Чоудхари" },
+  "Dr. Lokesh Kumar": { ar: "دكتور لوكيش كومار", fr: "Dr Lokesh Kumar", ru: "Доктор Локеш Кумар" },
+  "Dr. Abha Majumdar": { ar: "دكتورة أبها ماجومدار", fr: "Dre Abha Majumdar", ru: "Доктор Абха Маджумдар" },
+  "Dr. Kaberi Banerjee": { ar: "دكتورة كابيري بانيرجي", fr: "Dre Kaberi Banerjee", ru: "Доктор Кабери Банерджи" },
+  "Dr. Gaurav Kharya": { ar: "دكتور غوراف خاريا", fr: "Dr Gaurav Kharya", ru: "Доктор Гаурав Кхарья" },
+  "Dr. Dharma Choudhary": { ar: "دكتور دهارما تشودهاري", fr: "Dr Dharma Choudhary", ru: "Доктор Дхарма Чоудхари" },
+  "Dr. Dinesh Khullar": { ar: "دكتور دينيش خولار", fr: "Dr Dinesh Khullar", ru: "Доктор Динеш Кхуллар" },
+  "Dr. Sanjay Gogoi": { ar: "دكتور سانجاي غوغوي", fr: "Dr Sanjay Gogoi", ru: "Доктор Санджай Гогой" },
+};
+
+export function getShortHospitalPair(name: string, lang: string): { enShort: string; localShort: string } {
+  const normalized = name.replace(/[–—]/g, '-').trim();
+  const entry =
+    HOSPITAL_SHORT_TRANSLATIONS[name] ||
+    Object.entries(HOSPITAL_SHORT_TRANSLATIONS).find(([k]) => k.replace(/[–—]/g, '-').trim() === normalized)?.[1];
+  const fallbackEn = name.split('–')[0].split(',')[0].trim();
+  if (!entry) {
+    return { enShort: fallbackEn, localShort: getLocalizedHospitalName(name, lang) };
+  }
+  const localShort = lang === 'ar' ? entry.ar : lang === 'fr' ? entry.fr : lang === 'ru' ? entry.ru : entry.en;
+  return { enShort: entry.en, localShort };
+}
+
+export function getBilingualDoctorName(name: string, lang: string): string {
+  if (lang === 'en') return name;
+  const trans = DOCTOR_NAME_TRANSLATIONS[name];
+  if (!trans) return name;
+  if (lang === 'ar') return `${trans.ar} (${name})`;
+  if (lang === 'ru') return `${trans.ru} (${name})`;
+  return name;
+}
+
+export function getBilingualHospitalName(name: string, lang: string): string {
+  const local = getLocalizedHospitalName(name, lang);
+  if (lang === 'en' || local === name) return local;
+  if (lang === 'fr') return local;
+  return `${local} (${name})`;
+}
+
+export function getLocalizedDoctorSeoMeta(
+  doctor: DoctorItem,
+  lang: string,
+  localizedDesignation: string,
+  localizedSpecialty: string
+): { title: string; description: string; openingSummary: string } {
+  const { enShort, localShort } = getShortHospitalPair(doctor.hospitalName, lang);
+  const trans = DOCTOR_NAME_TRANSLATIONS[doctor.name];
+  const bilingualDoc = getBilingualDoctorName(doctor.name, lang);
+  const bilingualHosp = getBilingualHospitalName(doctor.hospitalName, lang);
+  const cityLocal = CITY_TRANSLATIONS[doctor.city]?.[lang] || doctor.city;
+
+  if (lang === 'ar') {
+    const arDoc = trans?.ar || doctor.name;
+    const fullTitleWithParen = `${arDoc} (${doctor.name}) – ${localShort} (${enShort})`;
+    const titleMid = `${arDoc} (${doctor.name}) – ${localShort}`;
+    const titleMin = `${arDoc} – ${localShort} (${enShort})`;
+    const title = fullTitleWithParen.length <= 60
+      ? fullTitleWithParen
+      : titleMid.length <= 60
+      ? titleMid
+      : titleMin.slice(0, 60).trim();
+    const description = `${arDoc} (${doctor.name}) – ${localShort} (${enShort})، ${cityLocal}. ${localizedDesignation} في ${localizedSpecialty}. احجز موعداً واستشارة مجانية وتقدير تكلفة العلاج بدون رسوم.`;
+    const openingSummary = `يُعد ${bilingualDoc} من أبرز استشاريي ${localizedSpecialty} في ${bilingualHosp} (${cityLocal})، بخبرة تتجاوز ${formatExperience(doctor.experienceYears, 'ar')} في تقديم الرعاية الجراحية المتقدمة للمرضى الدوليين.`;
+    return { title, description, openingSummary };
+  }
+
+  if (lang === 'ru') {
+    const ruDoc = trans?.ru || doctor.name;
+    const fullTitleWithParen = `${ruDoc} (${doctor.name}) – ${localShort} (${enShort})`;
+    const titleMid = `${ruDoc} (${doctor.name}) – ${localShort}`;
+    const titleMin = `${ruDoc} (${doctor.name}) – ${enShort}`;
+    const title = fullTitleWithParen.length <= 60
+      ? fullTitleWithParen
+      : titleMid.length <= 60
+      ? titleMid
+      : titleMin.slice(0, 60).trim();
+    const description = `${ruDoc} (${doctor.name}) – ${localShort} (${enShort}), ${cityLocal}. ${localizedDesignation} (${localizedSpecialty}). Запись на прием, второе мнение и расчет стоимости бесплатно.`;
+    const openingSummary = `${bilingualDoc} — ведущий специалист направления «${localizedSpecialty}» в ${bilingualHosp} (${cityLocal}), обладающий ${formatExperience(doctor.experienceYears, 'ru')} клинической практики и международным признанием.`;
+    return { title, description, openingSummary };
+  }
+
+  if (lang === 'fr') {
+    const titleFull = `${doctor.name} : Rendez-vous | ${localShort}`;
+    const title = titleFull.length <= 60 ? titleFull : `${doctor.name} | ${localShort}`.slice(0, 60).trim();
+    const description = `Consultez ${doctor.name} (${localizedDesignation}) à ${bilingualHosp}, ${cityLocal}. Avis médical gratuit en ligne, estimation des coûts et prise de rendez-vous rapide.`;
+    const openingSummary = `${doctor.name} est ${localizedDesignation} au sein de ${bilingualHosp} (${cityLocal}), spécialisé en ${localizedSpecialty} avec ${formatExperience(doctor.experienceYears, 'fr')} pour l'accueil des patients internationaux.`;
+    return { title, description, openingSummary };
+  }
+
+  return {
+    title: `${doctor.name}: Appointment, OPD Fees & ${enShort}`.slice(0, 60),
+    description: `Book direct appointment with ${doctor.name} at ${enShort}. Check consultation OPD fees, surgery cost estimates & free medical opinion.`,
+    openingSummary: `${doctor.name} is a senior specialist in ${doctor.specialty} at ${doctor.hospitalName} (${doctor.city}).`,
+  };
+}
+
+export function getLocalizedHospitalSeoMeta(
+  hospital: HospitalItem,
+  lang: string,
+  localizedCity: string,
+  localizedBedCapacity: string
+): { title: string; description: string; openingSummary: string } {
+  const { enShort, localShort } = getShortHospitalPair(hospital.name, lang);
+  const bilingualHosp = getBilingualHospitalName(hospital.name, lang);
+
+  if (lang === 'ar') {
+    const titleFull = `${localShort} (${enShort}) – ${localizedCity} | ندوة`;
+    const title = titleFull.length <= 60 ? titleFull : `${localShort} (${enShort}) | ندوة`.slice(0, 60).trim();
+    const description = `${bilingualHosp} في ${localizedCity}، الهند. اعتمادات ${hospital.accreditation.join(' و ')}. السعة: ${localizedBedCapacity}. حجز مواعيد وتنسيق مجاني للمرضى الدوليين.`;
+    const openingSummary = `يعتبر ${bilingualHosp} في ${localizedCity} من أعرق المستشفيات التخصصية المعتمدة (${hospital.accreditation.join('، ')}) لاستقبال المرضى العرب والدوليين مع قسم تنسيق طبي متكامل.`;
+    return { title, description, openingSummary };
+  }
+
+  if (lang === 'ru') {
+    const capLocalShort = localShort.charAt(0).toUpperCase() + localShort.slice(1);
+    const titleFull = `${capLocalShort} (${enShort}) – ${localizedCity} | Nadwa`;
+    const title = titleFull.length <= 60 ? titleFull : `${capLocalShort} (${enShort}) – Индия`.slice(0, 60).trim();
+    const description = `${bilingualHosp} в г. ${localizedCity}, Индия. Аккредитация ${hospital.accreditation.join(', ')}. Вместимость: ${localizedBedCapacity}. Бесплатная запись и визовая поддержка.`;
+    const openingSummary = `${bilingualHosp} в г. ${localizedCity} — аккредитованный многопрофильный медицинский центр (${hospital.accreditation.join(', ')}), предоставляющий полный цикл лечения и русскоязычное сопровождение.`;
+    return { title, description, openingSummary };
+  }
+
+  if (lang === 'fr') {
+    const titleFull = `${localShort} – ${localizedCity} | Nadwa`;
+    const title = titleFull.length <= 60 ? titleFull : `${localShort} – ${localizedCity}`.slice(0, 60).trim();
+    const description = `${bilingualHosp} à ${localizedCity}, Inde. Accréditations ${hospital.accreditation.join(', ')}. Capacité : ${localizedBedCapacity}. Prise en charge complète et visa médical gratuit.`;
+    const openingSummary = `${bilingualHosp} à ${localizedCity} est un centre hospitalier de référence accrédité (${hospital.accreditation.join(', ')}), dédié à l'accueil et aux soins des patients internationaux.`;
+    return { title, description, openingSummary };
+  }
+
+  return {
+    title: `${hospital.name} - ${hospital.city} | Nadwa Healthcare`.slice(0, 60),
+    description: `${hospital.name} in ${hospital.locationDetail}. Accreditations: ${hospital.accreditation.join(', ')}. Bed capacity: ${localizedBedCapacity}.`,
+    openingSummary: hospital.fullOverview || hospital.shortDesc,
+  };
+}
 
 export function getLocalizedHospitalName(name: string, lang: string): string {
   if (!name || lang === 'en') return name;
