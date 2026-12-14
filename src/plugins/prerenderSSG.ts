@@ -3114,7 +3114,7 @@ function renderHtml(templateHtml: string, meta: PageMetadata): string {
   // - Strip any eager <link rel="modulepreload"> tags
   // - Put Preflight margin reset (<style id="critical-css"> inside @layer base) + synchronous <link rel="stylesheet">
   //   at the very top of <head> right after viewport, ABOVE all <script> tags
-  // - Place <script type="module"> at the bottom of <head> so 13KB CSS never queues behind JS chunks
+  // - Place <script type="module"> right before </body> so CSS & hero HTML paint before JS fetches/executes
   html = html.replace(/<link\b[^>]*\brel="modulepreload"[^>]*>\s*/gi, '');
   html = html.replace(/<style\b[^>]*\bid="critical-css"[^>]*>[\s\S]*?<\/style>\s*/gi, '');
 
@@ -3138,7 +3138,7 @@ function renderHtml(templateHtml: string, meta: PageMetadata): string {
   );
 
   if (moduleScripts.length > 0) {
-    html = html.replace('</head>', `    ${moduleScripts.join('\n    ')}\n  </head>`);
+    html = html.replace('</body>', `    ${moduleScripts.join('\n    ')}\n  </body>`);
   }
 
   return html;
