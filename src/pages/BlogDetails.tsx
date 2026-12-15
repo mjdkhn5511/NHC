@@ -47,8 +47,16 @@ const KEYWORD_RULES: KeywordRule[] = [
   { pattern: /\b(Dr\.?\s+Subhash Gupta)\b/i, url: "/doctors/dr-subhash-gupta" },
   { pattern: /\b(Dr\.?\s+Rajesh(?: Kumar)? Ahlawat)\b/i, url: "/doctors/dr-rajesh-ahlawat" },
   { pattern: /\b(Dr\.?\s+Harit Chaturvedi)\b/i, url: "/doctors/dr-harit-chaturvedi" },
+  { pattern: /\b(Dr\.?\s+Gaurav Kharya)\b/i, url: "/doctors/dr-gaurav-kharya" },
+  { pattern: /\b(Dr\.?\s+Dharma Choudhary)\b/i, url: "/doctors/dr-dharma-choudhary" },
 
   // Clinical Guides & Comparison Hubs
+  { pattern: /\b(Bone Marrow Transplant Cost in India)\b/i, url: "/blog/bone-marrow-transplant-cost-india-autologous-allogeneic" },
+  { pattern: /\b(BMT Success Rate & Recovery Timeline)\b/i, url: "/blog/bone-marrow-transplant-success-rate-recovery-timeline-india" },
+  { pattern: /\b(HLA Matching & Donor Medical Visa Rules(?: in India)?)\b/i, url: "/blog/hla-matching-donor-medical-visa-rules-india-bmt" },
+  { pattern: /\b(What is Bone Marrow(?:\s+guide)?|ما هو نخاع العظم\؟|Что такое костный мозг)\b/i, url: "/blog/what-is-bone-marrow-types-diseases-care-guide" },
+  { pattern: /\b(Bone Marrow Transplant in India|زراعة نخاع العظم في الهند|Трансплантация костного мозга в Индии)\b/i, url: "/treatments/bone-marrow-transplant" },
+  { pattern: /\b(Indian Medical Visa guide|دليل التأشيرة الطبية للهند)\b/i, url: "/blog/indian-medical-visa-guide-documents-invitation-letter" },
   { pattern: /\b(liver transplant cost guide in India|liver transplant cost in India)\b/i, url: "/blog/liver-transplant-cost-in-india-complete-guide" },
   { pattern: /\b(accredited hospitals in Delhi NCR|accredited quaternary care hospitals)\b/i, url: "/hospitals" },
 
@@ -59,6 +67,7 @@ const KEYWORD_RULES: KeywordRule[] = [
 const TREATMENT_KEYWORD_MAP: Record<string, RegExp> = {
   "cardiology": /\b(Cardiology Treatment|Heart Surgery in India|Cardiac Surgery)\b/i,
   "cancer-treatment": /\b(Cancer Treatment in India|Advanced Oncology|Oncology Care)\b/i,
+  "bone-marrow-transplant": /\b(Bone Marrow Transplant in India|Bone Marrow Transplants?|Stem Cell Transplant)\b/i,
   "orthopedics": /\b(Orthopedics and Joint Replacement|Knee Replacement in India|Hip Replacement)\b/i,
   "neurosurgery": /\b(Neurosurgery in India|Brain Tumor Surgery|Endoscopic Spine Surgery)\b/i,
   "kidney-urology": /\b(Kidney Treatment in India|Renal Care|Urology Treatment)\b/i,
@@ -193,9 +202,10 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
   const treatmentKeywords = TREATMENT_KEYWORD_MAP[blog.treatmentId];
   const treatmentUrl = matchingTreatment ? `/treatments/${treatmentSlug}` : undefined;
 
-  const relatedBlogs = blogsData
-    .filter((b) => b.id !== rawBlog.id)
-    .slice(0, 3);
+  const relatedBlogs = [
+    ...blogsData.filter((b) => b.id !== rawBlog.id && b.treatmentId === rawBlog.treatmentId),
+    ...blogsData.filter((b) => b.id !== rawBlog.id && b.treatmentId !== rawBlog.treatmentId),
+  ].slice(0, 3);
 
   const canonicalUrl = currentLang === "en"
     ? `https://www.nadwahealthcare.com/blog/${rawBlog.slug}`
@@ -590,7 +600,68 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
                 ))}
               </div>
 
-              {/* FAQ Section */}
+                {/* Related BMT Guides & Direct WhatsApp CTA Box */}
+                {rawBlog.treatmentId === "bone-marrow-transplant" && (
+                  <div className="my-8 space-y-5">
+                    <div className="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                      <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-3">
+                        {currentLang === "ar"
+                          ? "أدلة زراعة نخاع العظم ذات الصلة"
+                          : currentLang === "fr"
+                          ? "Guides Connexes sur la Greffe de Moelle Osseuse"
+                          : currentLang === "ru"
+                          ? "Связанные руководства по трансплантации костного мозга"
+                          : "Related BMT Guides & Specialty Hub"}
+                      </h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                        <Link to={localizeUrl("/treatments/bone-marrow-transplant")} className="p-3 rounded-xl bg-white border border-slate-200 hover:border-teal-500 font-semibold text-teal-800 transition-colors">
+                          Bone Marrow Transplant (BMT) in India →
+                        </Link>
+                        {blogsData
+                          .filter((b) => b.id !== rawBlog.id && (b.treatmentId === "bone-marrow-transplant" || b.slug === "indian-medical-visa-guide-documents-invitation-letter"))
+                          .map((b) => (
+                            <Link key={b.id} to={localizeUrl(`/blog/${b.slug}`)} className="p-3 rounded-xl bg-white border border-slate-200 hover:border-teal-500 font-semibold text-slate-800 hover:text-teal-800 transition-colors">
+                              {getLocalizedBlog(b, currentLang).h1Title} →
+                            </Link>
+                          ))}
+                      </div>
+                    </div>
+
+                    <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-[#08221E] to-[#0f3f36] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-teal-800">
+                      <div>
+                        <h4 className="text-sm sm:text-base font-extrabold">
+                          {currentLang === "ar"
+                            ? "هل تحتاج لتقدير تكلفة زراعة النخاع أو خطاب التأشيرة الطبية؟"
+                            : currentLang === "fr"
+                            ? "Besoin d'un devis BMT ou d'une lettre de visa médical ?"
+                            : currentLang === "ru"
+                            ? "Нужна смета на ТКМ и приглашение для медицинской визы?"
+                            : "Need a Written BMT Cost Quote or Medical Visa Invitation Letter?"}
+                        </h4>
+                        <p className="text-xs text-slate-200 mt-1">
+                          {currentLang === "ar"
+                            ? "أرسل تقارير فحص الدم و HLA مباشرة عبر واتساب لتقييم مجاني خلال 24 ساعة."
+                            : currentLang === "fr"
+                            ? "Envoyez vos bilans et typage HLA sur WhatsApp pour un avis gratuit sous 24h."
+                            : currentLang === "ru"
+                            ? "Отправьте выписки и HLA-тест в WhatsApp — ответ врачей и виза VIL за 24–48 часов."
+                            : "Message our BMT coordination desk on WhatsApp for 24-hour specialist evaluation and free MED/MED-X Visa Letters."}
+                        </p>
+                      </div>
+                      <a
+                        href={whatsappInquiryUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shrink-0 shadow-md transition-colors"
+                      >
+                        <MessageCircle className="w-4 h-4" />
+                        <span>{t("blogDetails.whatsappReportsBtn", "WhatsApp Reports")}</span>
+                      </a>
+                    </div>
+                  </div>
+                )}
+
+                {/* FAQ Section */}
               {blog.faqs && blog.faqs.length > 0 && (
                 <div id="faqs-section" className="pt-8 border-t border-slate-200 scroll-mt-24">
                   <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mb-5 flex items-center gap-2">

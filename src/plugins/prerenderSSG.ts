@@ -2103,6 +2103,35 @@ function getCriticalTreatmentDetailsHtml(treat: any, lang: 'en' | 'ar' | 'fr' | 
                   </div>
                 </div>
 
+                ${(() => {
+                  const relatedGuides = treat.slug === 'bone-marrow-transplant'
+                    ? ['what-is-bone-marrow-types-diseases-care-guide', 'bone-marrow-transplant-cost-india-autologous-allogeneic', 'bone-marrow-transplant-success-rate-recovery-timeline-india', 'hla-matching-donor-medical-visa-rules-india-bmt', 'indian-medical-visa-guide-documents-invitation-letter']
+                        .map((s) => blogsData.find((b) => b.slug === s))
+                        .filter(Boolean)
+                    : blogsData.filter((b) => b.treatmentId === treat.slug || b.treatmentId === treat.id).slice(0, 4);
+                  if (!relatedGuides.length) return '';
+                  const sectionHeading = treat.slug === 'bone-marrow-transplant'
+                    ? (isAr ? 'أدلة زراعة نخاع العظم ذات الصلة' : isFr ? 'Guides Connexes sur la Greffe de Moelle' : isRu ? 'Полезные гайды по трансплантации костного мозга' : 'Related BMT Guides &amp; Resources')
+                    : (isAr ? 'أدلة علاجية ذات صلة' : isFr ? 'Guides Médicaux Connexes' : isRu ? 'Полезные руководства' : 'Related Treatment Guides');
+                  return `
+                  <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900">${sectionHeading}</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      ${relatedGuides.map((g: any) => {
+                        const lg = getLocalizedBlog(g, lang);
+                        return `<a href="${prefix}/blog/${g.slug}" class="p-4 rounded-xl bg-slate-50 border border-slate-200 block"><span class="text-[10px] font-bold uppercase text-teal-700 block mb-1">${escapeHtml(lg.badge)}</span><strong class="text-sm text-slate-900 block">${escapeHtml(lg.h1Title)}</strong></a>`;
+                      }).join('')}
+                    </div>
+                    <div class="p-5 rounded-2xl bg-[#08221E] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div>
+                        <h4 class="text-sm font-extrabold">${escapeHtml(isAr ? 'هل تحتاج إلى تقييم طبي مجاني أو خطاب تأشيرة طبية؟' : isFr ? 'Besoin d\'un avis médical gratuit ou d\'une lettre de visa ?' : isRu ? 'Нужна бесплатная оценка лечения или визовое приглашение?' : `Need a Free ${loc.title} Cost Estimate &amp; Visa Letter?`)}</h4>
+                        <p class="text-xs text-slate-200 mt-1">${escapeHtml(isAr ? 'أرسل تقاريرك الطبية عبر واتساب (+91 96485 78320) للرد خلال 24 ساعة.' : isFr ? 'Envoyez vos rapports médicaux sur WhatsApp (+91 96485 78320) sous 24h.' : isRu ? 'Отправьте выписки в WhatsApp (+91 96485 78320) — ответ за 24 часа.' : 'Send reports on WhatsApp (+91 96485 78320) for 24-hour specialist review & free Visa Invitation Letter.')}</p>
+                      </div>
+                      <a href="https://wa.me/919648578320" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs shrink-0">WhatsApp Desk</a>
+                    </div>
+                  </div>`;
+                })()}
+
                 ${((loc.faqs || treat.faqs || []).length > 0) ? `
                 <div>
                   <h3 class="text-lg font-bold text-slate-900 mb-3">${isAr ? 'الأسئلة الشائعة' : isFr ? 'Questions Fréquentes' : isRu ? 'Частые вопросы' : `Frequently Asked Questions on ${escapeHtml(loc.title)}`}</h3>
@@ -2521,10 +2550,20 @@ function renderBlogTextWithInternalLinks(text: string, prefix: string): string {
   safe = safe.replace(/Dr\.?\s+Ashok Rajgopal/g, `<a href="${prefix}/doctors/dr-ashok-rajgopal" class="text-teal-700 font-semibold hover:underline">Dr. Ashok Rajgopal</a>`);
   safe = safe.replace(/Dr\.?\s+Naresh Trehan/g, `<a href="${prefix}/doctors/dr-naresh-trehan" class="text-teal-700 font-semibold hover:underline">Dr. Naresh Trehan</a>`);
   safe = safe.replace(/Dr\.?\s+Ashok Seth/g, `<a href="${prefix}/doctors/dr-ashok-seth" class="text-teal-700 font-semibold hover:underline">Dr. Ashok Seth</a>`);
+  safe = safe.replace(/Dr\.?\s+Gaurav Kharya/g, `<a href="${prefix}/doctors/dr-gaurav-kharya" class="text-teal-700 font-semibold hover:underline">Dr. Gaurav Kharya</a>`);
+  safe = safe.replace(/Dr\.?\s+Dharma Choudhary/g, `<a href="${prefix}/doctors/dr-dharma-choudhary" class="text-teal-700 font-semibold hover:underline">Dr. Dharma Choudhary</a>`);
+  safe = safe.replace(/Dr\.?\s+Vinod Raina/g, `<a href="${prefix}/doctors/dr-vinod-raina" class="text-teal-700 font-semibold hover:underline">Dr. Vinod Raina</a>`);
   safe = safe.replace(/Medanta – The Medicity/g, `<a href="${prefix}/hospitals/medanta-the-medicity" class="text-teal-700 font-semibold hover:underline">Medanta – The Medicity</a>`);
-  safe = safe.replace(/Indraprastha Apollo Hospital/g, `<a href="${prefix}/hospitals/indraprastha-apollo-hospitals" class="text-teal-700 font-semibold hover:underline">Indraprastha Apollo Hospital</a>`);
+  safe = safe.replace(/Indraprastha Apollo Hospitals?/g, (m) => `<a href="${prefix}/hospitals/indraprastha-apollo-hospitals" class="text-teal-700 font-semibold hover:underline">${m}</a>`);
   safe = safe.replace(/Manipal Hospital Dwarka/g, `<a href="${prefix}/hospitals/manipal-hospital-dwarka" class="text-teal-700 font-semibold hover:underline">Manipal Hospital Dwarka</a>`);
   safe = safe.replace(/Fortis Memorial Research Institute/g, `<a href="${prefix}/hospitals/fortis-memorial-research-institute" class="text-teal-700 font-semibold hover:underline">Fortis Memorial Research Institute</a>`);
+  safe = safe.replace(/Max Super Speciality Hospital/g, `<a href="${prefix}/hospitals/max-super-speciality-hospital-saket" class="text-teal-700 font-semibold hover:underline">Max Super Speciality Hospital</a>`);
+  safe = safe.replace(/Bone Marrow Transplant Cost in India/g, `<a href="${prefix}/blog/bone-marrow-transplant-cost-india-autologous-allogeneic" class="text-teal-700 font-semibold hover:underline">Bone Marrow Transplant Cost in India</a>`);
+  safe = safe.replace(/BMT Success Rate &amp; Recovery Timeline/g, `<a href="${prefix}/blog/bone-marrow-transplant-success-rate-recovery-timeline-india" class="text-teal-700 font-semibold hover:underline">BMT Success Rate &amp; Recovery Timeline</a>`);
+  safe = safe.replace(/HLA Matching &amp; Donor Medical Visa Rules/g, `<a href="${prefix}/blog/hla-matching-donor-medical-visa-rules-india-bmt" class="text-teal-700 font-semibold hover:underline">HLA Matching &amp; Donor Medical Visa Rules</a>`);
+  safe = safe.replace(/What is Bone Marrow(?:\s+guide)?/g, (m) => `<a href="${prefix}/blog/what-is-bone-marrow-types-diseases-care-guide" class="text-teal-700 font-semibold hover:underline">${m}</a>`);
+  safe = safe.replace(/Bone Marrow Transplant in India/g, `<a href="${prefix}/treatments/bone-marrow-transplant" class="text-teal-700 font-semibold hover:underline">Bone Marrow Transplant in India</a>`);
+  safe = safe.replace(/Indian Medical Visa guide/g, `<a href="${prefix}/blog/indian-medical-visa-guide-documents-invitation-letter" class="text-teal-700 font-semibold hover:underline">Indian Medical Visa guide</a>`);
   return safe;
 }
 
@@ -2761,6 +2800,28 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
                 ` : ''}
               </section>
             `).join('')}
+
+            ${blog.treatmentId === 'bone-marrow-transplant' ? `
+              <section class="my-8 space-y-5 text-start">
+                <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200">
+                  <h3 class="text-base sm:text-lg font-bold text-slate-900 mb-3">${isAr ? 'أدلة زراعة نخاع العظم ذات الصلة' : isFr ? 'Guides Connexes sur la Greffe de Moelle Osseuse' : isRu ? 'Связанные руководства по трансплантации костного мозга' : 'Related BMT Guides &amp; Specialty Hub'}</h3>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                    <a href="${prefix}/treatments/bone-marrow-transplant" class="p-3 rounded-xl bg-white border border-slate-200 font-semibold text-teal-800 block">Bone Marrow Transplant (BMT) in India →</a>
+                    ${blogsData.filter((b: any) => b.id !== blog.id && (b.treatmentId === 'bone-marrow-transplant' || b.slug === 'indian-medical-visa-guide-documents-invitation-letter')).map((b: any) => {
+                      const lb = getLocalizedBlog(b, lang);
+                      return `<a href="${prefix}/blog/${b.slug}" class="p-3 rounded-xl bg-white border border-slate-200 font-semibold text-slate-800 block">${escapeHtml(lb.h1Title)} →</a>`;
+                    }).join('')}
+                  </div>
+                </div>
+                <div class="p-5 rounded-2xl bg-[#08221E] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <h4 class="text-sm sm:text-base font-extrabold">${escapeHtml(isAr ? 'هل تحتاج لتقدير تكلفة زراعة النخاع أو خطاب التأشيرة الطبية؟' : isFr ? 'Besoin d\'un devis BMT ou d\'une lettre de visa médical ?' : isRu ? 'Нужна смета на ТКМ и приглашение для медицинской визы?' : 'Need a Written BMT Cost Quote or Medical Visa Invitation Letter?')}</h4>
+                    <p class="text-xs text-slate-200 mt-1">${escapeHtml(isAr ? 'أرسل تقارير فحص الدم و HLA مباشرة عبر واتساب (+91 96485 78320) لتقييم مجاني خلال 24 ساعة.' : isFr ? 'Envoyez vos bilans et typage HLA sur WhatsApp (+91 96485 78320) sous 24h.' : isRu ? 'Отправьте выписки и HLA-тест в WhatsApp (+91 96485 78320) — ответ за 24 часа.' : 'Message our BMT coordination desk on WhatsApp (+91 96485 78320) for 24-hour review and free Visa Letters.')}</p>
+                  </div>
+                  <a href="https://wa.me/919648578320" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs shrink-0">WhatsApp Desk</a>
+                </div>
+              </section>
+            ` : ''}
 
             <!-- FAQs Section -->
             ${(loc.faqs || blog.faqs || []).length > 0 ? `
@@ -3650,23 +3711,49 @@ export function prerenderSSGPlugin(): Plugin {
         });
       });
 
-      // G. All 12 Treatments (Dynamic Treatment Guides)
+      // G. All Treatments (Dynamic Treatment Guides with MedicalProcedure + FAQPage schema)
+      const buildTreatmentSchema = (
+        treatUrl: string,
+        treatName: string,
+        treatDesc: string,
+        treatImage: string,
+        faqsList: Array<{ question: string; answer: string }>
+      ) => ({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'MedicalProcedure',
+            '@id': `${treatUrl}#procedure`,
+            'name': treatName,
+            'description': treatDesc,
+            'bodyLocation': treatName,
+            'url': treatUrl,
+            'image': treatImage.startsWith('http') ? treatImage : `https://www.nadwahealthcare.com${treatImage}`
+          },
+          ...(faqsList.length > 0 ? [{
+            '@type': 'FAQPage',
+            '@id': `${treatUrl}#faq`,
+            'mainEntity': faqsList.map((f) => ({
+              '@type': 'Question',
+              'name': f.question,
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': f.answer
+              }
+            }))
+          }] : [])
+        ]
+      });
+
       treatmentsData.forEach((treat) => {
+        const enTreatUrl = `https://www.nadwahealthcare.com/treatments/${treat.slug}`;
         pages.push({
           route: `/treatments/${treat.slug}`,
           title: `${treat.title} in India | Nadwa Healthcare`.slice(0, 58),
           description: `${treat.shortDesc} Compare accredited hospitals in Delhi NCR, top specialist surgeons, stay: ${treat.recommendedStay}, and get 100% free Medical Visa assistance.`,
-          canonicalUrl: `https://www.nadwahealthcare.com/treatments/${treat.slug}`,
+          canonicalUrl: enTreatUrl,
           ogImage: treat.image,
-          schema: {
-            '@context': 'https://schema.org',
-            '@type': 'MedicalProcedure',
-            'name': treat.title,
-            'description': treat.overview,
-            'bodyLocation': treat.title,
-            'url': `https://www.nadwahealthcare.com/treatments/${treat.slug}`,
-            'image': treat.image.startsWith('http') ? treat.image : `https://www.nadwahealthcare.com${treat.image}`
-          }
+          schema: buildTreatmentSchema(enTreatUrl, treat.title, treat.overview, treat.image, treat.faqs || [])
         });
       });
 
@@ -3676,12 +3763,14 @@ export function prerenderSSGPlugin(): Plugin {
         treatmentsData.forEach((treat) => {
           const loc = getLocalizedTreatment(treat, lang);
           const inIndiaSuffix = lang === 'ar' ? 'في الهند' : lang === 'fr' ? 'en Inde' : 'в Индии';
+          const locTreatUrl = `https://www.nadwahealthcare.com/${lang}/treatments/${treat.slug}`;
           pages.push({
             route: `/${lang}/treatments/${treat.slug}`,
             title: `${loc.title} ${inIndiaSuffix} | Nadwa`.slice(0, 58),
             description: `${loc.shortDesc}`,
-            canonicalUrl: `https://www.nadwahealthcare.com/${lang}/treatments/${treat.slug}`,
+            canonicalUrl: locTreatUrl,
             ogImage: treat.image,
+            schema: buildTreatmentSchema(locTreatUrl, loc.title, loc.overview || treat.overview, treat.image, loc.faqs || treat.faqs || []),
             lang: lang,
             dir: lang === 'ar' ? 'rtl' : 'ltr',
           });

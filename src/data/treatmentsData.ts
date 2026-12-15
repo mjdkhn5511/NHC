@@ -883,6 +883,81 @@ export const treatmentsData: TreatmentItem[] = [
         answer: "Yes. Sharing your OPG X-ray lets prosthodontists map implant count, bone density, and total USD pricing before travel."
       }
     ]
+  },
+  {
+    id: "bone-marrow-transplant",
+    slug: "bone-marrow-transplant",
+    title: "Bone Marrow Transplant (BMT)",
+    shortDesc: "Autologous, matched sibling allogeneic, and haploidentical stem cell transplants in HEPA-filtered isolation units across Delhi NCR.",
+    badge: "HEPA Isolation Units",
+    image: "/images/bone-marrow-guide.webp",
+    overview: "India's accredited Bone Marrow Transplant (BMT) and cellular therapy centers in Delhi NCR perform thousands of adult and pediatric stem cell transplants annually inside positive-pressure HEPA-filtered isolation suites, achieving international remission and engraftment rates at 80%–88% cost savings compared to the US and Europe.",
+    overviewParagraphs: [
+      "Led by internationally acclaimed transplant directors including Dr. Dharma Choudhary (Medanta – The Medicity) and Dr. Gaurav Kharya (Indraprastha Apollo Hospitals), dedicated BMT units at Medanta, Apollo Delhi, Fortis Memorial Research Institute (FMRI), Max Saket, and Sanar International Hospitals specialize in Autologous BMT, Matched Sibling Donor (MSD) Allogeneic BMT, Haploidentical (half-matched parent/child) transplants using post-transplant cyclophosphamide (PTCy), and Matched Unrelated Donor (MUD) protocols.",
+      "International patients from Iraq, Yemen, UAE, Oman, Uzbekistan, Kazakhstan, and Africa receive high-resolution HLA tissue typing, rapid 24-hour multi-hospital BMT board reviews, and complimentary Hospital Medical Visa Invitation Letters (VIL) for both the patient and related donor within 24–48 hours."
+    ],
+    costComparison: [
+      { procedure: "Autologous Bone Marrow Transplant (Package)", indiaCostUsd: "$15,000 – $18,000", usEuropeCostUsd: "$140,000 – $220,000", savings: "89%" },
+      { procedure: "Allogeneic Matched Sibling Donor (MSD) BMT", indiaCostUsd: "$22,000 – $30,000", usEuropeCostUsd: "$260,000 – $400,000", savings: "90%" },
+      { procedure: "Haploidentical (Half-Matched Family) BMT", indiaCostUsd: "$32,000 – $45,000", usEuropeCostUsd: "$340,000 – $520,000", savings: "90%" },
+      { procedure: "Matched Unrelated Donor (MUD) BMT", indiaCostUsd: "$35,000 – $48,000", usEuropeCostUsd: "$420,000 – $700,000", savings: "91%" },
+      { procedure: "High-Resolution HLA Typing & Pre-BMT Workup", indiaCostUsd: "$450 – $850", usEuropeCostUsd: "$4,000 – $7,000", savings: "88%" }
+    ],
+    conditionsTreated: [
+      "Acute Myeloid & Lymphoblastic Leukemia (AML, ALL)",
+      "Relapsed Hodgkin & Non-Hodgkin Lymphoma",
+      "Multiple Myeloma & Amyloidosis",
+      "Beta-Thalassemia Major & Sickle Cell Disease",
+      "Severe Aplastic Anemia & Myelodysplastic Syndrome (MDS)",
+      "Primary Immunodeficiency Syndromes (SCID) & Metabolic Disorders"
+    ],
+    treatmentOptions: [
+      "Autologous Peripheral Blood Stem Cell Transplant (PBSC)",
+      "Matched Sibling Donor (10/10 HLA) Allogeneic Transplant",
+      "Haploidentical (50% Half-Matched) Family BMT with PTCy",
+      "Matched Unrelated Donor (MUD) Stem Cell Transplant",
+      "Positive-Pressure HEPA-Filtered Isolation Nursing Suites",
+      "Post-Transplant Chimerism, CMV & GVHD Prophylaxis"
+    ],
+    treatmentPathway: [
+      { step: 1, title: "High-Resolution HLA Typing & Case Review", description: "Sharing CBC, bone marrow biopsy, flow cytometry, and family HLA typing reports for 24-hour specialist evaluation." },
+      { step: 2, title: "Medical & Donor Visa Invitation (VIL)", description: "Issuance of official Hospital VIL for patient and stem cell donor plus MED / MED-X embassy documentation." },
+      { step: 3, title: "Pre-BMT Conditioning & Stem Cell Harvest", description: "Cardiac/pulmonary clearance, Hickman central line insertion, conditioning chemotherapy, and apheresis collection." },
+      { step: 4, title: "HEPA Isolation & Stem Cell Infusion (Day 0)", description: "IV stem cell infusion inside sterile positive-pressure suite with daily blood counts until engraftment (14–28 days)." },
+      { step: 5, title: "Outpatient Recovery & Travel Clearance", description: "Weeks 5–8 monitoring near the hospital for chimerism, infection screening, and fit-to-fly certification." }
+    ],
+    whyIndia: [
+      "Over 5,000 successful pediatric and adult BMTs across Delhi NCR centers with global survival benchmarks",
+      "Pioneering Haploidentical BMT protocols allowing nearly every patient to use a half-matched parent, child, or sibling donor",
+      "Dedicated positive-pressure HEPA-filtered isolation wards with strict bacterial/fungal surveillance",
+      "Transparent all-inclusive USD BMT packages saving 80%–90% vs US, Europe, or GCC private care"
+    ],
+    recommendedStay: "6 to 8 Weeks in India (3–4 weeks inpatient isolation + 3–4 weeks outpatient follow-up)",
+    recoveryTimeline: "Neutrophil engraftment in 14–28 days; full immune reconstitution in 3–6 months",
+    hospitalIds: ["medanta-gurugram", "apollo-delhi", "fortis-fmri", "max-saket", "sanar-gurugram"],
+    doctorIds: ["dr-dharma-choudhary", "dr-gaurav-kharya", "dr-vinod-raina", "dr-ashok-vaid"],
+    faqs: [
+      {
+        question: "How much does a Bone Marrow Transplant cost in India in USD?",
+        answer: "An Autologous Bone Marrow Transplant typically costs $15,000–$18,000, a Matched Sibling Allogeneic BMT costs $22,000–$30,000, and a Haploidentical (half-matched family) BMT ranges from $32,000 to $45,000 in Delhi NCR including 30–45 days of HEPA-isolated hospital care."
+      },
+      {
+        question: "What if we do not have a 100% matched sibling donor?",
+        answer: "Delhi NCR centers specialize in Haploidentical (50% half-matched) Bone Marrow Transplants using a parent, child, or half-matched sibling with advanced PTCy protocols, achieving strong engraftment outcomes without waiting months for an international registry donor."
+      },
+      {
+        question: "How long do international BMT patients need to stay in Delhi NCR?",
+        answer: "Plan for 6 to 8 weeks total in Delhi NCR: roughly 1 week for pre-BMT evaluation and donor harvesting, 3 to 4 weeks inside the sterile HEPA-filtered isolation ward until engraftment, and 2 to 3 weeks in nearby outpatient housing for post-discharge blood monitoring."
+      },
+      {
+        question: "What visa does the patient and stem cell donor need to travel to India?",
+        answer: "The patient travels on an Indian Medical Visa (MED) and the related stem cell donor/caregiver travels on a Medical Attendant Visa (MED-X). Nadwa Healthcare arranges official Hospital Visa Invitation Letters (VIL) for both within 24–48 hours free of charge."
+      },
+      {
+        question: "What are the BMT success rates in India for thalassemia, aplastic anemia, and leukemia?",
+        answer: "At top JCI/NABH-accredited Delhi NCR centers, matched sibling BMT achieves 85%–92% cure rates for pediatric thalassemia major, 80%–90% for severe aplastic anemia, and 65%–82% long-term remission for acute leukemia treated in remission."
+      }
+    ]
   }
 ];
 

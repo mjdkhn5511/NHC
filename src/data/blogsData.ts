@@ -1638,7 +1638,7 @@ export const blogsData: BlogPost[] = [
     metaTitle: "What is Bone Marrow: Types, Diseases & Care | Nadwa",
     metaDescription: "Complete clinical guide to bone marrow: red vs yellow marrow, hematopoiesis, leukemia, aplastic anemia, BMT transplants, and hospital care in India.",
     category: "Oncology & Hematology",
-    treatmentId: "cancer-treatment",
+    treatmentId: "bone-marrow-transplant",
     badge: "Clinical Hematology Guide",
     readingTime: "9 min read",
     publishDate: "November 2026",
@@ -1812,7 +1812,14 @@ export const blogsData: BlogPost[] = [
           "Top hospitals in Delhi NCR—including Medanta – The Medicity, Indraprastha Apollo Hospital, Fortis Memorial Research Institute, and Max Super Speciality Hospital—have clean HEPA-filtered BMT isolation rooms. These rooms keep low-immunity patients safe from germs while new marrow grows.",
           "Senior transplant specialists such as Dr. Dharma Choudhary, Dr. Gaurav Kharya, and Dr. Vinod Raina review cases fast with zero wait lists.",
           "Nadwa Healthcare helps your family at zero fee. We share your reports with top BMT doctors in 24 hours, arrange free hospital Visa Invitation Letters (VIL) in 24–48 hours, greet you at Delhi Airport, and provide Arabic, French, and Russian translators."
-        ]
+        ],
+        bulletPoints: [
+          "Explore our complete Bone Marrow Transplant in India hub for hospital teams and clinical pathways.",
+          "Read our detailed Bone Marrow Transplant Cost in India guide comparing Autologous, Matched Sibling, and Haploidentical BMT.",
+          "Check our BMT Success Rate & Recovery Timeline guide covering the 6–8 week hospital and Delhi NCR stay.",
+          "Review HLA Matching & Donor Medical Visa Rules in India before flying with a sibling or parent donor."
+        ],
+        callout: "Need an urgent BMT evaluation or Medical Visa Invitation Letter? Send CBC, biopsy, or HLA reports on WhatsApp: +91 96485 78320 | Email: info@nadwahealthcare.com"
       }
     ],
     faqs: [
@@ -2031,6 +2038,402 @@ export const blogsData: BlogPost[] = [
       {
         question: "Does Nadwa Healthcare charge any service fee from patients?",
         answer: "No. Nadwa Healthcare provides medical opinion coordination, hospital cost comparisons, medical visa invitation letters, and airport transfers 100% free of charge to patients."
+      }
+    ]
+  },
+  // 15. Bone Marrow Transplant Cost in India: Autologous, Allogeneic & Haploidentical
+  {
+    id: "bone-marrow-transplant-cost-india-autologous-allogeneic",
+    slug: "bone-marrow-transplant-cost-india-autologous-allogeneic",
+    h1Title: "Bone Marrow Transplant Cost in India: Autologous, Allogeneic & Haploidentical Breakdown (2026)",
+    primaryKeyword: "bone marrow transplant cost in india",
+    secondaryKeywords: [
+      "autologous bmt cost india",
+      "allogeneic bone marrow transplant cost india",
+      "haploidentical bmt cost india",
+      "bmt cost in india for iraq yemen uae uzbekistan",
+      "stem cell transplant package delhi ncr"
+    ],
+    searchIntent: "High-Intent Commercial Cost & Treatment Comparison Guide — Families from Iraq, Yemen, UAE, and Uzbekistan comparing itemized USD package pricing for Autologous, Matched Sibling, and Haploidentical Bone Marrow Transplants in Delhi NCR.",
+    metaTitle: "BMT Cost in India: Autologous & Allogeneic USD Guide",
+    metaDescription: "Compare Bone Marrow Transplant cost in India: $15k-$18k Autologous, $22k-$30k Sibling Allogeneic, $32k-$45k Haplo BMT. Country guide for Iraq, Yemen, UAE & Uzbekistan.",
+    category: "Oncology & Hematology",
+    treatmentId: "bone-marrow-transplant",
+    badge: "2026 BMT Cost Breakdown",
+    readingTime: "8 min read",
+    publishDate: "December 2026",
+    author: "Nadwa Healthcare Clinical Coordination Desk",
+    coverImage: "/images/bone-marrow-guide.webp",
+    targetCountries: ["Iraq", "Yemen", "UAE", "Uzbekistan", "Oman", "Saudi Arabia", "Kenya", "Nigeria"],
+    summary: "A Bone Marrow Transplant (BMT) in Delhi NCR costs 80%–90% less than Western or private Gulf centers while delivering identical HEPA-filtered sterile isolation and survival outcomes. Explore transparent USD pricing for Autologous ($15,000–$18,000), Matched Sibling Allogeneic ($22,000–$30,000), and Haploidentical ($32,000–$45,000) transplants—plus itemized inclusions and country comparisons for patients traveling from Iraq, Yemen, UAE, and Uzbekistan.",
+    medicalTerms: [
+      {
+        term: "Autologous Bone Marrow Transplant",
+        simpleExplanation: "A transplant where the patient's own healthy stem cells are collected, frozen, and infused back after high-dose conditioning—commonly used for multiple myeloma and relapsed lymphoma."
+      },
+      {
+        term: "Matched Sibling Donor (MSD) Allogeneic BMT",
+        simpleExplanation: "A transplant using 10/10 HLA-matched stem cells from a full brother or sister, ideal for leukemia, severe aplastic anemia, and thalassemia major."
+      },
+      {
+        term: "Haploidentical (Half-Matched) BMT",
+        simpleExplanation: "An advanced allogeneic transplant using a 50% matched parent, child, or sibling donor with post-transplant cyclophosphamide (PTCy) to prevent rejection."
+      },
+      {
+        term: "HEPA-Filtered Positive-Pressure Suite",
+        simpleExplanation: "A sterile hospital isolation room where ultra-filtered air flows outward to keep bacteria, fungi, and viruses away from low-immunity patients."
+      }
+    ],
+    sections: [
+      {
+        h2: "Bone Marrow Transplant Cost in India by Transplant Type (USD)",
+        paragraphs: [
+          "Total pricing for Bone Marrow Transplant in India depends primarily on stem cell donor compatibility, pre-transplant disease status, conditioning intensity, and inpatient isolation duration. Across leading JCI- and NABH-accredited Delhi NCR institutions such as Medanta – The Medicity, Indraprastha Apollo Hospital, and Fortis Memorial Research Institute, international patients receive clear, written institutional package estimates before boarding their flight.",
+          "To understand basic marrow biology before selecting a transplant option, review our foundational What is Bone Marrow guide, or jump directly to our Bone Marrow Transplant in India specialty hub for hospital and specialist profiles."
+        ],
+        costTable: [
+          { procedure: "Autologous Bone Marrow Transplant (30 Days)", indiaCostUsd: "$15,000 – $18,000", westernCostUsd: "$140,000 – $220,000", savingsPercentage: "89%" },
+          { procedure: "Matched Sibling Donor (MSD) Allogeneic BMT (35–40 Days)", indiaCostUsd: "$22,000 – $30,000", westernCostUsd: "$260,000 – $400,000", savingsPercentage: "90%" },
+          { procedure: "Haploidentical (Half-Matched) Family BMT (40–45 Days)", indiaCostUsd: "$32,000 – $45,000", westernCostUsd: "$340,000 – $520,000", savingsPercentage: "90%" },
+          { procedure: "Matched Unrelated Donor (MUD) BMT (+ Donor Registry Procurement)", indiaCostUsd: "$38,000 – $52,000", westernCostUsd: "$420,000 – $700,000", savingsPercentage: "91%" },
+          { procedure: "Pre-BMT Evaluation, Bone Marrow Biopsy & High-Resolution HLA Typing", indiaCostUsd: "$450 – $850", westernCostUsd: "$4,000 – $7,000", savingsPercentage: "88%" }
+        ]
+      },
+      {
+        h2: "What Is Included in an Indian BMT Hospital Package?",
+        paragraphs: [
+          "Unlike fragmented hospital billing in many countries, Delhi NCR transplant quotes structure core clinical steps into a unified 30 to 45-day inpatient package so families can budget reliably:"
+        ],
+        bulletPoints: [
+          "Pre-BMT Evaluation & Cross-Matching: Cardiac ECHO, pulmonary function tests (PFT), viral serology, bone marrow aspiration/biopsy verification, and donor fitness screening.",
+          "Conditioning Chemotherapy & Mobilization: Conditioning drugs (Busulfan, Cyclophosphamide, Fludarabine, or Melphalan) plus G-CSF mobilization and stem cell apheresis collection.",
+          "HEPA-Filtered Isolation Room (30–45 Days): Positive-pressure single sterile room, specialized transplant nursing, daily blood counts, and irradiated neutropenic meals.",
+          "Transplant Infusion & Supportive Care: Hickman catheter placement, stem cell infusion, platelet/PRBC transfusions during aplasia, and core prophylactic antibiotics/antivirals.",
+          "Senior Team Consultations: Daily rounds by transplant leaders such as Dr. Dharma Choudhary and Dr. Gaurav Kharya alongside infectious disease specialists."
+        ],
+        callout: "Important Note on Package Exclusions: Pre-arrival outpatient hotels, extended ICU ventilation if severe sepsis occurs, prolonged IV antifungal therapy beyond package caps, or external donor registry search fees (for MUD transplants) are billed transparently based on actual clinical consumption."
+      },
+      {
+        h2: "Cost Comparison for Iraq, Yemen, UAE & Uzbekistan Patients",
+        paragraphs: [
+          "Patients traveling from the Middle East and Central Asia often compare Delhi NCR against private centers in Europe, Turkey, Jordan, or the Gulf. Even after including round-trip flights and 6 to 8 weeks of apartment accommodation near Gurugram or South Delhi hospitals, families save 65% to 88% overall."
+        ],
+        costTable: [
+          { procedure: "Iraq & Yemen Patients (vs. Referral to Europe / Private Jordan/Turkey)", indiaCostUsd: "$22,000 – $38,000", westernCostUsd: "$75,000 – $190,000", savingsPercentage: "70% – 80%" },
+          { procedure: "UAE Residents & Expats (Self-Pay vs. Local / European Private)", indiaCostUsd: "$22,000 – $40,000", westernCostUsd: "$95,000 – $250,000", savingsPercentage: "75% – 84%" },
+          { procedure: "Uzbekistan & CIS Patients (vs. Germany / Israel / Turkey)", indiaCostUsd: "$15,000 – $35,000", westernCostUsd: "$65,000 – $210,000", savingsPercentage: "72% – 83%" }
+        ],
+        h3List: [
+          {
+            h3: "Country-Specific Logistics via Nadwa Healthcare",
+            paragraphs: [
+              "• Iraq & Yemen Families: Zero-fee Arabic interpreters, halal hospital meals, and rapid embassy Visa Invitation Letters (VIL) for both patient and donor under Indian Medical Visa rules.",
+              "• UAE Patients: Direct 3.5-hour flights from Dubai/Abu Dhabi to New Delhi (DEL) with complimentary airport pickup and itemized English billing.",
+              "• Uzbekistan Patients: Direct Tashkent–Delhi flight convenience, Russian-speaking hospital coordinators, and affordable apartment options within 10 minutes of Medanta or Apollo."
+            ]
+          }
+        ]
+      },
+      {
+        h2: "Step-by-Step Planning & Next Guides",
+        paragraphs: [
+          "To prepare smoothly for a 6 to 8 week journey, review our BMT Success Rate & Recovery Timeline guide covering weekly milestones, and our HLA Matching & Donor Medical Visa Rules guide explaining parent/sibling matching and MED-X visa paperwork.",
+          "Always verify Embassy requirements early through our complete Indian Medical Visa guide before finalizing donor flights."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Why is Haploidentical BMT ($32,000–$45,000) costlier than Matched Sibling BMT ($22,000–$30,000)?",
+        answer: "Haploidentical (half-matched) transplants require extra donor-specific antibody testing, post-transplant cyclophosphamide (PTCy) or T-cell modulation protocols, stronger antiviral/CMV prophylaxis, and slightly longer 40–45 day isolation monitoring."
+      },
+      {
+        question: "Does the quoted BMT cost include both the donor and the patient?",
+        answer: "Core donor workup, apheresis stem cell collection, and hospital room/nursing for the 30–45 day transplant stay are normally bundled into the package estimate. Nadwa Healthcare provides a written line-by-line confirmation from the hospital before travel."
+      },
+      {
+        question: "How much should a family budget for living costs in Delhi NCR during BMT recovery?",
+        answer: "While the patient is inside the hospital isolation room (Weeks 2–5), the donor and caregiver can stay in a clean furnished apartment near the hospital for $35–$65 per day including kitchen access."
+      },
+      {
+        question: "Do patients from Iraq, Yemen, UAE, or Uzbekistan pay Nadwa Healthcare any service fee?",
+        answer: "No. Nadwa Healthcare charges zero service or markup fees. You pay all hospital charges directly to the hospital billing counter in USD or INR."
+      },
+      {
+        question: "Can I get a written cost estimate before testing family HLA compatibility in India?",
+        answer: "Yes. Share the patient's diagnosis, recent CBC, bone marrow biopsy report, and age via WhatsApp (+91 96485 78320) to receive doctor opinions and itemized Autologous vs Allogeneic quotes within 24–48 hours."
+      }
+    ]
+  },
+  // 16. BMT Success Rate & Recovery Timeline in India
+  {
+    id: "bone-marrow-transplant-success-rate-recovery-timeline-india",
+    slug: "bone-marrow-transplant-success-rate-recovery-timeline-india",
+    h1Title: "Bone Marrow Transplant Success Rate & Recovery Timeline in India (Week-by-Week Guide)",
+    primaryKeyword: "bone marrow transplant success rate in india",
+    secondaryKeywords: [
+      "bmt recovery timeline week by week",
+      "thalassemia bone marrow transplant success rate india",
+      "aplastic anemia bmt success rate",
+      "how long to stay in india for bone marrow transplant",
+      "hepa filtered bmt isolation room protocol"
+    ],
+    searchIntent: "Clinical Outcomes & Recovery Planning Guide — Families evaluating disease-wise BMT survival/cure rates and planning a 6–8 week inpatient and outpatient stay in Delhi NCR.",
+    metaTitle: "BMT Success Rate & Recovery Timeline in India (2026)",
+    metaDescription: "Explore Bone Marrow Transplant success rates in India by disease (Thalassemia, Aplastic Anemia, Leukemia, Myeloma), 6–8 week recovery timeline & HEPA infection rules.",
+    category: "Oncology & Hematology",
+    treatmentId: "bone-marrow-transplant",
+    badge: "Outcomes & Recovery Guide",
+    readingTime: "8 min read",
+    publishDate: "December 2026",
+    author: "Nadwa Healthcare Clinical Coordination Desk",
+    coverImage: "/images/bone-marrow-guide.webp",
+    targetCountries: ["Iraq", "Yemen", "UAE", "Uzbekistan", "Saudi Arabia", "Oman", "Kenya", "Nigeria"],
+    summary: "Families traveling abroad for stem cell therapy want realistic clinical numbers and an exact stay calendar. Discover disease-wise Bone Marrow Transplant success rates at Delhi NCR's top JCI/NABH centers—covering Thalassemia Major, Aplastic Anemia, Leukemia, and Multiple Myeloma—alongside a detailed week-by-week 6 to 8 week recovery timeline and sterile HEPA isolation protocols.",
+    medicalTerms: [
+      {
+        term: "Engraftment (Marrow Recovery)",
+        simpleExplanation: "The milestone—typically 14 to 28 days after stem cell infusion—when infused donor or autologous stem cells begin producing healthy neutrophils and platelets."
+      },
+      {
+        term: "Chimerism Testing",
+        simpleExplanation: "A post-transplant DNA blood test measuring what percentage of the patient's new blood cells come from the healthy donor."
+      },
+      {
+        term: "Neutropenic Phase",
+        simpleExplanation: "The 10–14 day window after conditioning chemotherapy when white blood cell counts drop close to zero and sterile HEPA isolation protects the patient."
+      },
+      {
+        term: "Graft-versus-Host Disease (GVHD)",
+        simpleExplanation: "An immune reaction where donor T-cells react against recipient skin, gut, or liver—closely prevented and managed with tacrolimus, methotrexate, or PTCy."
+      }
+    ],
+    sections: [
+      {
+        h2: "Disease-Wise Bone Marrow Transplant Success Rates in India",
+        paragraphs: [
+          "Clinical outcomes at top Delhi NCR centers—such as Medanta – The Medicity, Indraprastha Apollo Hospital, and Fortis Memorial Research Institute—match major European (EBMT) and US (CIBMTR) transplant registries. Success rates depend heavily on disease remission status before transplant, patient age, iron overload (in thalassemia), and donor HLA match.",
+          "For full package pricing across transplant categories, compare options in our Bone Marrow Transplant Cost in India guide or browse our main Bone Marrow Transplant in India specialty page."
+        ],
+        bulletPoints: [
+          "Beta-Thalassemia Major (Pediatric): 85%–92% transfusion-free cure rate with Matched Sibling Donor (MSD) and 75%–85% with Haploidentical family donors when treated early without severe liver fibrosis.",
+          "Severe Aplastic Anemia: 80%–90% long-term survival with upfront Matched Sibling BMT in patients under age 40, and 70%–80% with modern Haploidentical PTCy protocols.",
+          "Acute Myeloid & Lymphoblastic Leukemia (AML / ALL): 65%–82% disease-free survival when transplanted in first complete remission (CR1); lower (40%–55%) if transplanted with active/refractory disease.",
+          "Multiple Myeloma & Relapsed Lymphoma: 80%–90% deep remission / multi-year progression-free control following high-dose conditioning + Autologous stem cell rescue."
+        ],
+        callout: "Clinical Transparency Note: No ethical transplant physician guarantees 100% outcomes. Success improves dramatically when patients arrive in remission with minimal pre-transplant fungal or bacterial infections."
+      },
+      {
+        h2: "Week-by-Week Hospital & Delhi NCR Stay Timeline (6 to 8 Weeks)",
+        paragraphs: [
+          "International patients undergoing Allogeneic or Haploidentical BMT typically plan for a total 6 to 8 week stay in India (Autologous BMT patients often complete care in 4 to 5 weeks). Here is what happens each week:"
+        ],
+        h3List: [
+          {
+            h3: "Week 1: Pre-BMT Clinical Evaluation, Hickman Line & Donor Prep",
+            paragraphs: [
+              "Outpatient completion of cardiac ECHO, lung tests, infectious screening, final disease restaging, and high-resolution HLA verification. The donor receives 4–5 days of outpatient G-CSF injections to boost circulating stem cells, and the patient gets a tunneled Hickman catheter."
+            ]
+          },
+          {
+            h3: "Week 2: Conditioning Chemotherapy & Day 0 Stem Cell Infusion",
+            paragraphs: [
+              "Admission into the sterile HEPA isolation ward. Over 5–7 days, tailored conditioning chemotherapy (and total body irradiation if indicated) clears abnormal marrow. On Day 0, harvested stem cells are infused intravenously through the central line just like a blood transfusion."
+            ]
+          },
+          {
+            h3: "Weeks 3–4: Neutropenic Isolation & Blood Count Engraftment",
+            paragraphs: [
+              "Blood counts dip during the neutropenic window while doctors provide irradiated blood/platelet support, IV nutrition, and fever surveillance. Neutrophil engraftment (ANC > 500 for 3 consecutive days) usually occurs between Day +14 and Day +24, allowing step-down toward discharge."
+            ]
+          },
+          {
+            h3: "Weeks 5–8: Post-Discharge Delhi NCR Outpatient Follow-Up",
+            paragraphs: [
+              "After hospital discharge, the patient stays in a sanitized apartment within 15 minutes of the hospital for twice-weekly outpatient OPD visits with specialists like Dr. Dharma Choudhary or Dr. Gaurav Kharya. Doctors monitor chimerism (100% donor cell engraftment), tacrolimus/cyclosporine levels, CMV PCR blood tests, and skin/gut checkups before issuing fit-to-fly clearance."
+            ]
+          }
+        ]
+      },
+      {
+        h2: "Strict HEPA Isolation & Infection Control Protocols",
+        paragraphs: [
+          "Infection prevention during the first 100 days determines BMT safety more than any other factor. Accredited Delhi NCR transplant units enforce hospital-wide infection barriers:"
+        ],
+        bulletPoints: [
+          "Positive-Pressure HEPA Air Filtration: >12–20 air changes per hour filtering 99.97% of airborne Aspergillus fungal spores and dust particles.",
+          "Double-Door Airlock & Strict PPE: Nurses and single authorized visitors scrub hands, wear sterile gowns, masks, and shoe covers before entering.",
+          "Neutropenic Hygiene & Sterile Diet: Freshly pressure-cooked meals only (no raw salads, unpeeled fruits, or outside food during low WBC counts) plus daily antimicrobial mouthwashes.",
+          "Prophylactic Antimicrobial Shield: Scheduled antiviral (acyclovir), antifungal (posaconazole/voriconazole), and Pneumocystis prophylaxis continues through recovery."
+        ]
+      },
+      {
+        h2: "Preparing for Travel & Donor Visas",
+        paragraphs: [
+          "Before booking flights, check donor compatibility rules in our HLA Matching & Donor Medical Visa Rules guide, review baseline blood biology in What is Bone Marrow, and prepare embassy paperwork via our Indian Medical Visa guide."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "How many weeks must an international BMT patient stay in Delhi NCR before flying home?",
+        answer: "Allogeneic and Haploidentical BMT patients stay 6 to 8 weeks total (3–4 weeks inpatient isolation + 2–4 weeks local outpatient monitoring). Autologous BMT patients typically fly home after 4 to 5 weeks."
+      },
+      {
+        question: "Can a family member stay with the patient inside the HEPA isolation room?",
+        answer: "One primary screened caregiver wearing sterile protective gear is usually permitted during scheduled windows, or stays in the adjoining clean family waiting zone depending on pediatric vs adult ICU rules."
+      },
+      {
+        question: "When does platelet and white blood cell recovery happen after BMT?",
+        answer: "White blood cells (neutrophils) typically engraft between Days +14 and +24, followed by platelet recovery around Days +18 to +30 depending on stem cell source and conditioning."
+      },
+      {
+        question: "What follow-up care is needed after returning to Iraq, Yemen, UAE, or Uzbekistan?",
+        answer: "Patients continue scheduled oral immunosuppressants, weekly local CBC and liver/kidney tests, and remote video reviews with their Delhi NCR hematologist through Nadwa Healthcare."
+      },
+      {
+        question: "What if our Medical Visa expires during the 6–8 week recovery stay?",
+        answer: "Regular Indian Medical Visas (MED) allow 6 to 12 months validity, and e-Medical Visas (60 days) can be extended online via the Indian government's e-FRRO portal using a hospital stay letter arranged by Nadwa Healthcare."
+      }
+    ]
+  },
+  // 17. HLA Matching & Donor Medical Visa Rules in India for BMT
+  {
+    id: "hla-matching-donor-medical-visa-rules-india-bmt",
+    slug: "hla-matching-donor-medical-visa-rules-india-bmt",
+    h1Title: "HLA Matching & Donor Medical Visa Rules in India for Bone Marrow Transplant (2026)",
+    primaryKeyword: "hla matching donor medical visa india bmt",
+    secondaryKeywords: [
+      "hla typing test for bone marrow transplant india",
+      "sibling vs haploidentical donor bmt india",
+      "bmt donor medical attendant visa india med-x",
+      "medical visa invitation letter for bone marrow transplant",
+      "can parent be bone marrow donor in india"
+    ],
+    searchIntent: "Donor Compatibility & Legal/Visa Compliance Guide — International families clarifying sibling vs haploidentical HLA matching, donor fitness rules, and MED/MED-X visa travel to India.",
+    metaTitle: "HLA Matching & Donor Visa Rules for BMT in India (2026)",
+    metaDescription: "Learn sibling vs haploidentical HLA matching for BMT, donor screening rules in India, and Medical (MED) + Attendant (MED-X) visa requirements with free VIL.",
+    category: "Medical Tourism & Visas",
+    treatmentId: "bone-marrow-transplant",
+    badge: "HLA & Visa Rules 2026",
+    readingTime: "8 min read",
+    publishDate: "December 2026",
+    author: "Nadwa Healthcare Clinical Coordination Desk",
+    coverImage: "/images/bone-marrow-guide.webp",
+    targetCountries: ["Iraq", "Yemen", "UAE", "Uzbekistan", "Saudi Arabia", "Oman", "Nigeria", "Kenya"],
+    summary: "Unlike kidney or liver transplants, a Bone Marrow Transplant (BMT) requires genetic Human Leukocyte Antigen (HLA) tissue matching rather than matching blood groups alone—and stem cell donation does not require surgery. Learn how sibling (10/10) vs haploidentical (50% half-matched) HLA typing works, what donor documentation Indian hospitals require, and how patient and donor obtain Medical (MED) and Medical Attendant (MED-X) visas cleanly.",
+    medicalTerms: [
+      {
+        term: "HLA Typing (Human Leukocyte Antigen)",
+        simpleExplanation: "A specialized DNA blood or cheek-swab test checking immune protein markers (HLA-A, -B, -C, -DRB1, -DQB1) to measure tissue compatibility between patient and donor."
+      },
+      {
+        term: "10/10 Full Match vs. 5/10 Haploidentical Match",
+        simpleExplanation: "A 10/10 match shares all 10 major HLA markers (25% chance among full siblings). A haploidentical match shares at least half (5/10 or higher), always true for biological parents and children."
+      },
+      {
+        term: "Peripheral Blood Stem Cell (PBSC) Apheresis",
+        simpleExplanation: "Non-surgical stem cell collection using an outpatient machine connected to arm veins after 4–5 days of mobilization shots—the donor goes home the same day."
+      },
+      {
+        term: "MED & MED-X Visa Category",
+        simpleExplanation: "India's official Medical Visa (MED) for the patient and Medical Attendant Visa (MED-X) for up to two accompanying family members or stem cell donors."
+      }
+    ],
+    sections: [
+      {
+        h2: "Sibling vs. Haploidentical HLA Matching Process Explained",
+        paragraphs: [
+          "Before scheduling a Bone Marrow Transplant in India, hematologists perform high-resolution Next-Generation Sequencing (NGS) HLA typing on the patient and immediate biological relatives (siblings, parents, or children). Notably, blood group compatibility (ABO matching) is NOT mandatory for BMT—an O-positive sibling can safely donate stem cells to an A-negative patient.",
+          "Review our Bone Marrow Transplant Cost in India guide to see how donor match type affects total USD pricing, or learn core stem cell mechanisms in What is Bone Marrow."
+        ],
+        h3List: [
+          {
+            h3: "1. Matched Sibling Donor (MSD — 10/10 or 6/6 HLA Match)",
+            paragraphs: [
+              "Each full biological brother or sister sharing the same parents has a 25% probability of being a complete 10/10 HLA match. Matched sibling donors offer the lowest Graft-versus-Host Disease (GVHD) risk and fastest immune recovery."
+            ]
+          },
+          {
+            h3: "2. Haploidentical Family Donor (50% Half-Match)",
+            paragraphs: [
+              "Over 70% of patients lack a 10/10 matched sibling. Every biological mother, father, and child is automatically at least a 50% (5/10) match, and each sibling has a 50% chance of being a half-match. Top Delhi NCR teams including Dr. Dharma Choudhary at Medanta – The Medicity and Dr. Gaurav Kharya at Indraprastha Apollo Hospital routinely achieve strong outcomes with Haploidentical BMT using post-transplant cyclophosphamide (PTCy) and donor-specific antibody (DSA) screening."
+            ]
+          },
+          {
+            h3: "3. Matched Unrelated Donor (MUD — Global Registries)",
+            paragraphs: [
+              "If no suitable sibling or haploidentical donor is cleared (for instance, high maternal anti-donor antibodies), hospitals search verified international registries like DATRI and DKMS within 4–8 weeks."
+            ]
+          }
+        ]
+      },
+      {
+        h2: "Donor Fitness & Documentation Rules at Indian Hospitals",
+        paragraphs: [
+          "Peripheral blood stem cell (PBSC) donation is completely safe and regenerates within 2–3 weeks—meaning it does not fall under organ-removal restrictions of solid organ transplants. Still, accredited hospitals at Fortis Memorial Research Institute, Medanta, and Apollo enforce strict donor documentation and screening:"
+        ],
+        bulletPoints: [
+          "Medical Fitness Clearance: Donors (ideally aged 5 to 55 years, though pediatric sibling donors are evaluated safely) must pass viral panels (HIV, Hepatitis B/C, CMV, HTLV), CBC, liver/kidney function, ECG, and Donor-Specific Antibody (DSA) crossmatch.",
+          "Identity & Biological Relationship Proof: Valid passports for patient and donor plus family relationship proof (birth certificates or national family registry card translated into English for embassy and hospital records).",
+          "Voluntary Informed Consent: Signed donor consent in English or native Arabic/Russian/French language via certified hospital interpreters confirming voluntary, unpaid donation.",
+          "Pre-Arrival HLA Testing Option: You can either complete high-resolution HLA typing in your home country (shared via PDF with Nadwa Healthcare) or complete rapid 7-day NGS HLA typing upon arrival in Delhi NCR."
+        ]
+      },
+      {
+        h2: "Indian Medical (MED) & Donor Attendant (MED-X) Visa Rules",
+        paragraphs: [
+          "Both the patient and the family stem cell donor must enter India on proper medical categories—never on a standard Tourist Visa, which hospitals cannot legally admit for major transplant procedures. Detailed rules are covered in our full Indian Medical Visa guide."
+        ],
+        visaTable: [
+          {
+            category: "Medical Visa (MED) / e-Medical Visa",
+            bestFor: "Primary BMT Patient requiring 6–8 weeks inpatient + outpatient care",
+            validity: "60 days (e-Medical) or 6–12 months (Regular Sticker Visa)",
+            processingTime: "3–5 days (Online) / 5–10 days (Embassy)"
+          },
+          {
+            category: "Medical Attendant Visa (MED-X)",
+            bestFor: "Family Stem Cell Donor + 1 Caregiver (max 2 MED-X visas per patient)",
+            validity: "Co-terminus with the primary patient's Medical Visa",
+            processingTime: "Issued jointly with MED Visa"
+          },
+          {
+            category: "e-FRRO Online Medical Extension",
+            bestFor: "Extending stay beyond 60 days if engraftment monitoring takes 8+ weeks",
+            validity: "Up to 6–12 months extension based on hospital doctor certificate",
+            processingTime: "2–5 working days online (no embassy visit)"
+          }
+        ],
+        callout: "Free Hospital Visa Invitation Letter (VIL): Nadwa Healthcare issues official Hospital VILs listing BOTH the patient and the related stem cell donor (with passport numbers) within 24–48 hours at zero service fee."
+      },
+      {
+        h2: "Coordinate Your BMT Evaluation & Recovery Timeline",
+        paragraphs: [
+          "Once HLA typing confirms your sibling or parent match, check hospital recovery stages in our BMT Success Rate & Recovery Timeline guide and review all-inclusive packages on our Bone Marrow Transplant in India hub."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Does the stem cell donor need the same blood group as the patient for BMT?",
+        answer: "No. Unlike kidney or liver transplants, Bone Marrow Transplants match HLA genetic markers—not ABO blood groups. An ABO-mismatched sibling or parent can still donate safely."
+      },
+      {
+        question: "Can a father, mother, or child donate bone marrow for an international patient in India?",
+        answer: "Yes. Parents and biological children are 50% haploidentical matches and are eligible stem cell donors in India after viral screening and Donor-Specific Antibody (DSA) verification."
+      },
+      {
+        question: "What visa should the bone marrow donor apply for when traveling to India?",
+        answer: "A related family donor applies for an Indian Medical Attendant Visa (MED-X) or e-Medical Attendant Visa linked directly to the patient's Medical Visa (MED) via the hospital's official Visa Invitation Letter (VIL)."
+      },
+      {
+        question: "Can we get HLA typing done in India if high-resolution NGS is unavailable in Iraq or Yemen?",
+        answer: "Yes. Patients and potential family donors (parents/siblings) can arrive on MED and MED-X visas and complete high-resolution NGS HLA typing at Medanta, Apollo, or Fortis labs within 5–7 days."
+      },
+      {
+        question: "Does bone marrow donation weaken the donor or require open surgery?",
+        answer: "No. Over 85% of adult/adolescent donations use peripheral blood apheresis (like blood platelet donation) without surgery or general anesthesia, and stem cell counts normalize naturally within 2–3 weeks."
       }
     ]
   }

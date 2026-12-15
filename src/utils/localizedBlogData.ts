@@ -530,6 +530,93 @@ export const BLOG_LOCALIZATIONS: Record<string, Record<string, {
       readingTime: "8 мин чтения",
       summary: "Сравнение ведущих клиник Дели NCR с международной аккредитацией NABH и JCI: Medanta, Apollo, Fortis, Manipal Dwarka, Max. Бесплатная консультация и визовая поддержка."
     }
+  },
+  "bone-marrow-transplant-cost-india-autologous-allogeneic": {
+    ar: {
+      h1Title: "تكلفة زراعة نخاع العظم في الهند 2026: الذاتية، التناسلية ونصف المتطابقة",
+      metaTitle: "تكلفة زراعة نخاع العظم في الهند 2026 | ندوة",
+      metaDescription: "قارن تكلفة زراعة نخاع العظم في الهند: الذاتية ($15,000–$18,000)، المتطابقة ($22,000–$30,000)، ونصف المتطابقة ($32,000–$45,000) لمرضى العراق واليمن والإمارات وأوزبكستان.",
+      category: "أمراض الدم والأورام",
+      badge: "دليل تكلفة زراعة النخاع 2026",
+      readingTime: "8 دقائق قراءة",
+      summary: "دليل تفصيلي لتكلفة زراعة نخاع العظم في مستشفيات دلهي المعتمدة (ميدانتا، أبولو، فورتيس) للمرضى من العراق واليمن والإمارات وأوزبكستان: الذاتية، من شقيق متطابق، ونصف المتطابقة شاملة غرفة العزل HEPA لمدة 30-45 يوماً."
+    },
+    fr: {
+      h1Title: "Coût Greffe de Moelle Osseuse en Inde 2026 : Autologue & Allogénique",
+      metaTitle: "Coût Greffe Moelle Osseuse Inde (USD) | Nadwa",
+      metaDescription: "Comparez les tarifs de greffe de moelle osseuse en Inde : autogreffe (15k$-18k$), allogreffe fratrie (22k$-30k$), haplo-identique (32k$-45k$) tout compris.",
+      category: "Oncologie & Hématologie",
+      badge: "Guide Coûts BMT 2026",
+      readingTime: "8 min de lecture",
+      summary: "Comparatif complet des forfaits de greffe de moelle osseuse en Inde (Delhi NCR) en chambre stérile HEPA : autologue, allogénique et haplo-identique avec économies jusqu'à 90%."
+    },
+    ru: {
+      h1Title: "Стоимость трансплантации костного мозга в Индии 2026: цены в USD",
+      metaTitle: "Цена пересадки костного мозга в Индии 2026 | Nadwa",
+      metaDescription: "Цены на трансплантацию костного мозга в Индии: аутологичная ($15k-$18k), аллогенная от сиблинга ($22k-$30k), гаплоидентичная ($32k-$45k). Гид для пациентов из СНГ и Ирака.",
+      category: "Онкология и гематология",
+      badge: "Гид по ценам ТКМ 2026",
+      readingTime: "8 мин чтения",
+      summary: "Подробный разбор стоимости пересадки костного мозга в Дели NCR (Меданта, Аполло, Фортис) для пациентов из Узбекистана, Ирака, ОАЭ и Йемена: пакеты со стерильным боксом HEPA на 30–45 дней."
+    }
+  },
+  "bone-marrow-transplant-success-rate-recovery-timeline-india": {
+    ar: {
+      h1Title: "نسبة نجاح زراعة نخاع العظم والجدول الزمني للتعافي في الهند",
+      metaTitle: "نسب نجاح زراعة نخاع العظم والتعافي | ندوة",
+      metaDescription: "تعرف على نسب نجاح زراعة نخاع العظم للثلاسيميا واللوكيميا والأنيميا اللاتنسجية والجدول الأسبوعي للإقامة 6-8 أسابيع في دلهي وبروتوكولات العزل HEPA.",
+      category: "أمراض الدم والأورام",
+      badge: "النتائج الطبية والتعافي",
+      readingTime: "8 دقائق قراءة",
+      summary: "نسب النجاح الطبية لزراعة نخاع العظم في الهند حسب نوع المرض (الثلاسيميا، اللوكيميا، فقر الدم اللاتنسجي، المايلوما) والجدول الأسبوعي للإقامة لمدة 6-8 أسابيع في دلهي وبروتوكولات مكافحة العدوى."
+    },
+    fr: {
+      h1Title: "Taux de Succès et Calendrier de Rétablissement Greffe Moelle Inde",
+      metaTitle: "Taux de Succès Greffe Moelle & Récupération | Nadwa",
+      metaDescription: "Taux de réussite par maladie (thalassémie, aplasie, leucémie, myélome), calendrier semaine par semaine sur 6-8 semaines à Delhi NCR et chambres HEPA.",
+      category: "Oncologie & Hématologie",
+      badge: "Résultats & Rétablissement",
+      readingTime: "8 min de lecture",
+      summary: "Découvrez les taux de rémission par pathologie et le calendrier précis de séjour sur 6 à 8 semaines en Inde (isolement HEPA, prise de greffe et suivi ambulatoire)."
+    },
+    ru: {
+      h1Title: "Успешность и сроки восстановления после пересадки костного мозга в Индии",
+      metaTitle: "Успешность ТКМ и сроки реабилитации в Индии | Nadwa",
+      metaDescription: "Показатели выживаемости при талассемии, апластической анемии и лейкозе, понедельный план пребывания в Дели (6–8 недель) и стандарты стерильности HEPA.",
+      category: "Онкология и гематология",
+      badge: "Прогноз и реабилитация",
+      readingTime: "8 мин чтения",
+      summary: "Статистика приживаемости и ремиссии по диагнозам, подробный понедельный план пребывания в Дели NCR на 6–8 недель и протоколы защиты от инфекций в HEPA-боксах."
+    }
+  },
+  "hla-matching-donor-medical-visa-rules-india-bmt": {
+    ar: {
+      h1Title: "تطابق أنسجة HLA وقواعد التأشيرة الطبية للمتبرع لزراعة النخاع في الهند",
+      metaTitle: "فحص HLA وتأشيرة المتبرع لزراعة النخاع | ندوة",
+      metaDescription: "دليل فحص HLA بين الأشقاء وزراعة نصف التطابق، مستندات المتبرع في الهند، وإجراءات التأشيرة الطبية (MED) وتأشيرة المرافق (MED-X) مع خطاب الدعوة المجاني.",
+      category: "السياحة العلاجية والتأشيرات",
+      badge: "تطابق HLA والتأشيرة",
+      readingTime: "8 دقائق قراءة",
+      summary: "شرح فحص تطابق الأنسجة HLA للمتبرع الشقيق مقابل نصف المتطابق (الوالدين)، مستندات المتبرع المطلوبة في الهند، واستخراج التأشيرة الطبية (MED) وتأشيرة المتبرع المرافق (MED-X) مجاناً."
+    },
+    fr: {
+      h1Title: "Typage HLA et Règles Visa Médical Donneur pour Greffe BMT en Inde",
+      metaTitle: "Typage HLA et Visa Donneur BMT Inde | Nadwa",
+      metaDescription: "Procédure de typage HLA (fratrie vs haplo-identique), dossier donneur en Inde et démarches de visa médical MED / accompagnant MED-X avec lettre VIL gratuite.",
+      category: "Tourisme médical & Visas",
+      badge: "Règles HLA & Visa 2026",
+      readingTime: "8 min de lecture",
+      summary: "Tout savoir sur la compatibilité HLA (10/10 vs haplo-identique), les documents légaux du donneur en Inde et l'obtention du visa médical (MED) et accompagnant (MED-X)."
+    },
+    ru: {
+      h1Title: "HLA-типирование и правила медицинской визы донора для ТКМ в Индии",
+      metaTitle: "HLA-совместимость и виза донора ТКМ в Индию | Nadwa",
+      metaDescription: "Отличия родственного и гаплоидентичного HLA-подбора, документы донора в клиниках Индии и оформление виз MED и MED-X с бесплатным приглашением (VIL).",
+      category: "Медицинский туризм и визы",
+      badge: "HLA и визовые правила",
+      readingTime: "8 мин чтения",
+      summary: "Подробно о процедуре HLA-типирования (сиблинг vs гаплодонор), требованиях клиник Индии к донорам и совместном оформлении виз MED (пациент) и MED-X (донор)."
+    }
   }
 };
 

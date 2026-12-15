@@ -1973,6 +1973,425 @@ export const BLOG_CONTENT_TRANSLATIONS: Record<string, Record<string, BlogConten
         }
       ]
     }
+  },
+  // 15. BMT Cost Guide Translations
+  "bone-marrow-transplant-cost-india-autologous-allogeneic": {
+    ar: {
+      medicalTerms: [
+        {
+          term: "زراعة نخاع العظم الذاتية (Autologous BMT)",
+          simpleExplanation: "تستخدم الخلايا الجذعية السليمة الخاصة بالمريض بعد تجميدها وإعادة حقنها، وتُستخدم عادة لعلاج المايلوما المتعددة والليمفوما."
+        },
+        {
+          term: "زراعة من متبرع شقيق متطابق (MSD Allogeneic)",
+          simpleExplanation: "تستخدم خلايا جذعية متطابقة بنسبة 10/10 من أخ أو أخت، وهي الخيار الأمثل للوكيميا والثلاسيميا الكبرى وفقر الدم اللاتنسجي."
+        },
+        {
+          term: "زراعة نصف متطابقة (Haploidentical BMT)",
+          simpleExplanation: "زراعة متطورة تستخدم متبرعاً عائلياً متطابقاً بنسبة 50% (الأب، الأم، الابن أو الأخ) عند عدم وجود متطابق كامل."
+        }
+      ],
+      sections: [
+        {
+          h2: "أسعار زراعة نخاع العظم في الهند بالدولار الأمريكي (USD)",
+          paragraphs: [
+            "تعتمد التكلفة الإجمالية في مستشفيات دلهي الكبرى مثل مستشفى ميدانتا – ذا ميديستي ومستشفى إندرابراستا أبولو ومعهد فورتيس التذكاري للأبحاث (FMRI) على نوع التطابق، ومدة الإقامة في غرفة العزل المعقمة، وعمر المريض.",
+            "يمكنكم مراجعة الدليل الطبي الأساسي في مقال ما هو نخاع العظم؟ أو زيارة صفحة زراعة نخاع العظم في الهند لمقارنة المستشفيات والأطباء."
+          ],
+          costTable: [
+            { procedure: "زراعة نخاع العظم الذاتية (Autologous BMT)", indiaCostUsd: "$15,000 – $18,000", westernCostUsd: "$140,000 – $220,000", savingsPercentage: "89%" },
+            { procedure: "زراعة من شقيق متطابق (Matched Sibling Allogeneic)", indiaCostUsd: "$22,000 – $30,000", westernCostUsd: "$260,000 – $400,000", savingsPercentage: "90%" },
+            { procedure: "زراعة نصف متطابقة من العائلة (Haploidentical BMT)", indiaCostUsd: "$32,000 – $45,000", westernCostUsd: "$340,000 – $520,000", savingsPercentage: "90%" },
+            { procedure: "فحوصات ما قبل الزراعة وتطابق الأنسجة HLA", indiaCostUsd: "$450 – $850", westernCostUsd: "$4,000 – $7,000", savingsPercentage: "88%" }
+          ]
+        },
+        {
+          h2: "ماذا تشمل باقة زراعة النخاع في الهند (30–45 يوماً)؟",
+          paragraphs: [
+            "تشمل الباقة المؤسسية الشاملة جميع المراحل الطبية الرئيسية من التقييم وحتى الخروج الآمن من العزل:"
+          ],
+          bulletPoints: [
+            "تقييم ما قبل الزراعة: فحص القلب والرئتين والفيروسات وتحاليل خزعة النخاع وفحص لياقة المتبرع.",
+            "العلاج الكيماوي التمهيدي: أدوية تهيئة النخاع وتنشيط وفصل الخلايا الجذعية للمتبرع أو المريض.",
+            "غرفة العزل HEPA لمدة 30–45 يوماً: جناح عزل معقم بضغط هواء إيجابي ورعاية تمريضية متخصصة وتغذية معقمة.",
+            "متابعة كبار الاستشاريين: إشراف يومي من رواد الزراعة مثل Dr. Dharma Choudhary و Dr. Gaurav Kharya."
+          ]
+        },
+        {
+          h2: "مقارنة التكلفة لمرضى العراق واليمن والإمارات وأوزبكستان",
+          paragraphs: [
+            "يحقق المسافرون من العراق واليمن والإمارات وأوزبكستان وفورات تتراوح بين 70% و84% مقارنة بتكاليف أوروبا أو المستشفيات الخاصة في المنطقة، مع توفير مترجمين باللغات العربية والروسية وخطاب دعوة التأشيرة الطبية مجاناً عبر دليل التأشيرة الطبية للهند."
+          ],
+          costTable: [
+            { procedure: "مرضى العراق واليمن (مقارنة بأوروبا والأردن/تركيا)", indiaCostUsd: "$22,000 – $38,000", westernCostUsd: "$75,000 – $190,000", savingsPercentage: "75%" },
+            { procedure: "المقيمون في الإمارات (العلاج الخاص أو السفر لأوروبا)", indiaCostUsd: "$22,000 – $40,000", westernCostUsd: "$95,000 – $250,000", savingsPercentage: "80%" },
+            { procedure: "مرضى أوزبكستان وآسيا الوسطى (مقارنة بألمانيا وتركيا)", indiaCostUsd: "$15,000 – $35,000", westernCostUsd: "$65,000 – $210,000", savingsPercentage: "78%" }
+          ]
+        }
+      ],
+      faqs: [
+        {
+          question: "هل تشمل تكلفة زراعة نخاع العظم مصاريف المتبرع أيضاً؟",
+          answer: "نعم، الفحوصات الأساسية للمتبرع وعملية سحب الخلايا الجذعية وإقامة المريض لمدة 30–45 يوماً داخل غرفة العزل مشمولة عادةً في باقة المستشفى المكتوبة."
+        },
+        {
+          question: "لماذا تزيد تكلفة الزراعة نصف المتطابقة ($32,000–$45,000) عن المتطابقة من شقيق؟",
+          answer: "تتطلب الزراعة نصف المتطابقة فحوصات الأجسام المضادة الخاصة بالمتبرع وبروتوكولات تثبيط مناعي إضافية (PTCy) ومضادات فيروسات وفترة عزل قد تمتد 40–45 يوماً."
+        },
+        {
+          question: "كيف أحصل على تسعيرة رسمية من مستشفيات الهند بدون رسوم وسيط؟",
+          answer: "أرسل تقارير المريض عبر واتساب (+91 96485 78320) لتستلم آراء الأطباء وباقات الأسعار الرسمية مجاناً خلال 24–48 ساعة."
+        }
+      ]
+    },
+    fr: {
+      medicalTerms: [
+        {
+          term: "Autogreffe de Moelle Osseuse",
+          simpleExplanation: "Utilisation des propres cellules souches saines du patient recueillies avant la chimiothérapie intensive."
+        },
+        {
+          term: "Allogreffe Fratrie & Haplo-identique",
+          simpleExplanation: "Greffe utilisant les cellules souches d'un frère/sœur compatible à 100 % ou d'un parent/enfant compatible à 50 %."
+        }
+      ],
+      sections: [
+        {
+          h2: "Tarifs de la Greffe de Moelle Osseuse en Inde (USD)",
+          paragraphs: [
+            "Les centres accrédités JCI/NABH de Delhi NCR (Medanta – The Medicity, Indraprastha Apollo Hospital, Fortis Memorial Research Institute) proposent des forfaits transparents comprenant le bilan pré-greffe, le conditionnement, la chambre stérile HEPA et 30 à 45 jours d'hospitalisation."
+          ],
+          costTable: [
+            { procedure: "Autogreffe de Moelle Osseuse (30 jours)", indiaCostUsd: "$15,000 – $18,000", westernCostUsd: "$140,000 – $220,000", savingsPercentage: "89%" },
+            { procedure: "Allogreffe Fratrie Compatible (MSD)", indiaCostUsd: "$22,000 – $30,000", westernCostUsd: "$260,000 – $400,000", savingsPercentage: "90%" },
+            { procedure: "Greffe Haplo-identique Familiale", indiaCostUsd: "$32,000 – $45,000", westernCostUsd: "$340,000 – $520,000", savingsPercentage: "90%" }
+          ]
+        },
+        {
+          h2: "Comparatif pour Patients d'Irak, Yémen, EAU et Ouzbékistan",
+          paragraphs: [
+            "Même en incluant les billets d'avion et l'hébergement de 6 à 8 semaines à Delhi NCR, les familles réalisent 70 % à 84 % d'économies avec interprètes francophones, arabes et russes sans aucun frais de coordination."
+          ]
+        }
+      ],
+      faqs: [
+        {
+          question: "Que comprend le forfait de greffe de moelle osseuse en Inde ?",
+          answer: "Le bilan pré-greffe, le typage/criblage du donneur, la chimiothérapie de conditionnement, l'aphérèse et 30 à 45 jours en chambre stérile HEPA."
+        },
+        {
+          question: "Comment obtenir un devis hospitalier officiel ?",
+          answer: "Envoyez les bilans sanguins et la biopsie via WhatsApp (+91 96485 78320) pour recevoir un avis médical gratuit sous 24–48 heures."
+        }
+      ]
+    },
+    ru: {
+      medicalTerms: [
+        {
+          term: "Аутологичная ТКМ",
+          simpleExplanation: "Пересадка собственных здоровых стволовых клеток пациента, заготовленных до высокодозной химиотерапии."
+        },
+        {
+          term: "Аллогенная и гаплоидентичная ТКМ",
+          simpleExplanation: "Трансплантация от полностью совместимого брата/сестры (10/10) или от родителя/ребенка с 50% совместимостью."
+        }
+      ],
+      sections: [
+        {
+          h2: "Стоимость пересадки костного мозга в Индии по видам ТКМ (USD)",
+          paragraphs: [
+            "Ведущие клиники Дели NCR — Меданта (Medanta – The Medicity), Индрапрастха Аполло (Indraprastha Apollo Hospital) и Фортис (Fortis Memorial Research Institute) — предоставляют прозрачные пакеты лечения с экономией 80–90% по сравнению с Европой, США и Израилем.",
+            "Подробнее о специалистах смотрите в разделе Трансплантация костного мозга в Индии и в статье Что такое костный мозг."
+          ],
+          costTable: [
+            { procedure: "Аутологичная ТКМ (30 дней)", indiaCostUsd: "$15,000 – $18,000", westernCostUsd: "$140,000 – $220,000", savingsPercentage: "89%" },
+            { procedure: "Аллогенная от совместимого сиблинга (MSD)", indiaCostUsd: "$22,000 – $30,000", westernCostUsd: "$260,000 – $400,000", savingsPercentage: "90%" },
+            { procedure: "Гаплоидентичная семейная ТКМ (Haplo)", indiaCostUsd: "$32,000 – $45,000", westernCostUsd: "$340,000 – $520,000", savingsPercentage: "90%" },
+            { procedure: "Высокоточное HLA-типирование и обследование", indiaCostUsd: "$450 – $850", westernCostUsd: "$4,000 – $7,000", savingsPercentage: "88%" }
+          ]
+        },
+        {
+          h2: "Что входит в пакет и выгода для Узбекистана, Ирака, ОАЭ и Йемена",
+          paragraphs: [
+            "В стоимость пакета на 30–45 дней включены пре-ТКМ обследование, кондиционирование, сбор клеток донора, стерильный HEPA-бокс с избыточным давлением, трансфузии и ежедневное наблюдение профессоров уровня Dr. Dharma Choudhary и Dr. Gaurav Kharya."
+          ],
+          bulletPoints: [
+            "Пациенты из Узбекистана и СНГ: прямые рейсы в Дели, русскоязычные координаторы и экономия 72%–83% против клиник Германии и Турции.",
+            "Пациенты из Ирака, Йемена и ОАЭ: бесплатные визовые приглашения (VIL), арабские переводчики и круглосуточная поддержка."
+          ]
+        }
+      ],
+      faqs: [
+        {
+          question: "Входит ли обследование и забор клеток у донора в стоимость пакета?",
+          answer: "Да, базовое обследование родственного донора, процедура афереза и пребывание пациента 30–45 дней в стерильном HEPA-боксе обычно включены в смету клиники."
+        },
+        {
+          question: "Почему гаплоидентичная ТКМ ($32,000–$45,000) дороже родственной от сиблинга?",
+          answer: "Она требует анализа антидонорских антител (DSA), дополнительных протоколов профилактики РТПХ (PTCy), усиленной противовирусной терапии и 40–45 дней наблюдения."
+        }
+      ]
+    }
+  },
+  // 16. BMT Success Rate & Recovery Timeline Translations
+  "bone-marrow-transplant-success-rate-recovery-timeline-india": {
+    ar: {
+      medicalTerms: [
+        {
+          term: "الالتصاق النخاعي (Engraftment)",
+          simpleExplanation: "المرحلة الحاسمة خلال 14 إلى 28 يوماً بعد الحقن عندما تبدأ الخلايا المزروعة في إنتاج خلايا دم بيضاء وصفائح دموية جديدة."
+        },
+        {
+          term: "فحص الكيميرية (Chimerism)",
+          simpleExplanation: "تحليل دم وراثي بعد الزراعة يقيس نسبة خلايا الدم الجديدة القادمة من المتبرع."
+        }
+      ],
+      sections: [
+        {
+          h2: "نسب نجاح زراعة نخاع العظم في الهند حسب نوع المرض",
+          paragraphs: [
+            "تحقق مراكز زراعة النخاع في دلهي الكبرى (مثل ميدانتا وأبولو وفورتيس) نسب نجاح عالمية تعتمد على مرحلة المرض والعمر وجودة التطابق:"
+          ],
+          bulletPoints: [
+            "الثلاسيميا الكبرى (الأطفال): نسبة شفاء تام بين 85% و92% مع متبرع شقيق متطابق، و75%–85% في الزراعة نصف المتطابقة.",
+            "فقر الدم اللاتنسجي الشديد: بقاء طويل الأمد بنسبة 80%–90% للمرضى تحت سن 40 مع متبرع متطابق.",
+            "اللوكيميا الحادة (AML / ALL): نسبة شفاء وخلو من المرض 65%–82% عند الزراعة في مرحلة الهدوء الأول.",
+            "المايلوما المتعددة والليمفوما: استجابة عميقة بنسبة 80%–90% عبر الزراعة الذاتية."
+          ]
+        },
+        {
+          h2: "الجدول الزمني للإقامة في دلهي (6 إلى 8 أسابيع)",
+          paragraphs: [
+            "تستغرق الرحلة العلاجية الكاملة لزراعة النخاع التناسلية ما بين 6 إلى 8 أسابيع في الهند (3–4 أسابيع داخل العزل HEPA + 3 أسابيع متابعة خارجية):"
+          ],
+          h3List: [
+            {
+              h3: "الأسبوع 1: التقييم الطبي وتجهيز المتبرع",
+              paragraphs: ["إكمال فحوصات القلب والرئة وتنشيط الخلايا الجذعية للمتبرع وتركيب قسطرة هيكمان."]
+            },
+            {
+              h3: "الأسبوع 2: العلاج التحضيري ويوم الحقن (Day 0)",
+              paragraphs: ["دخول غرفة العزل المعقمة، العلاج الكيماوي التمهيدي، ثم تسريب الخلايا الجذعية بالوريد."]
+            },
+            {
+              h3: "الأسابيع 3–4: العزل HEPA ونمو الخلايا الجديدة",
+              paragraphs: ["حماية صارمة بضغط هواء إيجابي وفلاتر HEPA حتى يرتفع تعداد كريات الدم البيضاء في اليوم 14–24."]
+            },
+            {
+              h3: "الأسابيع 5–8: المتابعة الخارجية قبل تصريح السفر",
+              paragraphs: ["الإقامة في شقة معقمة قرب المستشفى لزيارات المتابعة مرتين أسبوعياً وفحص الكيميرية ومراقبة المناعة."]
+            }
+          ]
+        }
+      ],
+      faqs: [
+        {
+          question: "كم أسبوعاً يحتاج المريض للبقاء في الهند بعد زراعة نخاع العظم؟",
+          answer: "من 6 إلى 8 أسابيع إجمالاً للزراعة التناسلية ونصف المتطابقة، وحوالي 4 إلى 5 أسابيع للزراعة الذاتية قبل السفر للوطن بأمان."
+        },
+        {
+          question: "ما هي احتياطات مكافحة العدوى داخل غرف العزل؟",
+          answer: "تعمل الغرف بضغط هواء إيجابي وفلاتر HEPA تطرد الجراثيم والفطريات، مع طعام معقم ومطهى حديثاً وإشراف تمريضي فردي."
+        }
+      ]
+    },
+    fr: {
+      medicalTerms: [
+        {
+          term: "Prise de greffe (Engraftment)",
+          simpleExplanation: "Moment clé (14 à 28 jours) où les cellules souches greffées produisent de nouveaux globules blancs et plaquettes."
+        }
+      ],
+      sections: [
+        {
+          h2: "Taux de Succès par Pathologie en Inde",
+          bulletPoints: [
+            "Bêta-thalassémie majeure : 85% à 92% de guérison sans transfusion avec donneur fratrie compatible (75%–85% en haplo-identique).",
+            "Aplasie médullaire sévère : 80% à 90% de survie à long terme chez les patients de moins de 40 ans.",
+            "Leucémies aiguës (LAM/LAL) en rémission : 65% à 82% de survie sans rechute.",
+            "Myélome multiple : 80% à 90% de contrôle prolongé après autogreffe."
+          ]
+        },
+        {
+          h2: "Calendrier Semaine par Semaine (6 à 8 Semaines à Delhi NCR)",
+          paragraphs: [
+            "Semaine 1 : Bilan pré-greffe et mobilisation du donneur. Semaine 2 : Conditionnement et perfusion (Jour 0) en chambre HEPA. Semaines 3–4 : Isolement stérile et sortie d'aplasie (Jours +14 à +24). Semaines 5–8 : Suivi ambulatoire à proximité de l'hôpital avant le vol retour."
+          ]
+        }
+      ],
+      faqs: [
+        {
+          question: "Quelle durée de séjour prévoir à Delhi NCR pour une greffe allogénique ?",
+          answer: "Comptez 6 à 8 semaines au total : 3–4 semaines d'hospitalisation en chambre stérile HEPA suivies de 2–4 semaines de surveillance externe."
+        }
+      ]
+    },
+    ru: {
+      medicalTerms: [
+        {
+          term: "Приживление трансплантата (Engraftment)",
+          simpleExplanation: "Момент (обычно на 14–28 день), когда пересаженные клетки начинают вырабатывать здоровые лейкоциты и тромбоциты."
+        }
+      ],
+      sections: [
+        {
+          h2: "Статистика успешности ТКМ в Индии по заболеваниям",
+          paragraphs: [
+            "Показатели клиник Дели NCR (Medanta, Apollo, Fortis FMRI) соответствуют ведущим мировым центрам EBMT и CIBMTR:"
+          ],
+          bulletPoints: [
+            "Большая талассемия у детей: 85%–92% полного излечения при совместимом сиблинге и 75%–85% при гаплоидентичной ТКМ.",
+            "Тяжелая апластическая анемия: 80%–90% долгосрочной выживаемости при ранней пересадке.",
+            "Острые лейкозы (ОМЛ, ОЛЛ) в ремиссии: 65%–82% безрецидивной выживаемости.",
+            "Множественная миелома и лимфомы: 80%–90% стойкой ремиссии при аутологичной ТКМ."
+          ]
+        },
+        {
+          h2: "Понедельный план пребывания в Дели (6–8 недель) и протоколы HEPA",
+          h3List: [
+            {
+              h3: "Неделя 1: Диагностика и подготовка донора",
+              paragraphs: ["Проверка сердца и легких, подтверждение HLA-совместимости, установка катетера Хикмана и стимуляция донора."]
+            },
+            {
+              h3: "Неделя 2: Кондиционирование и инфузия (День 0)",
+              paragraphs: ["Госпитализация в стерильный HEPA-бокс с положительным давлением, курс химиотерапии и вливание стволовых клеток."]
+            },
+            {
+              h3: "Недели 3–4: Аплазия и приживление",
+              paragraphs: ["Строгая защита от инфекций, переливание компонентов крови до выхода лейкоцитов (обычно на 14–24 день)."]
+            },
+            {
+              h3: "Недели 5–8: Амбулаторное наблюдение",
+              paragraphs: ["Проживание в квартире рядом с клиникой, анализы на химеризм и ЦМВ перед выдачей разрешения на перелет."]
+            }
+          ]
+        }
+      ],
+      faqs: [
+        {
+          question: "Сколько недель нужно находиться в Дели при аллогенной ТКМ?",
+          answer: "Полный цикл занимает 6–8 недель: 3–4 недели в стерильном стационаре и еще 2–4 недели амбулаторного контроля анализов."
+        },
+        {
+          question: "Как обеспечивается стерильность в отделениях ТКМ Индии?",
+          answer: "Используются боксы с ламинарным потоком воздуха и HEPA-фильтрацией 99,97% спор и бактерий, стерильное питание и строгий допуск медперсонала."
+        }
+      ]
+    }
+  },
+  // 17. HLA Matching & Donor Visa Rules Translations
+  "hla-matching-donor-medical-visa-rules-india-bmt": {
+    ar: {
+      medicalTerms: [
+        {
+          term: "تطابق الأنسجة HLA",
+          simpleExplanation: "فحص دم جيني دقيق يقارن علامات المناعة بين المريض وأفراد العائلة، وهو الأهم في زراعة النخاع وليس تطابق فصيلة الدم."
+        },
+        {
+          term: "تأشيرة MED و MED-X",
+          simpleExplanation: "تأشيرة العلاج الطبي للمريض (MED) وتأشيرة المرافق الطبي (MED-X) للمتبرع القريب أو المرافقين."
+        }
+      ],
+      sections: [
+        {
+          h2: "تطابق الأشقاء (10/10) مقابل التطابق النصفي من الوالدين (Haploidentical)",
+          paragraphs: [
+            "على عكس زراعة الكلى والكبد، لا يشترط لزراعة نخاع العظم تطابق فصيلة الدم، بل التطابق الجيني HLA. يملك كل شقيق فرصة 25% للتطابق الكامل (10/10)، بينما يتطابق الوالدان والأبناء دائماً بنسبة 50% (Haploidentical) مما يتيح إجراء الزراعة فوراً بفضل بروتوكولات PTCy الحديثة لدى د. دهارما تشودهاري ود. غوراف خاريا."
+          ]
+        },
+        {
+          h2: "مستندات المتبرع وقواعد التأشيرة الطبية في الهند",
+          bulletPoints: [
+            "فحص اللياقة الطبية للمتبرع: تحاليل الفيروسات وصورة الدم والأجسام المضادة الخاصة بالمتبرع (DSA).",
+            "إثبات القرابة وجواز السفر: نسخ جوازات المريض والمتبرع مع شهادة ميلاد أو بطاقة عائلية تثبت صلة الدم.",
+            "خطاب دعوة المستشفى المجاني (VIL): تصدره ندوة خلال 24–48 ساعة متضمناً بيانات المريض والمتبرع معاً لتقديم تأشيرة MED و MED-X."
+          ],
+          visaTable: [
+            { category: "التأشيرة الطبية (MED)", bestFor: "المريض الرئيسي لبرنامج 6–8 أسابيع", validity: "60 يوماً أو 6–12 شهراً", processingTime: "3–10 أيام عمل" },
+            { category: "تأشيرة المرافق والمتبرع (MED-X)", bestFor: "المتبرع العائلي ومرافق واحد بحد أقصى", validity: "مرتبطة بنفس صلاحية تأشيرة المريض", processingTime: "تصدر بالتزامن مع MED" }
+          ]
+        }
+      ],
+      faqs: [
+        {
+          question: "هل يجب أن تتطابق فصيلة دم المتبرع مع المريض في زراعة نخاع العظم؟",
+          answer: "لا، الاعتماد الرئيسي يكون على تطابق الأنسجة الجيني HLA وليس فصيلة الدم (ABO)، لذا يمكن التبرع بأمان حتى مع اختلاف الفصيلة."
+        },
+        {
+          question: "ما نوع التأشيرة المطلوبة للمتبرع بالخلايا الجذعية؟",
+          answer: "يحصل المتبرع القريب على تأشيرة المرافق الطبي (MED-X) المرتبطة بتأشيرة المريض (MED) باستخدام خطاب دعوة رسمي من المستشفى تصدره ندوة مجاناً."
+        }
+      ]
+    },
+    fr: {
+      medicalTerms: [
+        {
+          term: "Typage HLA Haute Résolution",
+          simpleExplanation: "Test génétique sanguin mesurant la compatibilité tissulaire entre patient et donneur (indépendant du groupe sanguin ABO)."
+        }
+      ],
+      sections: [
+        {
+          h2: "Donneur Fratrie Compatible (10/10) vs Haplo-identique (50%)",
+          paragraphs: [
+            "Un frère ou une sœur a 25 % de chance d'être compatible à 100 % (10/10). À défaut, un parent ou enfant est toujours compatible à 50 % (haplo-identique) grâce aux protocoles avancés pratiqués à Medanta et Apollo Delhi."
+          ]
+        },
+        {
+          h2: "Documents du Donneur et Visas Médicaux (MED & MED-X)",
+          bulletPoints: [
+            "Bilan viral et anticorps anti-donneur (DSA) validant l'aptitude au prélèvement non chirurgical par aphérèse.",
+            "Passeports valides et justificatif de lien familial pour le dossier hospitalier et consulaire.",
+            "Lettre d'invitation hospitalière gratuite (VIL) délivrée sous 24–48h pour le patient (MED) et le donneur (MED-X)."
+          ]
+        }
+      ],
+      faqs: [
+        {
+          question: "Le donneur doit-il avoir le même groupe sanguin que le patient ?",
+          answer: "Non. La compatibilité génétique HLA prime sur le groupe sanguin ABO pour la greffe de moelle osseuse."
+        }
+      ]
+    },
+    ru: {
+      medicalTerms: [
+        {
+          term: "HLA-типирование (NGS)",
+          simpleExplanation: "Генетический тест тканевой совместимости, не зависящий от группы крови (ABO) пациента и донора."
+        }
+      ],
+      sections: [
+        {
+          h2: "Сиблинг (10/10) или гаплоидентичный донор (50%)",
+          paragraphs: [
+            "Полная совместимость (10/10) среди родных братьев и сестер встречается в 25% случаев. Если ее нет, родители или дети подходят как гаплодоноры на 50%, и ведущие трансплантологи Дели успешно проводят такие операции с протоколом PTCy."
+          ]
+        },
+        {
+          h2: "Требования к документам донора и визы MED / MED-X",
+          bulletPoints: [
+            "Медицинский скрининг донора: анализы на инфекции, функция органов и тест на антидонорские антитела (DSA). Забор клеток проводится без операции через аферез.",
+            "Документы: паспорта пациента и донора плюс свидетельство о рождении / семейном родстве.",
+            "Бесплатное приглашение клиники (VIL) за 24–48 часов позволяет одновременно оформить визу MED пациенту и MED-X донору."
+          ],
+          visaTable: [
+            { category: "Медицинская виза (MED)", bestFor: "Пациент на курс ТКМ (6–8 недель)", validity: "60 дней (e-Visa) или 6–12 месяцев", processingTime: "3–10 рабочих дней" },
+            { category: "Виза сопровождающего / донора (MED-X)", bestFor: "Родственный донор и 1 сопровождающий", validity: "Равна сроку визы пациента", processingTime: "Оформляется вместе с MED" }
+          ]
+        }
+      ],
+      faqs: [
+        {
+          question: "Обязательно ли совпадение группы крови донора и пациента при ТКМ?",
+          answer: "Нет, при пересадке костного мозга критично генетическое совпадение HLA-маркеров, а группа крови может отличаться."
+        },
+        {
+          question: "Какая виза нужна донору стволовых клеток для поездки в Индию?",
+          answer: "Родственный донор оформляет визу MED-X (Medical Attendant Visa) в связке с визой пациента MED на основании приглашения VIL от клиники."
+        }
+      ]
+    }
   }
 };
 

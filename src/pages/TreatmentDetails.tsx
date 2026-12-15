@@ -22,6 +22,8 @@ import { doctorsData } from "../data/doctorsData";
 import { getWhatsAppUrl } from "../config/siteConfig";
 import { useLanguage } from "../context/LanguageContext";
 import { getLocalizedTreatment, getLocalizedHospital, getLocalizedDoctor, getLocalizedHospitalName } from "../utils/localizedData";
+import { blogsData } from "../data/blogsData";
+import { getLocalizedBlog } from "../utils/localizedBlogData";
 
 interface TreatmentDetailsProps {
   onOpenConsultation: (treatmentTitle?: string) => void;
@@ -56,19 +58,53 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
   const associatedDoctors = doctorsData.filter((d) => treatment.doctorIds.includes(d.id));
   const otherTreatments = treatmentsData.filter((t) => t.id !== treatment.id).slice(0, 4);
 
-  const treatmentSchema = {
-    "@context": "https://schema.org",
-    "@type": "MedicalProcedure",
-    "name": localizedTreatment.title,
-    "description": localizedTreatment.shortDesc,
-    "bodyLocation": localizedTreatment.title,
-    "url": currentLang === "en" ? `https://www.nadwahealthcare.com/treatments/${treatment.slug}` : `https://www.nadwahealthcare.com/${currentLang}/treatments/${treatment.slug}`,
-    "image": treatment.image.startsWith("http") ? treatment.image : `https://www.nadwahealthcare.com${treatment.image}`
-  };
-
   const localizedCanonicalUrl = currentLang === "en"
     ? `https://www.nadwahealthcare.com/treatments/${treatment.slug}`
     : `https://www.nadwahealthcare.com/${currentLang}/treatments/${treatment.slug}`;
+
+  const treatmentFaqs = localizedTreatment.faqs || treatment.faqs || [];
+  const treatmentSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalProcedure",
+        "@id": `${localizedCanonicalUrl}#procedure`,
+        "name": localizedTreatment.title,
+        "description": localizedTreatment.shortDesc,
+        "bodyLocation": localizedTreatment.title,
+        "url": localizedCanonicalUrl,
+        "image": treatment.image.startsWith("http") ? treatment.image : `https://www.nadwahealthcare.com${treatment.image}`
+      },
+      ...(treatmentFaqs.length > 0 ? [{
+        "@type": "FAQPage",
+        "@id": `${localizedCanonicalUrl}#faq`,
+        "mainEntity": treatmentFaqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }] : [])
+    ]
+  };
+
+  const relatedGuides = (() => {
+    if (treatment.slug === "bone-marrow-transplant") {
+      const bmtSlugs = [
+        "what-is-bone-marrow-types-diseases-care-guide",
+        "bone-marrow-transplant-cost-india-autologous-allogeneic",
+        "bone-marrow-transplant-success-rate-recovery-timeline-india",
+        "hla-matching-donor-medical-visa-rules-india-bmt",
+        "indian-medical-visa-guide-documents-invitation-letter",
+      ];
+      return bmtSlugs
+        .map((s) => blogsData.find((b) => b.slug === s))
+        .filter((b): b is NonNullable<typeof b> => Boolean(b));
+    }
+    return blogsData.filter((b) => b.treatmentId === treatment.slug || b.treatmentId === treatment.id).slice(0, 4);
+  })();
 
   return (
     <div className="bg-white min-h-screen w-full max-w-full min-w-0">
@@ -388,6 +424,74 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
                         </div>
                       );
                     })}
+                  </div>
+                </div>
+              )}
+
+              {/* Related Guides & Direct WhatsApp CTA */}
+              {relatedGuides.length > 0 && (
+                <div className="content-auto space-y-6">
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-900 mb-4">
+                      {treatment.slug === "bone-marrow-transplant"
+                        ? (currentLang === "ar" ? "أدلة زراعة نخاع العظم ذات الصلة" : currentLang === "fr" ? "Guides Connexes sur la Greffe de Moelle" : currentLang === "ru" ? "Полезные гайды по трансплантации костного мозга" : "Related BMT Guides & Resources")
+                        : (currentLang === "ar" ? "أدلة علاجية ذات صلة" : currentLang === "fr" ? "Guides Médicaux Connexes" : currentLang === "ru" ? "Полезные руководства" : "Related Treatment Guides")}
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      {relatedGuides.map((guide) => {
+                        const locGuide = getLocalizedBlog(guide, currentLang);
+                        return (
+                          <Link
+                            key={guide.id}
+                            to={localizeUrl(`/blog/${guide.slug}`)}
+                            className="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-teal-500 hover:bg-white transition-all group block"
+                          >
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-teal-700 block mb-1">
+                              {locGuide.badge}
+                            </span>
+                            <h4 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-teal-700 transition-colors line-clamp-2">
+                              {locGuide.h1Title}
+                            </h4>
+                            <span className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-teal-700">
+                              <span>{t("blogDetails.readGuide", "Read Guide")}</span>
+                              <ArrowRight className={`w-3 h-3 ${isRTL ? "rotate-180" : ""}`} />
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-[#08221E] to-[#0f3f36] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-teal-800">
+                    <div>
+                      <h4 className="text-sm sm:text-base font-extrabold text-white">
+                        {currentLang === "ar"
+                          ? "هل تحتاج إلى تقييم طبي مجاني أو خطاب تأشيرة طبية؟"
+                          : currentLang === "fr"
+                          ? "Besoin d'un avis médical gratuit ou d'une lettre de visa ?"
+                          : currentLang === "ru"
+                          ? "Нужна бесплатная оценка лечения или визовое приглашение?"
+                          : `Need a Free ${localizedTreatment.title} Cost Estimate & Medical Visa Letter?`}
+                      </h4>
+                      <p className="text-xs text-slate-200 mt-1">
+                        {currentLang === "ar"
+                          ? "أرسل تقاريرك الطبية وفحص HLA مباشرة عبر واتساب للحصول على رأي كبار الأطباء خلال 24 ساعة."
+                          : currentLang === "fr"
+                          ? "Envoyez vos rapports médicaux sur WhatsApp pour un avis spécialisé sous 24h sans aucun frais."
+                          : currentLang === "ru"
+                          ? "Отправьте медицинские выписки в WhatsApp и получите план лечения и смету в течение 24 часов."
+                          : "Send medical reports on WhatsApp for 24-hour specialist review, itemized USD estimate, and free Visa Invitation Letter."}
+                      </p>
+                    </div>
+                    <a
+                      href={getWhatsAppUrl(`Hello NHC, I need a free opinion, cost estimate, and Medical Visa guidance for ${treatment.title} in India.`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shrink-0 shadow-md transition-colors"
+                    >
+                      <MessageSquare className="w-4 h-4" />
+                      <span>{t("common.whatsappDesk", "WhatsApp Desk")}</span>
+                    </a>
                   </div>
                 </div>
               )}
