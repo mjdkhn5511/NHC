@@ -2,6 +2,46 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/blog/complete-guide-indian-medical-visa-international-patients",
+      "destination": "https://www.nadwahealthcare.com/blog/indian-medical-visa-guide-documents-invitation-letter",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/complete-guide-indian-medical-visa-international-patients/",
+      "destination": "https://www.nadwahealthcare.com/blog/indian-medical-visa-guide-documents-invitation-letter",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/blog/complete-guide-indian-medical-visa-international-patients",
+      "destination": "https://www.nadwahealthcare.com/ar/blog/indian-medical-visa-guide-documents-invitation-letter",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/blog/complete-guide-indian-medical-visa-international-patients/",
+      "destination": "https://www.nadwahealthcare.com/ar/blog/indian-medical-visa-guide-documents-invitation-letter",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/blog/complete-guide-indian-medical-visa-international-patients",
+      "destination": "https://www.nadwahealthcare.com/fr/blog/indian-medical-visa-guide-documents-invitation-letter",
+      "statusCode": 301
+    },
+    {
+      "source": "/fr/blog/complete-guide-indian-medical-visa-international-patients/",
+      "destination": "https://www.nadwahealthcare.com/fr/blog/indian-medical-visa-guide-documents-invitation-letter",
+      "statusCode": 301
+    },
+    {
+      "source": "/ru/blog/complete-guide-indian-medical-visa-international-patients",
+      "destination": "https://www.nadwahealthcare.com/ru/blog/indian-medical-visa-guide-documents-invitation-letter",
+      "statusCode": 301
+    },
+    {
+      "source": "/ru/blog/complete-guide-indian-medical-visa-international-patients/",
+      "destination": "https://www.nadwahealthcare.com/ru/blog/indian-medical-visa-guide-documents-invitation-letter",
+      "statusCode": 301
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -29,26 +69,6 @@
     },
     {
       "source": "/ru/blog/how-to-get-an-indian-medical-visa-in-2026",
-      "destination": "/ru/blog/indian-medical-visa-guide-documents-invitation-letter",
-      "permanent": true
-    },
-    {
-      "source": "/blog/complete-guide-indian-medical-visa-international-patients",
-      "destination": "/blog/indian-medical-visa-guide-documents-invitation-letter",
-      "permanent": true
-    },
-    {
-      "source": "/ar/blog/complete-guide-indian-medical-visa-international-patients",
-      "destination": "/ar/blog/indian-medical-visa-guide-documents-invitation-letter",
-      "permanent": true
-    },
-    {
-      "source": "/fr/blog/complete-guide-indian-medical-visa-international-patients",
-      "destination": "/fr/blog/indian-medical-visa-guide-documents-invitation-letter",
-      "permanent": true
-    },
-    {
-      "source": "/ru/blog/complete-guide-indian-medical-visa-international-patients",
       "destination": "/ru/blog/indian-medical-visa-guide-documents-invitation-letter",
       "permanent": true
     },
