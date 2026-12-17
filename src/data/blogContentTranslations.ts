@@ -2392,6 +2392,215 @@ export const BLOG_CONTENT_TRANSLATIONS: Record<string, Record<string, BlogConten
         }
       ]
     }
+  },
+  // 18. Liver Transplant Cost Breakdown Translations
+  "liver-transplant-cost-india-international-patients": {
+    ar: {
+      medicalTerms: [
+        { term: "زراعة الكبد من متبرع حي (LDLT)", simpleExplanation: "استبدال الكبد التالف بجزء سليم من كبد أحد أفراد الأسرة البالغين مع تجدد الكبد خلال أسابيع." },
+        { term: "الأشعة الحجمية ثلاثية الأبعاد (CT Volumetry)", simpleExplanation: "فحص دقيق لقياس حجم الكبد المتبقي للمتبرع وضمان سلامته بنسبة 100%." }
+      ],
+      sections: [
+        {
+          h2: "تكلفة باقة زراعة الكبد في الهند بالدولار الأمريكي ($28,000–$38,000)",
+          paragraphs: [
+            "تتراوح تكلفة زراعة الكبد من متبرع حي في أفضل مستشفيات دلهي الكبرى مثل مستشفى ميدانتا – ذا ميديستي ومستشفى ماكس سوبر التخصصي ساكيت ومستشفيات إندرابراستا أبولو بين $28,000 و$38,000 شاملة تقييم المتبرع والمريض والجراحة والعناية المركزة وإقامة 3–4 أسابيع.",
+            "للتعرف على التفاصيل الكاملة، راجع صفحة زراعة الكبد في الهند، وقواعد المتبرع في قواعد زراعة الكبد ومستندات التأشيرة، والنتائج الطبية في نسب نجاح زراعة الكبد والتعافي."
+          ],
+          costTable: [
+            { procedure: "باقة زراعة الكبد للبالغين (3–4 أسابيع بالمستشفى)", indiaCostUsd: "$28,000 – $38,000", westernCostUsd: "$350,000 – $550,000", savingsPercentage: "92%" },
+            { procedure: "زراعة الكبد للأطفال (فص أيسر)", indiaCostUsd: "$24,000 – $32,000", westernCostUsd: "$300,000 – $480,000", savingsPercentage: "92%" },
+            { procedure: "زراعة الكبد مع اختلاف فصيلة الدم (ABO-Incompatible)", indiaCostUsd: "$34,000 – $45,000", westernCostUsd: "$420,000 – $650,000", savingsPercentage: "91%" }
+          ]
+        },
+        {
+          h2: "ماذا تشمل الباقة ومقارنة العراق واليمن والإمارات وأوزبكستان؟",
+          bulletPoints: [
+            "فحوصات ما قبل الزراعة الشاملة للمتبرع والمريض (القلب، الرئة، الكبد، المنظار، والأشعة الحجمية).",
+            "العمليتان المتزامنتان للمتبرع والمريض بإشراف رواد الزراعة مثل Dr. Arvinder Singh Soin و Dr. Subhash Gupta.",
+            "العناية المركزة المعزولة (7–12 يوماً) وغرفة الإقامة (7–10 أيام للمتبرع و 21–28 يوماً للمريض)."
+          ],
+          costTable: [
+            { procedure: "مرضى العراق واليمن (التكلفة الإجمالية مقابل أوروبا والأردن)", indiaCostUsd: "$31,000 – $42,000", westernCostUsd: "$85,000 – $220,000", savingsPercentage: "80%" },
+            { procedure: "المقيمون في الإمارات (مقارنة بالعلاج الخاص وأوروبا)", indiaCostUsd: "$29,000 – $40,000", westernCostUsd: "$120,000 – $320,000", savingsPercentage: "85%" },
+            { procedure: "مرضى أوزبكستان وآسيا الوسطى (مقارنة بألمانيا وتركيا)", indiaCostUsd: "$28,000 – $38,000", westernCostUsd: "$75,000 – $240,000", savingsPercentage: "82%" }
+          ]
+        }
+      ],
+      faqs: [
+        { question: "هل تشمل باقة $28,000–$38,000 عملية المتبرع أيضاً؟", answer: "نعم، تشمل الباقة عملية المتبرع وإقامته 7–10 أيام وعملية المريض والعناية المركزة وإقامته 3–4 أسابيع." },
+        { question: "كم تكلفة السكن في دلهي أثناء المتابعة؟", answer: "تتوفر شقق فندقية نظيفة قرب المستشفى بتكلفة $45–$75 يومياً، وبميزانية تقريبية $2,500–$4,000 لكامل فترة 6–8 أسابيع." }
+      ]
+    },
+    fr: {
+      medicalTerms: [
+        { term: "Greffe de Foie Donneur Vivant (LDLT)", simpleExplanation: "Transplantation d'un lobe hépatique prélevé chez un proche parent avec régénération complète en quelques semaines." }
+      ],
+      sections: [
+        {
+          h2: "Tarif Forfaitaire de la Greffe Hépatique en Inde (28 000 $–38 000 $)",
+          paragraphs: [
+            "Les centres de référence de Delhi NCR (Medanta – The Medicity, Indraprastha Apollo Hospitals, Max Super Speciality Hospital, Saket) incluent le bilan donneur/receveur, la double chirurgie, la réanimation hépatique et 3 à 4 semaines d'hospitalisation."
+          ],
+          costTable: [
+            { procedure: "Greffe hépatique adulte donneur vivant", indiaCostUsd: "$28,000 – $38,000", westernCostUsd: "$350,000 – $550,000", savingsPercentage: "92%" },
+            { procedure: "Greffe pédiatrique (segment latéral gauche)", indiaCostUsd: "$24,000 – $32,000", westernCostUsd: "$300,000 – $480,000", savingsPercentage: "92%" },
+            { procedure: "Patients Irak, Yémen, EAU & Ouzbékistan (séjour inclus)", indiaCostUsd: "$28,000 – $42,000", westernCostUsd: "$85,000 – $240,000", savingsPercentage: "80%" }
+          ]
+        }
+      ],
+      faqs: [
+        { question: "La chirurgie du donneur est-elle incluse dans le forfait ?", answer: "Oui, la chirurgie et le séjour hospitalier du donneur (7–10 jours) ainsi que du receveur (3–4 semaines) sont couverts." }
+      ]
+    },
+    ru: {
+      medicalTerms: [
+        { term: "Родственная трансплантация печени (LDLT)", simpleExplanation: "Пересадка доли печени от живого родственника с последующей регенерацией объема у обоих." }
+      ],
+      sections: [
+        {
+          h2: "Стоимость пакета пересадки печени в Индии ($28,000–$38,000)",
+          paragraphs: [
+            "В ведущих клиниках Дели NCR (Medanta – The Medicity, Indraprastha Apollo Hospitals, Max Super Speciality Hospital, Saket) стандартный пакет составляет $28,000–$38,000 и включает обследование пары, обе операции, специализированную ОРИТ и 3–4 недели стационара."
+          ],
+          costTable: [
+            { procedure: "Взрослая родственная трансплантация печени (3–4 нед.)", indiaCostUsd: "$28,000 – $38,000", westernCostUsd: "$350,000 – $550,000", savingsPercentage: "92%" },
+            { procedure: "Детская пересадка печени", indiaCostUsd: "$24,000 – $32,000", westernCostUsd: "$300,000 – $480,000", savingsPercentage: "92%" },
+            { procedure: "Пациенты из Узбекистана, Ирака, Йемена и ОАЭ", indiaCostUsd: "$28,000 – $42,000", westernCostUsd: "$75,000 – $240,000", savingsPercentage: "82%" }
+          ]
+        }
+      ],
+      faqs: [
+        { question: "Операция донора входит в стоимость $28,000–$38,000?", answer: "Да, госпитализация донора (7–10 дней) и реципиента (3–4 недели), включая ОРИТ, включены в стандартный пакет." }
+      ]
+    }
+  },
+  // 19. Living Donor Liver Rules & Visa Docs Translations
+  "living-donor-liver-transplant-rules-documents-india": {
+    ar: {
+      medicalTerms: [
+        { term: "قانون زراعة الأعضاء الهندي (THOA)", simpleExplanation: "القانون الفيدرالي الذي يقصر التبرع للأجانب على الأقارب من العائلة ويمنع التبرع التجاري." },
+        { term: "خطاب عدم الممانعة (Embassy NOC)", simpleExplanation: "وثيقة رسمية من سفارة بلد المريض في نيودلهي تصادق على صحة صلة القرابة مع المتبرع." }
+      ],
+      sections: [
+        {
+          h2: "من يحق له التبرع بالكبد وموافقة لجنة التصريح (AC)",
+          bulletPoints: [
+            "الأقارب المؤهلون: الزوج أو الزوجة، الأب، الأم، الابن أو الابنة البالغون (18+)، الأخ أو الأخت.",
+            "تصديق المستندات قبل السفر: تصديق شهادات الميلاد والزواج والبطاقة العائلية من وزارة الخارجية (MOFA) وسفارة الهند.",
+            "خطاب NOC من السفارة في دلهي ومقابلة لجنة التصريح وفحص DNA في نيودلهي قبل دخول غرفة العمليات."
+          ],
+          visaTable: [
+            { category: "التأشيرة الطبية (MED)", bestFor: "مريض زراعة الكبد (8–12 أسبوعاً)", validity: "6–12 شهراً", processingTime: "5–10 أيام عمل" },
+            { category: "تأشيرة المتبرع والمرافق (MED-X)", bestFor: "المتبرع بالكبد ومرافق واحد بحد أقصى", validity: "نفس مدة تأشيرة المريض", processingTime: "تصدر بالتزامن مع MED" }
+          ]
+        }
+      ],
+      faqs: [
+        { question: "هل يمكن لصديق أو متبرع غير قريب التبرع بالكبد في الهند؟", answer: "لا، القانون الهندي يحصر التبرع للأجانب بالأقارب الشرعيين فقط مع إثبات رسمي مصدق ومقابلة لجنة التصريح." },
+        { question: "كم يستغرق استخراج خطاب NOC ولجنة التصريح؟", answer: "من 7 إلى 12 يوم عمل بعد الوصول إذا كانت وثائق القرابة مصدقة مسبقاً من وزارة الخارجية في بلدكم." }
+      ]
+    },
+    fr: {
+      medicalTerms: [
+        { term: "Comité d'Autorisation (THOA)", simpleExplanation: "Commission légale indienne vérifiant l'authenticité du lien familial entre donneur et receveur." }
+      ],
+      sections: [
+        {
+          h2: "Éligibilité du Donneur, NOC d'Ambassade et Visas MED / MED-X",
+          bulletPoints: [
+            "Donneurs autorisés : conjoint, parents, enfants majeurs (18+), frères et sœurs (18–50 ans).",
+            "Légalisation MOFA : actes de naissance/mariage apostillés ou légalisés avant le départ pour le certificat NOC à New Delhi.",
+            "Visas MED (patient) et MED-X (donneur + 1 accompagnant) délivrés avec lettre VIL gratuite de l'hôpital sous 24–48h."
+          ]
+        }
+      ],
+      faqs: [
+        { question: "Quels documents familiaux préparer avant le voyage ?", answer: "Passeports, actes de naissance/mariage légalisés par le Ministère des Affaires Étrangères et livret de famille." }
+      ]
+    },
+    ru: {
+      medicalTerms: [
+        { term: "Комитет по трансплантации (THOA)", simpleExplanation: "Государственная комиссия, одобряющая пересадку после ДНК-теста и проверки документов родственников." }
+      ],
+      sections: [
+        {
+          h2: "Кто может стать донором, NOC посольства и визы MED / MED-X",
+          bulletPoints: [
+            "Разрешенные доноры (18–50 лет): супруг(а), родители, совершеннолетние дети, родные братья и сестры.",
+            "Заверение МИД до вылета: переведите и легализуйте свидетельства о рождении/браке до поездки в Дели для быстрого получения NOC в посольстве.",
+            "Обязательные визы MED (пациент) и MED-X (донор) по официальному приглашению клиники VIL (выдается бесплатно за 24–48 ч)."
+          ],
+          visaTable: [
+            { category: "Медицинская виза (MED)", bestFor: "Пациент (8–12 недель в Дели)", validity: "6–12 месяцев", processingTime: "5–10 рабочих дней" },
+            { category: "Виза донора/сопровождающего (MED-X)", bestFor: "Родственный донор и 1 сопровождающий", validity: "Совпадает с MED", processingTime: "Совместно с MED" }
+          ]
+        }
+      ],
+      faqs: [
+        { question: "Сколько времени занимает комиссия THOA и получение NOC?", answer: "При наличии заверенных МИД документов — обычно 7–12 рабочих дней параллельно с обследованием донора." }
+      ]
+    }
+  },
+  // 20. Liver Transplant Success Rate & Recovery Translations
+  "liver-transplant-success-rate-recovery-timeline-india": {
+    ar: {
+      medicalTerms: [
+        { term: "تجدد أنسجة الكبد", simpleExplanation: "نمو الكبد المتبقي للمتبرع والجزء المزروع للمريض ليصل إلى 85%–95% من الحجم الطبيعي خلال 8–12 أسبوعاً." },
+        { term: "مستوى دواء تاكروليموس (Tacrolimus)", simpleExplanation: "فحص دم دوري لضبط جرعة مثبط المناعة ومنع رفض الكبد المزروع." }
+      ],
+      sections: [
+        {
+          h2: "نسب نجاح زراعة الكبد والجدول الأسبوعي للتعافي (6–8 أسابيع)",
+          bulletPoints: [
+            "نسبة نجاح وبقاء المتلقي: 90% إلى 95%+ خلال السنة الأولى في مراكز ميدانتا وأبولو وماكس ساكيت.",
+            "أمان المتبرع: تتجاوز 99.9% مع خروج المتبرع من المستشفى خلال 7 أيام وعودته للوطن خلال 3–4 أسابيع.",
+            "الأسابيع 1–2: الفحوصات وموافقة اللجنة. الأسبوع 3: الجراحة المزدوجة والعناية المركزة. الأسابيع 4–8: الخروج للمتابعة في شقة قرب المستشفى وضبط جرعة تاكروليموس قبل تصريح السفر."
+          ]
+        }
+      ],
+      faqs: [
+        { question: "متى يستطيع متبرع الكبد السفر والعودة إلى بلده؟", answer: "يخرج المتبرع من المستشفى خلال 7 أيام ويسافر بأمان إلى وطنه خلال 3 إلى 4 أسابيع." },
+        { question: "متى يتجدد الكبد بعد التبرع؟", answer: "يعود الكبد لدى المتبرع والمريض إلى 85%–95% من حجمه الطبيعي خلال 8 إلى 12 أسبوعاً." }
+      ]
+    },
+    fr: {
+      medicalTerms: [
+        { term: "Régénération Hépatique", simpleExplanation: "Croissance naturelle du foie jusqu'à 85–95 % de son volume initial en 8 à 12 semaines." }
+      ],
+      sections: [
+        {
+          h2: "Taux de Succès (90%–95%+) et Calendrier sur 6 à 8 Semaines",
+          paragraphs: [
+            "Les centres de Delhi NCR affichent 90%–95%+ de survie à 1 an pour les receveurs et 99,9%+ de sécurité pour les donneurs (sortie à J+7, retour possible en 3–4 semaines). Le receveur reste 6 à 8 semaines en Inde pour le suivi Tacrolimus avant le vol retour."
+          ]
+        }
+      ],
+      faqs: [
+        { question: "Quand le foie retrouve-t-il son volume normal ?", answer: "En 8 à 12 semaines chez le donneur comme chez le receveur." }
+      ]
+    },
+    ru: {
+      medicalTerms: [
+        { term: "Регенерация печени", simpleExplanation: "Восстановление объема печени у донора и реципиента до 85–95% от нормы за 8–12 недель." },
+        { term: "Контроль Такролимуса", simpleExplanation: "Регулярный анализ концентрации иммуносупрессора в крови для защиты трансплантата." }
+      ],
+      sections: [
+        {
+          h2: "Успешность (90%–95%+) и понедельный график пребывания в Дели (6–8 недель)",
+          bulletPoints: [
+            "Выживаемость реципиентов: 90%–95%+ в первый год; безопасность донора: 99,9%+.",
+            "Недели 1–2: обследование пары, ДНК-тест, NOC и разрешение THOA.",
+            "Неделя 3: операция (выписка донора на 7-й день, перевод реципиента из ОРИТ HEPA в палату).",
+            "Недели 4–8: амбулаторный контроль анализов и подбор дозы Такролимуса в квартире рядом с клиникой перед вылетом."
+          ]
+        }
+      ],
+      faqs: [
+        { question: "Через сколько недель донор печени может лететь домой?", answer: "Донор выписывается на 7-е сутки и обычно получает разрешение на перелет домой через 3–4 недели." },
+        { question: "Как контролируется пациент после возвращения на родину?", answer: "С помощью плановых анализов крови (печеночные пробы, Такролимус) и бесплатных телеконсультаций через Nadwa Healthcare." }
+      ]
+    }
   }
 };
 

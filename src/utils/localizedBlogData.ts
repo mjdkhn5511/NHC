@@ -617,6 +617,93 @@ export const BLOG_LOCALIZATIONS: Record<string, Record<string, {
       readingTime: "8 мин чтения",
       summary: "Подробно о процедуре HLA-типирования (сиблинг vs гаплодонор), требованиях клиник Индии к донорам и совместном оформлении виз MED (пациент) и MED-X (донор)."
     }
+  },
+  "liver-transplant-cost-india-international-patients": {
+    ar: {
+      h1Title: "تكلفة زراعة الكبد في الهند للمرضى الدوليين 2026: مقارنة شاملة",
+      metaTitle: "تكلفة زراعة الكبد في الهند للمرضى الدوليين | ندوة",
+      metaDescription: "تكلفة زراعة الكبد من متبرع حي في الهند ($28,000–$38,000): فحوصات المتبرع، الجراحة، العناية المركزة، إقامة 3-4 أسابيع، ومقارنة العراق واليمن والإمارات وأوزبكستان.",
+      category: "زراعة الكبد",
+      badge: "دليل تكلفة زراعة الكبد 2026",
+      readingTime: "8 دقائق قراءة",
+      summary: "تفاصيل باقة زراعة الكبد من متبرع حي في دلهي ($28,000–$38,000) شاملة تقييم المتبرع والمريض والجراحة المزدوجة والعناية المركزة وإقامة 3-4 أسابيع مع مقارنة لمرضى العراق واليمن والإمارات وأوزبكستان."
+    },
+    fr: {
+      h1Title: "Coût Greffe du Foie en Inde pour Patients Internationaux 2026",
+      metaTitle: "Coût Greffe du Foie Inde (USD) | Nadwa Healthcare",
+      metaDescription: "Forfait greffe hépatique donneur vivant en Inde (28 000 $–38 000 $) : bilan donneur/receveur, chirurgie, réanimation 3-4 semaines et comparatif Irak, Yémen, EAU, Ouzbékistan.",
+      category: "Transplantation hépatique",
+      badge: "Guide Coûts Foie 2026",
+      readingTime: "8 min de lecture",
+      summary: "Tout comprendre sur le forfait tout compris de greffe de foie en Inde (28 000 $–38 000 $) avec bilan complet, soins intensifs hépatiques et séjour hospitalier de 3 à 4 semaines."
+    },
+    ru: {
+      h1Title: "Стоимость пересадки печени в Индии для иностранных пациентов 2026",
+      metaTitle: "Цена пересадки печени в Индии 2026 (USD) | Nadwa",
+      metaDescription: "Стоимость родственной трансплантации печени в Индии ($28,000–$38,000): обследование донора, операция, ОРИТ, 3–4 недели стационара. Сравнение для СНГ, Ирака и ОАЭ.",
+      category: "Трансплантация печени",
+      badge: "Цены на пересадку печени",
+      readingTime: "8 мин чтения",
+      summary: "Детальный разбор пакета родственной трансплантации печени в Дели NCR ($28,000–$38,000): обследование, операция, 3–4 недели госпитализации и сравнение для Узбекистана, Ирака, Йемена и ОАЭ."
+    }
+  },
+  "living-donor-liver-transplant-rules-documents-india": {
+    ar: {
+      h1Title: "قواعد زراعة الكبد من متبرع حي والمستندات وتأشيرة الهند 2026",
+      metaTitle: "شروط ومستندات زراعة الكبد وتأشيرة المتبرع في الهند",
+      metaDescription: "شروط القرابة القانونية لمتبرع الكبد في الهند (THOA)، لجنة التصريح، خطاب عدم ممانعة السفارة (NOC)، وتصديق وزارة الخارجية وتأشيرة MED و MED-X.",
+      category: "زراعة الكبد",
+      badge: "القوانين وتأشيرة المتبرع",
+      readingTime: "8 دقائق قراءة",
+      summary: "الدليل القانوني الكامل للمرضى الدوليين في الهند: من يحق له التبرع بالكبد بموجب قانون THOA، موافقة لجنة التصريح، خطاب NOC من السفارة، وتأشيرة المريض والمتبرع."
+    },
+    fr: {
+      h1Title: "Règles du Donneur Vivant de Foie, NOC & Documents Visa en Inde",
+      metaTitle: "Règles Donneur Foie, NOC Ambassade & Visa Inde | Nadwa",
+      metaDescription: "Conditions légales THOA pour donneur familial de foie en Inde, Comité d'Autorisation, attestation MOFA, NOC d'ambassade et visas MED / MED-X.",
+      category: "Transplantation hépatique",
+      badge: "Règles Légales & Visa",
+      readingTime: "8 min de lecture",
+      summary: "Critères d'éligibilité du donneur apparenté selon la loi indienne THOA, dossier légalisé MOFA, certificat NOC d'ambassade et démarches pour les visas MED et MED-X."
+    },
+    ru: {
+      h1Title: "Правила родственного донорства печени, NOC посольства и виза в Индию",
+      metaTitle: "Правила донорства печени и документы для визы в Индию",
+      metaDescription: "Требования закона THOA к родственному донору печени в Индии, разрешение Комитета, справка NOC посольства, легализация документов и визы MED / MED-X.",
+      category: "Трансплантация печени",
+      badge: "Закон THOA и документы",
+      readingTime: "8 мин чтения",
+      summary: "Полный юридический и визовый гид: кто может стать донором печени в Индии по закону THOA, интервью комиссии, справка NOC и оформление виз MED и MED-X."
+    }
+  },
+  "liver-transplant-success-rate-recovery-timeline-india": {
+    ar: {
+      h1Title: "نسبة نجاح زراعة الكبد والجدول الزمني للتعافي في الهند 2026",
+      metaTitle: "نسب نجاح زراعة الكبد والتعافي في الهند | ندوة",
+      metaDescription: "نسب نجاح زراعة الكبد في الهند (90%–95%+)، الجدول الأسبوعي للإقامة 6-8 أسابيع في دلهي، تعافي المتبرع خلال أسبوع، والمتابعة الطبية بعد العودة.",
+      category: "زراعة الكبد",
+      badge: "نسب النجاح والتعافي",
+      readingTime: "8 دقائق قراءة",
+      summary: "تعرف على معدلات البقاء والنجاح في زراعة الكبد في دلهي (90%–95%+) للمتبرع والمريض، والجدول الأسبوعي للإقامة لمدة 6-8 أسابيع، وتجديد الكبد والمتابعة طويلة الأمد."
+    },
+    fr: {
+      h1Title: "Taux de Succès Greffe du Foie & Calendrier de Récupération Inde",
+      metaTitle: "Taux de Succès Greffe Foie & Récupération Inde | Nadwa",
+      metaDescription: "Taux de réussite (90%–95%+) des greffes hépatiques avec donneur vivant en Inde, calendrier de 6-8 semaines à Delhi NCR, récupération du donneur et suivi Tacrolimus.",
+      category: "Transplantation hépatique",
+      badge: "Succès & Rétablissement",
+      readingTime: "8 min de lecture",
+      summary: "Résultats cliniques (90%–95%+ de survie) en greffe hépatique LDLT en Inde, calendrier hebdomadaire sur 6 à 8 semaines à Delhi NCR et suivi post-opératoire."
+    },
+    ru: {
+      h1Title: "Успешность пересадки печени и сроки восстановления в Индии 2026",
+      metaTitle: "Успешность пересадки печени и реабилитация в Индии",
+      metaDescription: "Выживаемость 90%–95%+ при родственной пересадке печени в Индии, понедельный план пребывания в Дели (6–8 недель), восстановление донора и контроль Такролимуса.",
+      category: "Трансплантация печени",
+      badge: "Прогноз и реабилитация",
+      readingTime: "8 мин чтения",
+      summary: "Клинические показатели выживаемости (90%–95%+), понедельный график стационара и наблюдения в Дели NCR на 6–8 недель, регенерация печени донора и постоперационный контроль."
+    }
   }
 };
 

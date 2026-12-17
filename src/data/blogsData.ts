@@ -1484,7 +1484,14 @@ export const blogsData: BlogPost[] = [
           "1. A living related donor (first-degree or close second-degree relative like parent, sibling, spouse, or child).",
           "2. Government-issued family tree certificates, birth certificates, and marriage certificates attested by your country's Ministry of Foreign Affairs (MOFA) and the Indian Embassy.",
           "3. DNA matching test conducted in an accredited laboratory upon arrival in Delhi."
-        ]
+        ],
+        bulletPoints: [
+          "Explore our full Liver Transplant in India specialty page for Medanta, Apollo Delhi, and Max Saket surgeon teams.",
+          "Check our country-by-country Liver Transplant Cost for International Patients guide covering Iraq, Yemen, UAE, and Uzbekistan.",
+          "Review Living Donor Liver Transplant Rules & Documents in India for Embassy NOC, THOA approval, and MED-X visa steps.",
+          "Plan your post-op stay with our Liver Transplant Success Rate & Recovery Timeline guide (6–8 weeks in Delhi NCR)."
+        ],
+        callout: "Urgent liver failure or MELD evaluation? Share CT volumetry, LFT, and donor reports on WhatsApp (+91 96485 78320) for 24-hour specialist review & free Visa Invitation Letter."
       }
     ],
     faqs: [
@@ -2434,6 +2441,387 @@ export const blogsData: BlogPost[] = [
       {
         question: "Does bone marrow donation weaken the donor or require open surgery?",
         answer: "No. Over 85% of adult/adolescent donations use peripheral blood apheresis (like blood platelet donation) without surgery or general anesthesia, and stem cell counts normalize naturally within 2–3 weeks."
+      }
+    ]
+  },
+  // 18. Liver Transplant Cost Breakdown for International Patients
+  {
+    id: "liver-transplant-cost-india-international-patients",
+    slug: "liver-transplant-cost-india-international-patients",
+    h1Title: "Liver Transplant Cost in India for International Patients: Package Breakdown & Country Comparison (2026)",
+    primaryKeyword: "liver transplant cost in india for international patients",
+    secondaryKeywords: [
+      "living donor liver transplant cost india usd",
+      "liver transplant cost india iraq yemen uae uzbekistan",
+      "medanta apollo max saket liver transplant cost",
+      "abo incompatible liver transplant cost india",
+      "what is included in liver transplant package india"
+    ],
+    searchIntent: "Commercial Cost & Budgeting Guide — Families from Iraq, Yemen, UAE, and Uzbekistan comparing $28,000–$38,000 living-donor liver transplant packages, ICU inclusions, and total Delhi NCR stay expenses.",
+    metaTitle: "Liver Transplant Cost in India (USD) | Iraq, UAE & CIS Guide",
+    metaDescription: "Detailed $28,000–$38,000 living-donor liver transplant cost breakdown in India: donor/recipient evaluation, surgery, ICU, 3–4 weeks stay & Iraq, Yemen, UAE, Uzbekistan comparison.",
+    category: "Liver Transplant",
+    treatmentId: "liver-transplant",
+    badge: "2026 Cost Breakdown",
+    readingTime: "8 min read",
+    publishDate: "December 2026",
+    author: "Nadwa Healthcare Clinical Coordination Desk",
+    coverImage: "/images/liver-transplant.webp",
+    targetCountries: ["Iraq", "Yemen", "UAE", "Uzbekistan", "Oman", "Saudi Arabia", "Kenya", "Nigeria"],
+    summary: "An all-inclusive Living Donor Liver Transplant (LDLT) in Delhi NCR typically ranges between $28,000 and $38,000 USD—including pre-transplant donor and recipient evaluation, simultaneous surgeries, modular liver ICU, and 3 to 4 weeks of hospital stay. Explore itemized USD pricing, package exclusions, and country-by-country comparisons for patients traveling from Iraq, Yemen, UAE, and Uzbekistan.",
+    medicalTerms: [
+      {
+        term: "Living Donor Liver Transplant (LDLT)",
+        simpleExplanation: "Surgical replacement of a diseased liver with a healthy liver lobe (right or left segment) donated by an adult biological or marital family member."
+      },
+      {
+        term: "CT Volumetry & Triple-Phase Angiography",
+        simpleExplanation: "Specialized 3D liver imaging performed on the potential donor to confirm safe remnant liver volume and clean bile duct/vascular anatomy before surgery."
+      },
+      {
+        term: "ABO-Incompatible (ABOi) Liver Transplant",
+        simpleExplanation: "An advanced protocol allowing a family member with a different blood group to donate safely after pre-operative antibody desensitization and plasmapheresis."
+      },
+      {
+        term: "MELD Score",
+        simpleExplanation: "Model for End-Stage Liver Disease score calculated from Bilirubin, INR, and Creatinine to measure liver urgency."
+      }
+    ],
+    sections: [
+      {
+        h2: "Living-Donor Liver Transplant Package Cost in India (USD)",
+        paragraphs: [
+          "Across flagship Delhi NCR liver institutes—including Medanta – The Medicity (led by Dr. Arvinder Singh Soin), Max Super Speciality Hospital, Saket (led by Dr. Subhash Gupta), and Indraprastha Apollo Hospitals—total package pricing typically sits between $28,000 and $38,000 USD for standard adult or pediatric LDLT.",
+          "To review our hospital teams and surgical pathway in full, visit our Liver Transplant in India specialty hub, or consult our overview in Liver Transplant Cost in India Complete Guide."
+        ],
+        costTable: [
+          { procedure: "Adult Living Donor Liver Transplant (Standard Package, 3–4 Weeks)", indiaCostUsd: "$28,000 – $38,000", westernCostUsd: "$350,000 – $550,000", savingsPercentage: "92%" },
+          { procedure: "Pediatric Living Donor Liver Transplant (Left Lateral Segment)", indiaCostUsd: "$24,000 – $32,000", westernCostUsd: "$300,000 – $480,000", savingsPercentage: "92%" },
+          { procedure: "ABO-Incompatible Liver Transplant (with Desensitization)", indiaCostUsd: "$34,000 – $45,000", westernCostUsd: "$420,000 – $650,000", savingsPercentage: "91%" },
+          { procedure: "Pre-Transplant Donor + Recipient Evaluation (Phase 1–3 Workup)", indiaCostUsd: "$2,200 – $3,000", westernCostUsd: "$22,000 – $35,000", savingsPercentage: "90%" }
+        ]
+      },
+      {
+        h2: "What Is Included in the $28,000–$38,000 Hospital Package?",
+        paragraphs: [
+          "Reputed Delhi NCR transplant centers issue itemized institutional estimates covering both donor and recipient inpatient care:"
+        ],
+        bulletPoints: [
+          "Pre-Transplant Evaluation: Recipient MELD workup, cardiac ECHO/stress test, endoscopy, and donor liver biopsy/CT volumetry + vascular mapping.",
+          "Dual Surgical Teams & Anesthesia: Simultaneous donor hepatectomy and recipient transplant operating suites with cell-saver and perfusion systems.",
+          "Dedicated HEPA Liver ICU (7–12 Days): Isolation liver ICU monitoring, ventilator/vasopressor support, and bedside Doppler liver ultrasound.",
+          "Inpatient Stay (3–4 Weeks Total): 7–10 days inpatient ward care for the healthy donor and 21–28 days total hospitalization for the recipient.",
+          "Routine Transplant Consumables & First-Month Immunosuppression: Standard surgical disposables, cross-matched blood units, and initial Tacrolimus/MMF titration."
+        ],
+        callout: "Transparent Billing Notice: If a recipient arrives in severe acute liver failure (high MELD >30), needs continuous renal dialysis (CRRT) prior to surgery, requires dual-lobe donation, or exceeds 28 inpatient days due to complications, extra ICU/drug charges are billed strictly at published hospital tariffs."
+      },
+      {
+        h2: "Cost & Travel Comparison: Iraq, Yemen, UAE & Uzbekistan Patients",
+        paragraphs: [
+          "Even after accounting for round-trip airfare for 3 family members (patient, donor, attendant) and 6 to 8 weeks of apartment accommodation near Gurugram or South Delhi, international families save 70%–85% compared to private surgery in Europe, Turkey, or the Gulf."
+        ],
+        costTable: [
+          { procedure: "Iraq & Yemen Families (India Total Trip vs. Europe / Regional Private)", indiaCostUsd: "$31,000 – $42,000", westernCostUsd: "$85,000 – $220,000", savingsPercentage: "75% – 82%" },
+          { procedure: "UAE Residents & Expats (Self-Pay vs. Local / UK / Germany)", indiaCostUsd: "$29,000 – $40,000", westernCostUsd: "$120,000 – $320,000", savingsPercentage: "78% – 87%" },
+          { procedure: "Uzbekistan & CIS Patients (vs. Germany / Israel / Turkey)", indiaCostUsd: "$28,000 – $38,000", westernCostUsd: "$75,000 – $240,000", savingsPercentage: "74% – 84%" }
+        ],
+        h3List: [
+          {
+            h3: "How Nadwa Healthcare Eliminates Hidden Coordination Fees",
+            paragraphs: [
+              "Nadwa Healthcare connects your family directly to hospital billing counters at zero agency markup. We provide 24-hour surgeon opinions, free Visa Invitation Letters under our Indian Medical Visa guide, DEL airport pickup, and Arabic/Russian/French interpreters."
+            ]
+          }
+        ]
+      },
+      {
+        h2: "Essential Next Steps for Legal & Recovery Planning",
+        paragraphs: [
+          "Before flying with a family donor, carefully verify Authorization Committee and Embassy NOC rules in Living Donor Liver Transplant Rules & Documents in India, and review your 6–8 week recovery schedule in Liver Transplant Success Rate & Recovery Timeline."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Does the $28,000–$38,000 liver transplant package in India cover the donor's surgery too?",
+        answer: "Yes. Standard living-donor liver transplant packages in Delhi NCR cover both the donor's partial hepatectomy and 7–10 day hospital stay as well as the recipient's transplant surgery, liver ICU, and 3–4 week hospitalization."
+      },
+      {
+        question: "What if our selected donor is rejected during medical evaluation in India?",
+        answer: "Donor evaluation ($2,200–$3,000) is performed before surgical admission. If CT volumetry or fatty liver biopsy disqualifies the first donor, the hospital pauses surgery and evaluates an alternate eligible relative without charging the transplant surgical package."
+      },
+      {
+        question: "How much extra money should families budget for apartments and outpatient visits in Delhi NCR?",
+        answer: "Furnished 2-bedroom apartments within 10 minutes of Medanta, Apollo, or Max Saket cost $45–$75/day. Budget roughly $2,500–$4,000 total for 6–8 weeks of lodging, meals, and post-discharge OPD lab tests."
+      },
+      {
+        question: "Do patients from Iraq, Yemen, UAE, or Uzbekistan get direct surgeon opinions before flying?",
+        answer: "Yes. Send recent LFT, INR, Bilirubin, Creatinine, Triphasic CT Abdomen, and endoscopy notes via WhatsApp (+91 96485 78320) to receive written opinions from teams like Dr. Arvinder Singh Soin or Dr. Subhash Gupta within 24–48 hours."
+      }
+    ]
+  },
+  // 19. Living Donor Liver Transplant Rules & Documents in India
+  {
+    id: "living-donor-liver-transplant-rules-documents-india",
+    slug: "living-donor-liver-transplant-rules-documents-india",
+    h1Title: "Living Donor Liver Transplant Rules, Embassy NOC & Visa Documents in India (2026)",
+    primaryKeyword: "living donor liver transplant rules documents india",
+    secondaryKeywords: [
+      "authorization committee liver transplant india foreign patients",
+      "embassy noc for liver transplant in india",
+      "who can donate liver in india thohoa act",
+      "mofa attestation liver transplant donor documents",
+      "medical attendant visa liver donor india"
+    ],
+    searchIntent: "Legal Compliance & Visa Documentation Guide — International patients from Iraq, Yemen, UAE, Uzbekistan, and Africa verifying THOA donor rules, MOFA/Embassy NOC letters, and MED/MED-X visas.",
+    metaTitle: "Living Donor Liver Transplant Rules & Visa Docs in India",
+    metaDescription: "Complete THOA legal checklist for foreign liver transplant patients in India: near-relative donor rules, Authorization Committee, Embassy NOC, MOFA attestation & MED/MED-X visas.",
+    category: "Liver Transplant",
+    treatmentId: "liver-transplant",
+    badge: "THOA Legal & Visa Guide",
+    readingTime: "8 min read",
+    publishDate: "December 2026",
+    author: "Nadwa Healthcare Clinical Coordination Desk",
+    coverImage: "/images/liver-transplant.webp",
+    targetCountries: ["Iraq", "Yemen", "UAE", "Uzbekistan", "Oman", "Saudi Arabia", "Kenya", "Nigeria"],
+    summary: "Every foreign liver transplant in India is strictly governed by the Transplantation of Human Organs and Tissues Act (THOA). Knowing near-relative eligibility rules, Authorization Committee interviews, Embassy NOC letters, and MED/MED-X visa documentation before leaving home prevents costly hospital delays in New Delhi.",
+    medicalTerms: [
+      {
+        term: "THOA Act (Transplantation of Human Organs Act)",
+        simpleExplanation: "Indian federal law prohibiting commercial organ donation and mandating strict verification of genuine family relationship between living donor and recipient."
+      },
+      {
+        term: "State Authorization Committee (AC)",
+        simpleExplanation: "An independent legal-medical board reviewing videotaped interviews, DNA tests, and government IDs before authorizing any foreign-national organ transplant."
+      },
+      {
+        term: "Embassy No Objection Certificate (NOC)",
+        simpleExplanation: "An official diplomatic letter issued by the patient's Embassy in New Delhi certifying authentic family relationship between patient and donor."
+      },
+      {
+        term: "HLA / DNA Kinship Verification",
+        simpleExplanation: "Accredited genetic lab testing conducted in Delhi NCR confirming biological parentage or sibling relation for transplant committee records."
+      }
+    ],
+    sections: [
+      {
+        h2: "Who Can Donate a Liver to an International Patient in India?",
+        paragraphs: [
+          "Indian law permits Living Donor Liver Transplantation (LDLT) for foreign nationals exclusively from voluntary, healthy, adult family donors. Commercial or unrelated paid donors are 100% illegal and rejected by every hospital.",
+          "Explore top surgical units like Medanta – The Medicity, Indraprastha Apollo Hospitals, and Max Super Speciality Hospital, Saket on our Liver Transplant in India hub, or verify package pricing in Liver Transplant Cost for International Patients."
+        ],
+        bulletPoints: [
+          "Eligible Near-Relatives (THOA Act): Spouse, biological mother or father, adult son or daughter (18+), full brother or sister, grandparent, or grandchild.",
+          "Donor Age & Weight Criteria: Generally 18 to 50 years old (up to 55 in exceptional fit cases), BMI under 30 (minimal fatty liver), and zero hepatitis B/C, HIV, or uncontrolled diabetes.",
+          "Blood Group Compatibility: Identical or compatible ABO match preferred; however, ABO-incompatible protocols allow blood-group mismatched family donation when needed.",
+          "Legal Consent & Unpaid Voluntariness: Both donor and immediate spouse/parent witness must sign informed consent confirming zero financial transaction."
+        ]
+      },
+      {
+        h2: "Authorization Committee Approval & Embassy NOC Requirements",
+        paragraphs: [
+          "Before surgeons such as Dr. Arvinder Singh Soin or Dr. Subhash Gupta can enter the operating room, every international donor-recipient pair clears a standardized 3-part legal audit in Delhi NCR:"
+        ],
+        h3List: [
+          {
+            h3: "Step 1: Home-Country Relationship Document Attestation",
+            paragraphs: [
+              "Bring original birth certificates (showing shared parents for siblings, or parent-child parentage), marriage certificates (if spouse donor, ideally married 2+ years with joint family records), and government Family Registration/Civil Book translated into English and attested by your home Ministry of Foreign Affairs (MOFA) and the Indian Embassy."
+            ]
+          },
+          {
+            h3: "Step 2: Embassy NOC in New Delhi (Mandatory for Foreign Nationals)",
+            paragraphs: [
+              "Once admitted or pre-screened at the hospital, the transplant legal desk provides a hospital verification letter addressed to your country's Embassy or Consulate in New Delhi (Iraq, Yemen, UAE, Uzbekistan, Oman, Kenya, etc.). Your Embassy issues a diplomatic No Objection Certificate (NOC) verifying your passports and attested family records."
+            ]
+          },
+          {
+            h3: "Step 3: DNA Verification & Authorization Committee Interview",
+            paragraphs: [
+              "An accredited Delhi lab performs a DNA relationship test (typically 5–7 working days). Next, the patient, donor, and witness attend a video-recorded Authorization Committee interview verifying genuine emotional/family relationship—after which official surgical clearance is granted."
+            ]
+          }
+        ],
+        callout: "Critical Time-Saving Tip: Always get birth certificates, marriage certificates, and family registry books stamped by MOFA BEFORE flying to New Delhi. Fixing un-attested home paperwork from abroad adds 2–3 extra weeks."
+      },
+      {
+        h2: "Medical Visa (MED) & Donor Attendant Visa (MED-X) Rules",
+        paragraphs: [
+          "Do NOT enter India on a Tourist Visa or e-Business Visa for a liver transplant—accredited hospitals are legally barred from performing organ transplants on Tourist Visa holders. See our complete Indian Medical Visa guide for embassy filing steps."
+        ],
+        visaTable: [
+          {
+            category: "Medical Visa (MED)",
+            bestFor: "Primary Liver Transplant Recipient (8–12 week recommended duration)",
+            validity: "6–12 Months (Regular Embassy Sticker MED Visa strongly advised over 60-day e-Visa)",
+            processingTime: "5–10 Working Days via Embassy"
+          },
+          {
+            category: "Medical Attendant Visa (MED-X)",
+            bestFor: "Living Liver Donor + 1 Family Caregiver (max 2 MED-X visas linked to patient)",
+            validity: "Co-terminus with Patient MED Visa",
+            processingTime: "Issued jointly with MED Visa"
+          },
+          {
+            category: "e-FRRO Registration & Extension",
+            bestFor: "Mandatory police/FRRO registration within 14 days of arrival & any stay extensions",
+            validity: "Covers full post-transplant follow-up",
+            processingTime: "2–5 Working Days Online"
+          }
+        ]
+      },
+      {
+        h2: "Next Step: Understand Clinical Outcomes & Stay Timeline",
+        paragraphs: [
+          "Once your donor eligibility and embassy documents are aligned, review expected survival rates and your 6 to 8 week post-op schedule in Liver Transplant Success Rate & Recovery Timeline, alongside our overview Liver Transplant Cost in India Complete Guide."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "Can a cousin, uncle, or friend donate part of their liver to an international patient in India?",
+        answer: "Near-relatives (parent, sibling, spouse, adult child, grandparent, grandchild) have the clearest pathway under THOA. Extended relatives require extraordinary documented proof of lifelong affection and face strict rejection scrutiny; unrelated paid/friend donors are prohibited."
+      },
+      {
+        question: "How long does Embassy NOC and Authorization Committee clearance take in Delhi NCR?",
+        answer: "If families arrive with MOFA-attested birth/marriage/family-tree documents, DNA testing plus Embassy NOC and Authorization Committee approval normally finishes within 7 to 12 working days alongside the donor's medical evaluation."
+      },
+      {
+        question: "Why is a regular Embassy Medical Visa recommended instead of a 60-day e-Medical Visa?",
+        answer: "A liver transplant typically requires 8 to 12 weeks in India (evaluation, legal clearance, surgery, and Tacrolimus monitoring). A 6–12 month Embassy MED/MED-X visa avoids rushing e-FRRO extensions mid-recovery."
+      },
+      {
+        question: "Does Nadwa Healthcare verify our family documents before we fly to India?",
+        answer: "Yes. Send scans of patient/donor passports and family relationship certificates via WhatsApp (+91 96485 78320) so our legal-coordination desk checks completeness and issues free Hospital Visa Invitation Letters within 24–48 hours."
+      }
+    ]
+  },
+  // 20. Liver Transplant Success Rate & Recovery Timeline in India
+  {
+    id: "liver-transplant-success-rate-recovery-timeline-india",
+    slug: "liver-transplant-success-rate-recovery-timeline-india",
+    h1Title: "Liver Transplant Success Rate & Week-by-Week Recovery Timeline in India (2026 Guide)",
+    primaryKeyword: "liver transplant success rate recovery timeline india",
+    secondaryKeywords: [
+      "living donor liver transplant success rate india",
+      "how long to stay in india after liver transplant",
+      "liver donor recovery time hospital stay india",
+      "post liver transplant care tacrolimus monitoring",
+      "liver regeneration after living donation"
+    ],
+    searchIntent: "Clinical Outcomes & Recovery Guide — Families checking living-donor recipient survival percentages, week-by-week hospital and Delhi NCR stay milestones (6–8 weeks), and post-discharge follow-up care.",
+    metaTitle: "Liver Transplant Success Rate & Recovery Timeline in India",
+    metaDescription: "Explore 90%–95%+ living-donor liver transplant success rates in India, week-by-week 6–8 week hospital & Delhi NCR stay calendar, donor recovery & lifelong follow-up care.",
+    category: "Liver Transplant",
+    treatmentId: "liver-transplant",
+    badge: "Outcomes & Recovery 2026",
+    readingTime: "8 min read",
+    publishDate: "December 2026",
+    author: "Nadwa Healthcare Clinical Coordination Desk",
+    coverImage: "/images/liver-transplant.webp",
+    targetCountries: ["Iraq", "Yemen", "UAE", "Uzbekistan", "Oman", "Saudi Arabia", "Kenya", "Nigeria"],
+    summary: "High-volume Delhi NCR transplant centers achieve 90%–95% one-year recipient survival and 99.9%+ donor safety in Living Donor Liver Transplantation (LDLT). Understand condition-wise outcomes, a clear week-by-week 6 to 8 week Delhi NCR hospital and outpatient recovery timeline, liver regeneration milestones, and long-term Tacrolimus follow-up care.",
+    medicalTerms: [
+      {
+        term: "Liver Parenchymal Regeneration",
+        simpleExplanation: "Natural regrowth where both the donor's remaining liver and the recipient's transplanted lobe expand back to ~85%–95% of normal size within 6 to 12 weeks."
+      },
+      {
+        term: "Tacrolimus Trough Level",
+        simpleExplanation: "A key blood test measuring anti-rejection medicine concentration every few days post-transplant to balance graft protection and kidney safety."
+      },
+      {
+        term: "HEPA Cleanroom Liver ICU",
+        simpleExplanation: "Positive-pressure intensive care isolation preventing fungal and hospital-acquired bacterial infections while early immunosuppression is highest."
+      },
+      {
+        term: "Biliary & Vascular Doppler",
+        simpleExplanation: "Daily bedside ultrasound performed during Week 1–2 post-op to confirm smooth hepatic artery, portal vein, and bile duct flow."
+      }
+    ],
+    sections: [
+      {
+        h2: "Living-Donor Liver Transplant Success Rates in India",
+        paragraphs: [
+          "Volume drives precision in liver surgery. Senior programs at Medanta – The Medicity (led by Dr. Arvinder Singh Soin), Max Super Speciality Hospital, Saket (led by Dr. Subhash Gupta), and Indraprastha Apollo Hospitals report outcomes aligned with global benchmarks:",
+          "Compare hospital packages in our Liver Transplant Cost for International Patients guide or explore team credentials on our Liver Transplant in India specialty page."
+        ],
+        bulletPoints: [
+          "Overall Living-Donor Recipient Survival: 90% to 95%+ 1-year survival and ~80%–85% 5-year survival in elective adult and pediatric LDLT.",
+          "Decompensated Cirrhosis & Chronic Liver Failure: 92%–95% early surgical recovery when patients arrive without severe multi-organ sepsis.",
+          "Hepatocellular Carcinoma (Within Milan/UCSF Criteria): ~85%–90% 1-year survival and 70%–78% 5-year recurrence-free survival.",
+          "Pediatric Biliary Atresia & Metabolic Disease: Over 90%–95% long-term survival at specialized pediatric hepatology units.",
+          "Living Donor Safety Benchmark: 99.9%+ donor survival with major complication rate under 0.1% and zero need for long-term donor medication."
+        ],
+        callout: "Early Referral Saves Lives: Wait-and-delay increases MELD score, ascites, kidney dysfunction (hepatorenal syndrome), and ICU risk. Early evaluation improves survival and reduces extra ICU costs."
+      },
+      {
+        h2: "Week-by-Week Hospital & Delhi NCR Stay Timeline (6 to 8 Weeks)",
+        paragraphs: [
+          "Plan for roughly 3 to 4 weeks for the healthy living donor and 6 to 8 weeks (occasionally up to 10 weeks for complex cases) for the transplant recipient:"
+        ],
+        h3List: [
+          {
+            h3: "Weeks 1–2: Donor Evaluation, DNA/Embassy NOC & Authorization Committee",
+            paragraphs: [
+              "Outpatient triple-phase CT abdomen, donor liver screening, cardiac/pulmonary clearance, DNA matching, Embassy NOC issuance, and State Authorization Committee interview. Review required papers in Living Donor Liver Transplant Rules & Documents in India."
+            ]
+          },
+          {
+            h3: "Week 3: Simultaneous Transplant Surgery & Liver ICU Stay",
+            paragraphs: [
+              "Dual surgical teams perform donor hepatectomy and recipient transplant in parallel (~8–12 hours). The donor moves from ICU in 24–48 hours and typically discharges around Day 7. The recipient spends 7–10 days in HEPA-isolated Liver ICU with daily liver Doppler ultrasounds."
+            ]
+          },
+          {
+            h3: "Weeks 4–5: Step-Down Ward Care & Recipient Hospital Discharge",
+            paragraphs: [
+              "The recipient transitions to a sterile private recovery room, resumes oral nutrition, walks with physiotherapy, and stabilizes on Tacrolimus, mycophenolate, and steroids before discharging around Day 21–24."
+            ]
+          },
+          {
+            h3: "Weeks 6–8: Post-Discharge Delhi NCR Outpatient Follow-Up & Fit-to-Fly",
+            paragraphs: [
+              "The family stays in a clean nearby apartment for twice-weekly OPD blood draws (LFTs, INR, creatinine, Tacrolimus trough levels) and suture/drain removal. Once liver enzymes normalize and medication doses stabilize, surgeons issue Fit-to-Fly clearance."
+            ]
+          }
+        ]
+      },
+      {
+        h2: "Post-Transplant Follow-Up & Long-Term Home Care Guide",
+        paragraphs: [
+          "Life after a successful liver transplant returns to near-normal activity within 3–6 months when families follow disciplined infection and medication habits:"
+        ],
+        bulletPoints: [
+          "Strict Medication Timing: Take immunosuppressants (Tacrolimus) at the exact 12-hour interval every single day—never skip or alter doses without hepatologist approval.",
+          "First-Year Food & Infection Hygiene: Drink boiled/RO water, avoid raw seafood or unwashed street salads for 6 months, and avoid grapefruit (which spikes Tacrolimus levels).",
+          "Schedule Routine Blood Tests at Home: Repeat LFT, CBC, kidney panel, and Tacrolimus drug levels every 2–4 weeks during Months 3–6 and share PDF results on WhatsApp for remote specialist review.",
+          "Red-Flag Symptoms to Report Immediately: Fever above 38°C, yellowing eyes (jaundice), pale stools, dark urine, or sudden upper abdominal tenderness."
+        ]
+      },
+      {
+        h2: "Ready for Next Steps?",
+        paragraphs: [
+          "Verify visa category requirements in our Indian Medical Visa guide and compare itemized USD quotes in our Liver Transplant Cost in India Complete Guide."
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: "How quickly can the liver donor return home to Iraq, Yemen, UAE, or Uzbekistan?",
+        answer: "Living liver donors usually discharge from the hospital on Day 7, attend 2–3 outpatient checkups, and are cleared to fly home comfortably within 3 to 4 weeks."
+      },
+      {
+        question: "Does the recipient need to take anti-rejection medication for life?",
+        answer: "Most liver transplant recipients require low-dose maintenance immunosuppression (typically single-agent Tacrolimus after Year 1) long-term under scheduled monitoring, though the dose tapers significantly over the first 6–12 months."
+      },
+      {
+        question: "When does the liver grow back to full size in the donor and patient?",
+        answer: "Rapid regeneration starts within days of surgery; both the donor's remaining liver and the recipient's transplanted lobe reach 85%–95% functional volume within 8 to 12 weeks."
+      },
+      {
+        question: "How does Nadwa Healthcare support follow-up care after returning home?",
+        answer: "Nadwa Healthcare coordinates free WhatsApp/telemedicine lab reviews with your treating Delhi NCR hepatology team so local doctors adjust Tacrolimus doses accurately."
       }
     ]
   }

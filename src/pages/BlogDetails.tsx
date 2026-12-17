@@ -49,15 +49,20 @@ const KEYWORD_RULES: KeywordRule[] = [
   { pattern: /\b(Dr\.?\s+Harit Chaturvedi)\b/i, url: "/doctors/dr-harit-chaturvedi" },
   { pattern: /\b(Dr\.?\s+Gaurav Kharya)\b/i, url: "/doctors/dr-gaurav-kharya" },
   { pattern: /\b(Dr\.?\s+Dharma Choudhary)\b/i, url: "/doctors/dr-dharma-choudhary" },
+  { pattern: /\b(Dr\.?\s+Arvinder(?: Singh)? Soin)\b/i, url: "/doctors/dr-arvinder-soin" },
 
   // Clinical Guides & Comparison Hubs
+  { pattern: /\b(Liver Transplant Cost for International Patients)\b/i, url: "/blog/liver-transplant-cost-india-international-patients" },
+  { pattern: /\b(Living Donor Liver Transplant Rules & Documents(?: in India)?)\b/i, url: "/blog/living-donor-liver-transplant-rules-documents-india" },
+  { pattern: /\b(Liver Transplant Success Rate & Recovery Timeline)\b/i, url: "/blog/liver-transplant-success-rate-recovery-timeline-india" },
+  { pattern: /\b(Liver Transplant Cost in India Complete Guide|liver transplant cost guide in India|liver transplant cost in India)\b/i, url: "/blog/liver-transplant-cost-in-india-complete-guide" },
+  { pattern: /\b(Liver Transplant in India|زراعة الكبد في الهند|Трансплантация печени в Индии)\b/i, url: "/treatments/liver-transplant" },
   { pattern: /\b(Bone Marrow Transplant Cost in India)\b/i, url: "/blog/bone-marrow-transplant-cost-india-autologous-allogeneic" },
   { pattern: /\b(BMT Success Rate & Recovery Timeline)\b/i, url: "/blog/bone-marrow-transplant-success-rate-recovery-timeline-india" },
   { pattern: /\b(HLA Matching & Donor Medical Visa Rules(?: in India)?)\b/i, url: "/blog/hla-matching-donor-medical-visa-rules-india-bmt" },
   { pattern: /\b(What is Bone Marrow(?:\s+guide)?|ما هو نخاع العظم\؟|Что такое костный мозг)\b/i, url: "/blog/what-is-bone-marrow-types-diseases-care-guide" },
   { pattern: /\b(Bone Marrow Transplant in India|زراعة نخاع العظم في الهند|Трансплантация костного мозга в Индии)\b/i, url: "/treatments/bone-marrow-transplant" },
   { pattern: /\b(Indian Medical Visa guide|دليل التأشيرة الطبية للهند)\b/i, url: "/blog/indian-medical-visa-guide-documents-invitation-letter" },
-  { pattern: /\b(liver transplant cost guide in India|liver transplant cost in India)\b/i, url: "/blog/liver-transplant-cost-in-india-complete-guide" },
   { pattern: /\b(accredited hospitals in Delhi NCR|accredited quaternary care hospitals)\b/i, url: "/hospitals" },
 
   // Visa & Services
@@ -600,25 +605,34 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
                 ))}
               </div>
 
-                {/* Related BMT Guides & Direct WhatsApp CTA Box */}
-                {rawBlog.treatmentId === "bone-marrow-transplant" && (
+                {/* Related Cluster Guides & Direct WhatsApp CTA Box */}
+                {(rawBlog.treatmentId === "bone-marrow-transplant" || rawBlog.treatmentId === "liver-transplant") && (() => {
+                  const isLiver = rawBlog.treatmentId === "liver-transplant";
+                  const hubHref = isLiver ? "/treatments/liver-transplant" : "/treatments/bone-marrow-transplant";
+                  const hubLabel = isLiver
+                    ? (currentLang === "ar" ? "زراعة الكبد في الهند" : currentLang === "fr" ? "Greffe de Foie en Inde" : currentLang === "ru" ? "Трансплантация печени в Индии" : "Liver Transplant in India")
+                    : (currentLang === "ar" ? "زراعة نخاع العظم في الهند" : currentLang === "fr" ? "Greffe de Moelle Osseuse en Inde" : currentLang === "ru" ? "Трансплантация костного мозга в Индии" : "Bone Marrow Transplant (BMT) in India");
+                  const sectionHeading = isLiver
+                    ? (currentLang === "ar" ? "أدلة زراعة الكبد ذات الصلة" : currentLang === "fr" ? "Guides Connexes sur la Greffe du Foie" : currentLang === "ru" ? "Связанные руководства по трансплантации печени" : "Related Liver Transplant Guides & Specialty Hub")
+                    : (currentLang === "ar" ? "أدلة زراعة نخاع العظم ذات الصلة" : currentLang === "fr" ? "Guides Connexes sur la Greffe de Moelle Osseuse" : currentLang === "ru" ? "Связанные руководства по трансплантации костного мозга" : "Related BMT Guides & Specialty Hub");
+                  const ctaTitle = isLiver
+                    ? (currentLang === "ar" ? "هل تحتاج لتقدير تكلفة زراعة الكبد أو خطاب التأشيرة الطبية؟" : currentLang === "fr" ? "Besoin d'un devis greffe du foie ou d'une lettre VIL ?" : currentLang === "ru" ? "Нужна смета на пересадку печени и приглашение для визы?" : "Need a Written Liver Transplant Quote or Medical Visa Invitation Letter?")
+                    : (currentLang === "ar" ? "هل تحتاج لتقدير تكلفة زراعة النخاع أو خطاب التأشيرة الطبية؟" : currentLang === "fr" ? "Besoin d'un devis BMT ou d'une lettre de visa médical ?" : currentLang === "ru" ? "Нужна смета на ТКМ и приглашение для медицинской визы?" : "Need a Written BMT Cost Quote or Medical Visa Invitation Letter?");
+                  const ctaDesc = isLiver
+                    ? (currentLang === "ar" ? "أرسل تقارير الكبد والأشعة MELD مباشرة عبر واتساب لتقييم مجاني خلال 24 ساعة." : currentLang === "fr" ? "Envoyez vos bilans hépatiques et score MELD sur WhatsApp pour un avis gratuit sous 24h." : currentLang === "ru" ? "Отправьте анализы печени и MELD в WhatsApp — ответ врачей и виза VIL за 24–48 часов." : "Message our Liver Transplant desk on WhatsApp for 24-hour surgeon review and free MED/MED-X Visa Letters.")
+                    : (currentLang === "ar" ? "أرسل تقارير فحص الدم و HLA مباشرة عبر واتساب لتقييم مجاني خلال 24 ساعة." : currentLang === "fr" ? "Envoyez vos bilans et typage HLA sur WhatsApp pour un avis gratuit sous 24h." : currentLang === "ru" ? "Отправьте выписки и HLA-тест в WhatsApp — ответ врачей и виза VIL за 24–48 часов." : "Message our BMT coordination desk on WhatsApp for 24-hour specialist evaluation and free MED/MED-X Visa Letters.");
+                  return (
                   <div className="my-8 space-y-5">
                     <div className="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200">
                       <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-3">
-                        {currentLang === "ar"
-                          ? "أدلة زراعة نخاع العظم ذات الصلة"
-                          : currentLang === "fr"
-                          ? "Guides Connexes sur la Greffe de Moelle Osseuse"
-                          : currentLang === "ru"
-                          ? "Связанные руководства по трансплантации костного мозга"
-                          : "Related BMT Guides & Specialty Hub"}
+                        {sectionHeading}
                       </h3>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
-                        <Link to={localizeUrl("/treatments/bone-marrow-transplant")} className="p-3 rounded-xl bg-white border border-slate-200 hover:border-teal-500 font-semibold text-teal-800 transition-colors">
-                          Bone Marrow Transplant (BMT) in India →
+                        <Link to={localizeUrl(hubHref)} className="p-3 rounded-xl bg-white border border-slate-200 hover:border-teal-500 font-semibold text-teal-800 transition-colors">
+                          {hubLabel} →
                         </Link>
                         {blogsData
-                          .filter((b) => b.id !== rawBlog.id && (b.treatmentId === "bone-marrow-transplant" || b.slug === "indian-medical-visa-guide-documents-invitation-letter"))
+                          .filter((b) => b.id !== rawBlog.id && (b.treatmentId === rawBlog.treatmentId || b.slug === "indian-medical-visa-guide-documents-invitation-letter"))
                           .map((b) => (
                             <Link key={b.id} to={localizeUrl(`/blog/${b.slug}`)} className="p-3 rounded-xl bg-white border border-slate-200 hover:border-teal-500 font-semibold text-slate-800 hover:text-teal-800 transition-colors">
                               {getLocalizedBlog(b, currentLang).h1Title} →
@@ -629,24 +643,8 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
 
                     <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-[#08221E] to-[#0f3f36] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-teal-800">
                       <div>
-                        <h4 className="text-sm sm:text-base font-extrabold">
-                          {currentLang === "ar"
-                            ? "هل تحتاج لتقدير تكلفة زراعة النخاع أو خطاب التأشيرة الطبية؟"
-                            : currentLang === "fr"
-                            ? "Besoin d'un devis BMT ou d'une lettre de visa médical ?"
-                            : currentLang === "ru"
-                            ? "Нужна смета на ТКМ и приглашение для медицинской визы?"
-                            : "Need a Written BMT Cost Quote or Medical Visa Invitation Letter?"}
-                        </h4>
-                        <p className="text-xs text-slate-200 mt-1">
-                          {currentLang === "ar"
-                            ? "أرسل تقارير فحص الدم و HLA مباشرة عبر واتساب لتقييم مجاني خلال 24 ساعة."
-                            : currentLang === "fr"
-                            ? "Envoyez vos bilans et typage HLA sur WhatsApp pour un avis gratuit sous 24h."
-                            : currentLang === "ru"
-                            ? "Отправьте выписки и HLA-тест в WhatsApp — ответ врачей и виза VIL за 24–48 часов."
-                            : "Message our BMT coordination desk on WhatsApp for 24-hour specialist evaluation and free MED/MED-X Visa Letters."}
-                        </p>
+                        <h4 className="text-sm sm:text-base font-extrabold">{ctaTitle}</h4>
+                        <p className="text-xs text-slate-200 mt-1">{ctaDesc}</p>
                       </div>
                       <a
                         href={whatsappInquiryUrl}
@@ -659,7 +657,8 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
                       </a>
                     </div>
                   </div>
-                )}
+                  );
+                })()}
 
                 {/* FAQ Section */}
               {blog.faqs && blog.faqs.length > 0 && (

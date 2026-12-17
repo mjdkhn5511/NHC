@@ -103,6 +103,18 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
         .map((s) => blogsData.find((b) => b.slug === s))
         .filter((b): b is NonNullable<typeof b> => Boolean(b));
     }
+    if (treatment.slug === "liver-transplant") {
+      const liverSlugs = [
+        "liver-transplant-cost-india-international-patients",
+        "living-donor-liver-transplant-rules-documents-india",
+        "liver-transplant-success-rate-recovery-timeline-india",
+        "liver-transplant-cost-in-india-complete-guide",
+        "indian-medical-visa-guide-documents-invitation-letter",
+      ];
+      return liverSlugs
+        .map((s) => blogsData.find((b) => b.slug === s))
+        .filter((b): b is NonNullable<typeof b> => Boolean(b));
+    }
     return blogsData.filter((b) => b.treatmentId === treatment.slug || b.treatmentId === treatment.id).slice(0, 4);
   })();
 
@@ -435,6 +447,8 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
                     <h3 className="text-lg font-bold text-slate-900 mb-4">
                       {treatment.slug === "bone-marrow-transplant"
                         ? (currentLang === "ar" ? "أدلة زراعة نخاع العظم ذات الصلة" : currentLang === "fr" ? "Guides Connexes sur la Greffe de Moelle" : currentLang === "ru" ? "Полезные гайды по трансплантации костного мозга" : "Related BMT Guides & Resources")
+                        : treatment.slug === "liver-transplant"
+                        ? (currentLang === "ar" ? "أدلة زراعة الكبد ذات الصلة" : currentLang === "fr" ? "Guides Connexes sur la Greffe du Foie" : currentLang === "ru" ? "Полезные гайды по трансплантации печени" : "Related Liver Transplant Guides & Resources")
                         : (currentLang === "ar" ? "أدلة علاجية ذات صلة" : currentLang === "fr" ? "Guides Médicaux Connexes" : currentLang === "ru" ? "Полезные руководства" : "Related Treatment Guides")}
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
