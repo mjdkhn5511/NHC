@@ -10,6 +10,7 @@ interface SEOHeadProps {
   schemaData?: object;
   ogImage?: string;
   ogType?: string;
+  exactTitle?: boolean;
 }
 
 export const SEOHead: React.FC<SEOHeadProps> = ({
@@ -18,7 +19,8 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   canonicalUrl,
   schemaData,
   ogImage,
-  ogType = "website"
+  ogType = "website",
+  exactTitle = false
 }) => {
   const { currentLang } = useLanguage();
   const location = useLocation();
@@ -48,7 +50,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
 
   useEffect(() => {
     // Front-loaded title for optimal Google SEO ranking (avoid duplicate brand suffix)
-    const finalTitle = title.includes("Nadwa") || title.includes("ندوة")
+    const finalTitle = exactTitle || title.includes("Nadwa") || title.includes("ندوة")
       ? title
       : `${title} | Nadwa Healthcare`;
     document.title = finalTitle;

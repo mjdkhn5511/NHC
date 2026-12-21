@@ -105,6 +105,18 @@ function renderParagraphWithLinks(
 
   const matches: MatchItem[] = [];
 
+  // Parse explicit markdown-style internal links [Anchor Text](/path) first
+  const explicitRx = /\[([^\]]+)\]\((\/[a-z0-9\-/]*)\)/gi;
+  let em: RegExpExecArray | null;
+  while ((em = explicitRx.exec(text)) !== null) {
+    matches.push({
+      start: em.index,
+      end: em.index + em[0].length,
+      text: em[1],
+      url: em[2]
+    });
+  }
+
   for (const rule of rules) {
     const rx = new RegExp(rule.pattern.source, 'gi');
     let m: RegExpExecArray | null;
@@ -216,6 +228,39 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
     ? `https://www.nadwahealthcare.com/blog/${rawBlog.slug}`
     : `https://www.nadwahealthcare.com/${currentLang}/blog/${rawBlog.slug}`;
 
+  const isBoneMarrowArticle = rawBlog.slug === "what-is-bone-marrow-types-diseases-care-guide";
+
+  const renderBmtCostCallout = () => {
+    const costHref = localizeUrl("/blog/bone-marrow-transplant-cost-india-autologous-allogeneic");
+    const linkClass = "font-semibold text-teal-800 hover:text-teal-950 underline decoration-teal-500 underline-offset-2 transition-colors";
+    return (
+      <aside className="p-4 sm:p-5 rounded-2xl bg-teal-50/70 border border-teal-200 text-slate-800 text-xs sm:text-sm leading-relaxed shadow-2xs">
+        {currentLang === "ar" ? (
+          <>
+            هل تحتاج إلى تقدير للتكلفة؟ قارن باقات زراعة النخاع الذاتية والمتطابقة في أفضل مستشفيات الهند عبر دليل{" "}
+            <Link to={costHref} className={linkClass}>تكلفة زراعة نخاع العظم في الهند (2026)</Link>.
+          </>
+        ) : currentLang === "fr" ? (
+          <>
+            Besoin d&apos;une estimation ? Comparez les forfaits autologues et allogéniques dans les meilleurs hôpitaux indiens via notre guide{" "}
+            <Link to={costHref} className={linkClass}>Coût de la Greffe de Moelle Osseuse en Inde (2026)</Link>.
+          </>
+        ) : currentLang === "ru" ? (
+          <>
+            Нужна точная смета? Сравните пакеты аутологичной и аллогенной ТКМ в ведущих клиниках Индии в нашем руководстве{" "}
+            <Link to={costHref} className={linkClass}>Стоимость пересадки костного мозга в Индии (2026)</Link>.
+          </>
+        ) : (
+          <>
+            Need a cost estimate? Compare Autologous &amp; Allogeneic packages at top Indian hospitals in our{" "}
+            <Link to={costHref} className={linkClass}>Bone Marrow Transplant Cost in India (2026)</Link>{" "}
+            guide.
+          </>
+        )}
+      </aside>
+    );
+  };
+
   // Schema.org Structured Data
   const schemaData = {
     "@context": "https://schema.org",
@@ -269,7 +314,12 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
   return (
     <>
       <SEOHead
-        title={`${blog.h1Title} | Nadwa Healthcare`}
+        title={
+          rawBlog.exactMetaTitle && currentLang === "en"
+            ? blog.metaTitle
+            : `${blog.h1Title} | Nadwa Healthcare`
+        }
+        exactTitle={Boolean(rawBlog.exactMetaTitle && currentLang === "en")}
         description={blog.metaDescription || blog.summary}
         canonicalUrl={canonicalUrl}
         schemaData={schemaData}
@@ -445,7 +495,8 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
               {/* Article Content Sections */}
               <div className="space-y-10 text-slate-800 leading-relaxed">
                 {blog.sections.map((section, sIdx) => (
-                  <section key={sIdx} id={`section-${sIdx}`} className="space-y-4 scroll-mt-24">
+                  <React.Fragment key={sIdx}>
+                  <section id={`section-${sIdx}`} className="space-y-4 scroll-mt-24">
                     <h2 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight border-b border-slate-100 pb-2">
                       {section.h2}
                     </h2>
@@ -462,7 +513,7 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
                         {section.bulletPoints.map((b, bIdx) => (
                           <li key={bIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
                             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                            <span>{b}</span>
+                            <span>{renderParagraphWithLinks(b, localizeUrl, treatmentUrl, treatmentKeywords)}</span>
                           </li>
                         ))}
                       </ul>
@@ -602,6 +653,8 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
                       </div>
                     ))}
                   </section>
+                  {isBoneMarrowArticle && sIdx === 0 && renderBmtCostCallout()}
+                  </React.Fragment>
                 ))}
               </div>
 
@@ -681,6 +734,8 @@ export const BlogDetails: React.FC<BlogDetailsProps> = ({ onOpenConsultation: _o
                   </div>
                 </div>
               )}
+
+              {isBoneMarrowArticle && renderBmtCostCallout()}
 
               {/* Related Treatment Guides */}
               <div className="pt-10 border-t border-slate-200">

@@ -28,6 +28,7 @@ import { buildPhysicianSchema, getHospitalPostalMeta } from '../utils/schemaHelp
 interface PageMetadata {
   route: string; // e.g. "/doctors/dr-anant-kumar" or "/ar/hospitals"
   title: string;
+  exactTitle?: boolean;
   description: string;
   canonicalUrl: string;
   ogImage?: string;
@@ -1548,7 +1549,14 @@ function getDoctorsExtraHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
     ? 'Ведущий уролог и трансплантолог Индии: более 3500 пересадок почек и роботических операций.'
     : 'One of India\'s foremost urologists and kidney transplant surgeons. Performed over 3,500 kidney transplants with international acclaim.';
   const viewDoc = isAr ? 'الملف الشخصي' : isFr ? 'Voir profil' : isRu ? 'Профиль врача' : 'View Profile';
-  const reqCons = isAr ? 'طلب استشارة' : isFr ? 'Consulter' : isRu ? 'Консультация' : 'Consult Doctor';
+  const reqCons = isAr ? 'استشارة فيديو' : isFr ? 'Téléconsultation' : isRu ? 'Видеоконсультация' : 'Video Consult';
+  const bookVideoWhatsapp = isAr
+    ? 'احجز استشارة فيديو / واتساب'
+    : isFr
+    ? 'Téléconsultation / WhatsApp'
+    : isRu
+    ? 'Видеоконсультация / WhatsApp'
+    : 'Book Video Consultation / WhatsApp';
 
   return `
     <section class="py-8 bg-slate-50 border-b border-slate-200">
@@ -1632,18 +1640,24 @@ function getDoctorsExtraHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
                   ${drAnantDesc}
                 </p>
               </div>
-              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2">
-                <a href="${prefix}/doctors/dr-anant-kumar" class="flex-1 text-center py-2.5 px-3 rounded-xl border border-slate-300 text-xs font-bold text-slate-700">
-                  ${viewDoc}
-                </a>
-                <a href="${prefix}/doctors/dr-anant-kumar" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold shadow-sm">
-                  <span>${reqCons}</span>
+              <div class="mt-5 pt-4 border-t border-slate-100 space-y-2">
+                <div class="flex items-center gap-2">
+                  <a href="${prefix}/doctors/dr-anant-kumar" class="flex-1 text-center py-2.5 px-3 rounded-xl border border-slate-300 text-xs font-bold text-slate-700">
+                    ${viewDoc}
+                  </a>
+                  <a href="${prefix}/doctors/dr-anant-kumar" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold shadow-sm">
+                    <span>${reqCons}</span>
+                  </a>
+                </div>
+                <a href="https://wa.me/919648578320?text=${encodeURIComponent('Hello NHC, I would like to book a Video Consultation / check OPD fees with Dr. Anant Kumar (Max Super Speciality Hospital, Saket).')}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs">
+                  <span>${bookVideoWhatsapp}</span>
                 </a>
               </div>
             </div>
           </div>
           ${doctorsData.filter(d => d.slug !== 'dr-anant-kumar').slice(0, 8).map(doc => {
             const locD = getLocalizedDoctor(doc, lang);
+            const waHref = `https://wa.me/919648578320?text=${encodeURIComponent(`Hello NHC, I would like to book a Video Consultation / check OPD fees with ${doc.name} (${doc.hospitalName}).`)}`;
             return `
             <article class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm flex flex-col justify-between">
               <div>
@@ -1652,9 +1666,14 @@ function getDoctorsExtraHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
                 <p class="text-xs text-slate-600 mt-1">${escapeHtml(locD.designation)} — ${escapeHtml(getLocalizedHospitalName(doc.hospitalName, lang))}</p>
                 <p class="text-xs text-slate-600 mt-2 leading-relaxed">${escapeHtml(locD.bio)}</p>
               </div>
-              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
-                <span class="text-slate-700">${escapeHtml(locD.experienceFormatted)}</span>
-                <a href="${prefix}/doctors/${doc.slug}" class="text-teal-700 hover:underline">${viewDoc}</a>
+              <div class="mt-4 pt-3 border-t border-slate-100 space-y-2 text-xs font-bold">
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-700">${escapeHtml(locD.experienceFormatted)}</span>
+                  <a href="${prefix}/doctors/${doc.slug}" class="text-teal-700 hover:underline">${viewDoc}</a>
+                </div>
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold">
+                  <span>${bookVideoWhatsapp}</span>
+                </a>
               </div>
             </article>`;
           }).join('')}
@@ -2552,7 +2571,14 @@ function getCriticalHospitalDetailsHtml(hosp: any, lang: 'en' | 'ar' | 'fr' | 'r
 }
 
 function renderBlogTextWithInternalLinks(text: string, prefix: string): string {
-  let safe = escapeHtml(text);
+  const explicitLinks: string[] = [];
+  const withPlaceholders = text.replace(/\[([^\]]+)\]\((\/[a-z0-9\-/]*)\)/gi, (_m, label, url) => {
+    const idx = explicitLinks.length;
+    const targetHref = url === '/' ? (prefix || '/') : `${prefix}${url}`;
+    explicitLinks.push(`<a href="${targetHref}" class="text-teal-700 font-semibold hover:underline">${escapeHtml(label)}</a>`);
+    return `@@EXPLICIT_LINK_${idx}@@`;
+  });
+  let safe = escapeHtml(withPlaceholders);
   safe = safe.replace(/Dr\.?\s+Ashok Rajgopal/g, `<a href="${prefix}/doctors/dr-ashok-rajgopal" class="text-teal-700 font-semibold hover:underline">Dr. Ashok Rajgopal</a>`);
   safe = safe.replace(/Dr\.?\s+Naresh Trehan/g, `<a href="${prefix}/doctors/dr-naresh-trehan" class="text-teal-700 font-semibold hover:underline">Dr. Naresh Trehan</a>`);
   safe = safe.replace(/Dr\.?\s+Ashok Seth/g, `<a href="${prefix}/doctors/dr-ashok-seth" class="text-teal-700 font-semibold hover:underline">Dr. Ashok Seth</a>`);
@@ -2577,6 +2603,7 @@ function renderBlogTextWithInternalLinks(text: string, prefix: string): string {
   safe = safe.replace(/What is Bone Marrow(?:\s+guide)?/g, (m) => `<a href="${prefix}/blog/what-is-bone-marrow-types-diseases-care-guide" class="text-teal-700 font-semibold hover:underline">${m}</a>`);
   safe = safe.replace(/Bone Marrow Transplant in India/g, `<a href="${prefix}/treatments/bone-marrow-transplant" class="text-teal-700 font-semibold hover:underline">Bone Marrow Transplant in India</a>`);
   safe = safe.replace(/Indian Medical Visa guide/g, `<a href="${prefix}/blog/indian-medical-visa-guide-documents-invitation-letter" class="text-teal-700 font-semibold hover:underline">Indian Medical Visa guide</a>`);
+  safe = safe.replace(/@@EXPLICIT_LINK_(\d+)@@/g, (_m, idxStr) => explicitLinks[Number(idxStr)] || '');
   return safe;
 }
 
@@ -2609,6 +2636,19 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
   const thBestFor = isAr ? 'الأفضل لـ' : isFr ? 'Idéal pour' : isRu ? 'Для каких целей' : 'Best For';
   const thValidity = isAr ? 'الصلاحية وعدد الدخول' : isFr ? 'Validité & Entrées' : isRu ? 'Срок действия и въезд' : 'Validity & Entries';
   const thProcessingTime = isAr ? 'مدة المعالجة' : isFr ? 'Délai de traitement' : isRu ? 'Срок оформления' : 'Processing Time';
+  const isBmtIntroBlog = blog.slug === 'what-is-bone-marrow-types-diseases-care-guide';
+  const bmtCostHref = `${prefix}/blog/bone-marrow-transplant-cost-india-autologous-allogeneic`;
+  const renderBmtCalloutHtml = () => {
+    const linkClass = 'font-semibold text-teal-800 hover:underline';
+    const body = isAr
+      ? `هل تحتاج إلى تقدير للتكلفة؟ قارن باقات زراعة النخاع الذاتية والمتطابقة في أفضل مستشفيات الهند عبر دليل <a href="${bmtCostHref}" class="${linkClass}">تكلفة زراعة نخاع العظم في الهند (2026)</a>.`
+      : isFr
+      ? `Besoin d&#39;une estimation ? Comparez les forfaits autologues et allogéniques dans les meilleurs hôpitaux indiens via notre guide <a href="${bmtCostHref}" class="${linkClass}">Coût de la Greffe de Moelle Osseuse en Inde (2026)</a>.`
+      : isRu
+      ? `Нужна точная смета? Сравните пакеты аутологичной и аллогенной ТКМ в ведущих клиниках Индии в нашем руководстве <a href="${bmtCostHref}" class="${linkClass}">Стоимость пересадки костного мозга в Индии (2026)</a>.`
+      : `Need a cost estimate? Compare Autologous &amp; Allogeneic packages at top Indian hospitals in our <a href="${bmtCostHref}" class="${linkClass}">Bone Marrow Transplant Cost in India (2026)</a> guide.`;
+    return `<aside class="my-6 p-4 sm:p-5 rounded-2xl bg-teal-50/70 border border-teal-200 text-slate-800 text-xs sm:text-sm leading-relaxed">${body}</aside>`;
+  };
 
   return `
   <div class="min-h-screen flex flex-col bg-white w-full max-w-full overflow-x-hidden relative">
@@ -2688,7 +2728,7 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
             </div>
 
             <!-- Blog Content Sections -->
-            ${(loc.sections || blog.sections || []).map((sec: any) => `
+            ${(loc.sections || blog.sections || []).map((sec: any, sIdx: number) => `
               <section class="mb-10 text-start">
                 <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4 pb-2 border-b border-slate-200">
                   ${escapeHtml(sec.h2)}
@@ -2791,7 +2831,7 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
                     ${sec.bulletPoints.map((bp: string) => `
                       <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
                         <span class="text-teal-600 font-bold">•</span>
-                        <span>${escapeHtml(bp)}</span>
+                        <span>${renderBlogTextWithInternalLinks(bp, prefix)}</span>
                       </li>
                     `).join('')}
                   </ul>
@@ -2812,6 +2852,7 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
                   </div>
                 ` : ''}
               </section>
+              ${isBmtIntroBlog && sIdx === 0 ? renderBmtCalloutHtml() : ''}
             `).join('')}
 
             ${(blog.treatmentId === 'bone-marrow-transplant' || blog.treatmentId === 'liver-transplant') ? (() => {
@@ -2872,6 +2913,8 @@ function getCriticalBlogDetailsHtml(blog: any, lang: 'en' | 'ar' | 'fr' | 'ru'):
               </section>
             ` : ''}
 
+            ${isBmtIntroBlog ? renderBmtCalloutHtml() : ''}
+
             <!-- Consultation Banner -->
             <section class="my-10 p-6 sm:p-8 rounded-3xl bg-[#08221E] text-white text-center">
               <h2 class="text-xl sm:text-2xl font-black mb-3">
@@ -2905,9 +2948,9 @@ function renderHtml(templateHtml: string, meta: PageMetadata): string {
 
   html = html.replace(/<html\b[^>]*>/i, `<html lang="${lang}" dir="${dir}">`);
 
-  // 1. Replace Title (guaranteed <= 60 characters for SEO / Semrush)
+  // 1. Replace Title (guaranteed <= 60 characters unless exactTitle is explicitly requested)
   let finalTitle = escapeHtml(meta.title);
-  if (finalTitle.length > 60) {
+  if (!meta.exactTitle && finalTitle.length > 60) {
     finalTitle = finalTitle.slice(0, 60).replace(/&[a-z0-9#]*$/i, '').trim();
   }
   html = html.replace(/<title>.*?<\/title>/is, `<title>${finalTitle}</title>`);
@@ -3280,8 +3323,9 @@ export function prerenderSSGPlugin(): Plugin {
         },
         {
           route: '/doctors',
-          title: 'Best Doctors and Top Surgeons in India | Nadwa Healthcare',
-          description: 'Consult renowned surgeons, cardiologists, oncologists, and organ transplant specialists across premier JCI & NABH accredited hospitals in Delhi NCR. 100% free medical visa invitation assistance.',
+          title: 'Top Indian Doctors for International Patients | Fees & Consultation',
+          exactTitle: true,
+          description: "Connect with India's leading doctors like Dr. Naresh Trehan, Dr. Ashok Rajgopal, Dr. Ashok Seth & Dr. Aditya Gupta. Book appointments & online opinions via WhatsApp.",
           canonicalUrl: 'https://www.nadwahealthcare.com/doctors'
         },
         {
@@ -3854,10 +3898,14 @@ export function prerenderSSGPlugin(): Plugin {
 
       // H. All Blogs (Dynamic Treatment & Comparison Blogs)
       blogsData.forEach((blog) => {
-        const rawTitle = blog.metaTitle.includes('|')
+        const rawTitle = blog.exactMetaTitle
+          ? blog.metaTitle
+          : blog.metaTitle.includes('|')
           ? blog.metaTitle
           : (blog.metaTitle.length > 50 ? blog.metaTitle : `${blog.metaTitle} | Nadwa`);
-        const safeTitle = rawTitle.length <= 56 ? rawTitle : rawTitle.slice(0, 56);
+        const safeTitle = blog.exactMetaTitle
+          ? rawTitle
+          : (rawTitle.length <= 56 ? rawTitle : rawTitle.slice(0, 56));
 
         const buildBlogSchema = (
           blogUrl: string,
@@ -3918,6 +3966,7 @@ export function prerenderSSGPlugin(): Plugin {
         pages.push({
           route: `/blog/${blog.slug}`,
           title: safeTitle,
+          exactTitle: Boolean(blog.exactMetaTitle),
           description: blog.metaDescription,
           canonicalUrl: enBlogUrl,
           ogImage: blog.coverImage,

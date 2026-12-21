@@ -53,6 +53,7 @@ export interface BlogPost {
   secondaryKeywords: string[];
   searchIntent: string;
   metaTitle: string;
+  exactMetaTitle?: boolean;
   metaDescription: string;
   category: string;
   treatmentId: string;
@@ -226,9 +227,10 @@ export const blogsData: BlogPost[] = [
   {
     id: "cardiology-heart-surgery-india-cost-guide",
     slug: "heart-surgery-cost-in-india-guide",
-    h1Title: "Heart Surgery in India: Costs, Top Cardiac Hospitals & Recovery Guide for International Patients",
-    primaryKeyword: "heart surgery in india",
+    h1Title: "Heart Bypass Surgery & Heart Surgery Cost in India (2026): Top Hospitals & Recovery Guide",
+    primaryKeyword: "heart bypass surgery cost in india",
     secondaryKeywords: [
+      "heart surgery cost in india",
       "cardiac surgery cost in india",
       "bypass surgery cost in delhi",
       "heart bypass surgery india for foreigners",
@@ -238,9 +240,10 @@ export const blogsData: BlogPost[] = [
       "heart hospital delhi international patients",
       "medical visa for heart surgery india"
     ],
-    searchIntent: "Commercial Investigation & Informational — Patients from UAE, GCC, Africa, and Central Asia looking for advanced cardiac care in India.",
-    metaTitle: "Heart Surgery in India: Costs, Top Hospitals & Guide",
-    metaDescription: "2026 international guide to heart surgery in India. Compare CABG & valve surgery costs, top Delhi cardiac surgeons, and get free medical visa assistance.",
+    searchIntent: "Commercial Investigation & Informational — Patients from USA, UAE, GCC, Africa, and Central Asia comparing CABG & heart surgery costs in India.",
+    metaTitle: "Heart Bypass Surgery Cost in India (2026) | Top Hospitals",
+    exactMetaTitle: true,
+    metaDescription: "Affordable heart surgery & CABG costs in India (~$4,500–$7,500). Compare Medanta, Fortis & top cardiologists with free second opinion & visa support.",
     category: "Cardiology & Heart Surgery",
     treatmentId: "cardiology",
     badge: "Most Read Guide",
@@ -268,8 +271,8 @@ export const blogsData: BlogPost[] = [
       {
         h2: "Advanced Cardiac Care in India for International Patients",
         paragraphs: [
-          "Cardiovascular diseases remain among the leading health challenges worldwide, requiring timely intervention, cutting-edge surgical infrastructure, and highly skilled cardiac surgeons. For international patients facing exorbitant treatment costs or long waiting periods in their home countries, India has emerged as a premier global hub for advanced cardiac care.",
-          "Hospitals in metropolitan hubs such as Delhi NCR, Mumbai, and Chennai combine international accreditation with world-class clinical outcomes, offering procedures like Coronary Artery Bypass Grafting (CABG), valve repairs, and pediatric cardiac surgeries at a fraction of Western and GCC costs. Through structured medical facilitation by Nadwa Healthcare, foreign patients receive end-to-end guidance from initial doctor review to post-operative rehabilitation."
+          "Cardiovascular diseases remain among the leading health challenges worldwide, requiring timely intervention, cutting-edge surgical infrastructure, and highly skilled cardiac surgeons. For international and US patients comparing heart bypass surgery cost in India or broader heart surgery cost in India options against $70,000–$120,000 Western bills, accredited centers in India deliver CABG packages between $4,500 and $7,500 with JCI and NABH safety.",
+          "Hospitals in metropolitan hubs such as Delhi NCR, Mumbai, and Chennai combine international accreditation with world-class clinical outcomes, offering procedures like Coronary Artery Bypass Grafting (CABG), valve repairs, and pediatric cardiac surgeries at a fraction of Western and GCC costs. Patients can review verified cardiac surgeons at [Medanta](/doctors) and [Fortis](/doctors), including [Dr. Naresh Trehan](/doctors) and [Dr. Ashok Seth](/doctors), with end-to-end free coordination through Nadwa Healthcare."
         ]
       },
       {
@@ -294,7 +297,7 @@ export const blogsData: BlogPost[] = [
         bulletPoints: [
           "Robotic & Minimally Invasive Cardiac Surgery (MICS): Allows surgeons to operate through small keyhole incisions between the ribs rather than opening the chest sternum. This significantly reduces blood loss, infection risk, and pain.",
           "Hybrid Operating Theaters: Equipped with advanced imaging to perform complex multi-disciplinary endovascular and open-heart procedures simultaneously under one sterile roof.",
-          "Leading Hospital Networks: Fortis Escorts Heart Institute, Indraprastha Apollo Hospitals, Medanta The Medicity, and Max Super Speciality Hospitals in Delhi NCR feature dedicated international patient lounges and board-certified cardiothoracic teams with decades of experience."
+          "Leading Hospital Networks & Cardiologists: [Fortis Escorts Heart Institute](/doctors), Indraprastha Apollo Hospitals, [Medanta – The Medicity](/doctors), and Max Super Speciality Hospitals in Delhi NCR feature dedicated international lounges and senior specialists including [Dr. Naresh Trehan](/doctors) and [Dr. Ashok Seth](/doctors). Browse verified cardiothoracic profiles on our [doctors directory](/doctors)."
         ]
       },
       {
@@ -338,8 +341,16 @@ export const blogsData: BlogPost[] = [
     ],
     faqs: [
       {
+        question: "What is the approximate heart bypass surgery (CABG) cost in India for US and international patients?",
+        answer: "An itemized Coronary Artery Bypass Grafting (CABG) package in Delhi NCR typically costs $4,500 to $7,500 USD—including surgeon fees, ICU care, room stay, and medicines—saving 80%–85% compared to $70,000–$120,000 in the USA."
+      },
+      {
         question: "How long must an international patient stay in India for bypass surgery?",
-        answer: "A typical cardiac journey in India spans 14 to 21 days. This covers pre-surgical diagnostics (1-3 days), hospital and ICU stay (4-7 days), and post-discharge recovery in a nearby hotel before your final echocardiogram and Fit to Fly certificate."
+        answer: "A typical cardiac journey in India spans 14 to 21 days. This covers pre-surgical diagnostics (1–3 days), hospital and ICU stay (4–7 days), and post-discharge recovery in a nearby hotel before your final echocardiogram and Fit to Fly certificate."
+      },
+      {
+        question: "How can I get an itemized heart surgery quote and Indian medical visa letter?",
+        answer: "Share the patient's angiogram or echo reports on WhatsApp (+91 96485 78320) with Nadwa Healthcare. Within 24–48 hours, we coordinate free second opinions from top cardiologists at Medanta and Fortis along with an official Visa Invitation Letter (VIL) for both patient and attendants (MED-X)."
       },
       {
         question: "Can an attendant accompany the cardiac patient to India?",
@@ -480,9 +491,11 @@ export const blogsData: BlogPost[] = [
   {
     id: "knee-hip-replacement-surgery-cost-india",
     slug: "knee-hip-replacement-surgery-cost-india",
-    h1Title: "Knee & Hip Replacement in India: Robotic Surgery, Costs & Hospital Stay Guide",
-    primaryKeyword: "knee replacement cost in india",
+    h1Title: "Robotic Knee & Hip Replacement Cost in India (2026): India vs. USA & Recovery Guide",
+    primaryKeyword: "robotic knee replacement india cost",
     secondaryKeywords: [
+      "knee replacement cost in india",
+      "joint replacement in india",
       "robotic knee replacement india",
       "hip replacement cost in delhi",
       "best joint replacement surgeon delhi ncr",
@@ -491,9 +504,10 @@ export const blogsData: BlogPost[] = [
       "knee surgery recovery time india",
       "medical visa for joint surgery india"
     ],
-    searchIntent: "Commercial Intent — Elderly patients and their adult children researching pain-free walking, robotic implant precision, and total joint replacement packages in India.",
-    metaTitle: "Knee and Hip Replacement in India: Robotic Surgery Costs",
-    metaDescription: "Guide to knee & hip replacement in India. Explore robotic joint surgery costs, recovery timelines, and top Delhi NCR orthopedic surgeons with free visa support.",
+    searchIntent: "Commercial Intent — US and international patients researching robotic knee & hip replacement costs in India, implant quality, and itemized packages.",
+    metaTitle: "Robotic Knee & Hip Replacement Cost in India (2026)",
+    exactMetaTitle: true,
+    metaDescription: "Compare robotic knee & hip replacement costs in India for US patients. Get itemized packages from top surgeons, recovery timelines & free WhatsApp quote.",
     category: "Orthopedics & Joint Replacement",
     treatmentId: "orthopedics",
     badge: "High Demand",
@@ -501,8 +515,8 @@ export const blogsData: BlogPost[] = [
     publishDate: "October 2026",
     author: "Nadwa Healthcare Clinical Coordination Desk",
     coverImage: "/images/orthopedics-joint.webp",
-    targetCountries: ["UAE", "Saudi Arabia", "Oman", "Qatar", "Kuwait", "Uzbekistan", "Russia"],
-    summary: "Walk comfortably again with AI-guided robotic knee and hip replacements in Delhi NCR. Discover US-FDA approved ceramic/titanium implants with 25+ year longevity at a fraction of Western costs.",
+    targetCountries: ["USA", "UAE", "Saudi Arabia", "Oman", "Qatar", "Kuwait", "Uzbekistan", "Russia"],
+    summary: "Compare India vs. USA robotic joint replacement costs: single robotic knee replacement in India ranges from $4,200–$5,500 (vs. $35,000–$50,000 in the USA) and total hip replacement costs $4,600–$6,200 (vs. $42,000–$58,000 in the USA) using identical US-FDA approved Stryker/Zimmer implants.",
     medicalTerms: [
       {
         term: "Robotic Total Knee Arthroplasty (TKA)",
@@ -519,11 +533,11 @@ export const blogsData: BlogPost[] = [
     ],
     sections: [
       {
-        h2: "Why Robotic Joint Replacement in Delhi NCR is Transforming Outcomes",
+        h2: "Why Robotic Joint Replacement in Delhi NCR is Transforming Outcomes (India vs. USA Cost Snapshot)",
         paragraphs: [
-          "Severe osteoarthritis, rheumatoid arthritis, and avascular necrosis can rob individuals of their independence, turning everyday movements such as climbing stairs, walking to the mosque or market, or getting out of a chair into constant pain. For international patients facing multi-year waiting lists or steep private surgical fees at home, Delhi NCR has become a premier destination for advanced joint arthroplasty.",
-          "India's leading orthopedic institutes utilize fourth-generation robotic platforms including Stryker Mako SmartRobotics, Zimmer Biomet ROSA Knee, and Smith & Nephew CORI surgical systems. Rather than relying solely on manual jigs, a 3D pre-operative CT bone model maps the patient's exact anatomy before a single millimeter of bone is shaved.",
-          "This computer-guided precision preserves healthy surrounding ligaments and soft tissues, balances knee tension across the full arc of motion, reduces blood loss, and significantly lowers post-operative pain. Most international patients take their first assisted steps with a walker within 12 to 24 hours of surgery."
+          "At a glance for US and international patients comparing India vs. USA costs: robotic unilateral knee replacement in India costs $4,200–$5,500 USD compared to $35,000–$50,000 USD in the United States, bilateral robotic knee replacement is $6,800–$8,800 USD (vs. $65,000–$88,000 USD in the USA), and total ceramic hip replacement costs $4,600–$6,200 USD (vs. $42,000–$58,000 USD in the USA)—representing 85% to 88% savings with identical US-FDA approved implants.",
+          "Severe osteoarthritis, rheumatoid arthritis, and avascular necrosis can rob individuals of their independence, turning everyday movements such as climbing stairs, walking, or getting out of a chair into constant pain. For patients facing high deductibles, multi-year waiting lists, or steep self-pay surgical bills, Delhi NCR has become a premier destination for advanced joint arthroplasty.",
+          "India's leading orthopedic institutes utilize fourth-generation robotic platforms including Stryker Mako SmartRobotics, Zimmer Biomet ROSA Knee, and Smith & Nephew CORI surgical systems. A 3D pre-operative CT bone model maps your exact anatomy before a single millimeter of bone is shaved, letting most international patients stand and walk with assistance within 12 to 24 hours."
         ],
         bulletPoints: [
           "Sub-millimeter 3D alignment lowers long-term implant loosening and revision rates",
@@ -589,20 +603,24 @@ export const blogsData: BlogPost[] = [
     ],
     faqs: [
       {
+        question: "What is the robotic knee & hip replacement cost in India for US and international patients?",
+        answer: "An all-inclusive robotic unilateral knee replacement package in India typically costs $4,200 to $5,500 USD (compared to $35,000–$50,000 in the USA), bilateral knee replacement costs $6,800 to $8,800 USD, and ceramic total hip replacement ranges from $4,600 to $6,200 USD—inclusive of imported US-FDA approved implants, robotic navigation, and 4–6 days of inpatient hospital care."
+      },
+      {
+        question: "What travel stay duration and hospital recovery should I plan for joint replacement in India?",
+        answer: "Hospital inpatient stay is typically 4 to 6 days with daily physiotherapy starting within 24 hours. We recommend planning 14 to 18 days in Delhi NCR for a single knee or hip replacement and 18 to 21 days for bilateral knee replacement before your surgeon issues Fit-to-Fly clearance."
+      },
+      {
+        question: "How do I get an itemized robotic surgery quote and Indian medical visa support?",
+        answer: "Send recent weight-bearing knee or hip X-rays on WhatsApp (+91 96485 78320) to Nadwa Healthcare. You will receive free treatment plans and itemized quotes from top Delhi NCR orthopedic surgeons along with a complimentary hospital Visa Invitation Letter (VIL) within 24–48 hours."
+      },
+      {
         question: "How long do modern robotic knee and hip implants last?",
         answer: "US-FDA approved cobalt-chromium, titanium, and ceramic implants accurately aligned through robotic navigation routinely function smoothly for 20 to 25+ years under normal daily activities."
       },
       {
-        question: "Can an international patient get both knees replaced in a single trip?",
-        answer: "Yes. If pre-operative cardiac, renal, and pulmonary evaluations are healthy, simultaneous or staged bilateral knee replacement can be completed safely during a single 16-to-21-day medical visit, saving duplicate flights and recovery periods."
-      },
-      {
         question: "Are imported implants from Stryker, Zimmer, or DePuy available in Delhi NCR?",
         answer: "Yes. Accredited Delhi NCR partner hospitals stock authentic, barcoded US-FDA approved prosthetics from Stryker, Zimmer Biomet, DePuy Synthes (Johnson & Johnson), and Smith & Nephew, and provide implant warranty documentation upon discharge."
-      },
-      {
-        question: "What travel stay duration should I plan for knee or hip replacement in India?",
-        answer: "We recommend planning 14 to 18 days for a single knee or hip replacement and 18 to 21 days for bilateral knee replacement so physiotherapy milestones, suture removal, and deep vein thrombosis (DVT) checks are completed before flying."
       }
     ]
   },
@@ -2052,7 +2070,7 @@ export const blogsData: BlogPost[] = [
   {
     id: "bone-marrow-transplant-cost-india-autologous-allogeneic",
     slug: "bone-marrow-transplant-cost-india-autologous-allogeneic",
-    h1Title: "Bone Marrow Transplant Cost in India: Autologous, Allogeneic & Haploidentical Breakdown (2026)",
+    h1Title: "Bone Marrow Transplant Cost in India (2026): Autologous, Allogeneic & Haploidentical Guide",
     primaryKeyword: "bone marrow transplant cost in india",
     secondaryKeywords: [
       "autologous bmt cost india",
@@ -2061,9 +2079,10 @@ export const blogsData: BlogPost[] = [
       "bmt cost in india for iraq yemen uae uzbekistan",
       "stem cell transplant package delhi ncr"
     ],
-    searchIntent: "High-Intent Commercial Cost & Treatment Comparison Guide — Families from Iraq, Yemen, UAE, and Uzbekistan comparing itemized USD package pricing for Autologous, Matched Sibling, and Haploidentical Bone Marrow Transplants in Delhi NCR.",
-    metaTitle: "BMT Cost in India: Autologous & Allogeneic USD Guide",
-    metaDescription: "Compare Bone Marrow Transplant cost in India: $15k-$18k Autologous, $22k-$30k Sibling Allogeneic, $32k-$45k Haplo BMT. Country guide for Iraq, Yemen, UAE & Uzbekistan.",
+    searchIntent: "High-Intent Commercial Cost & Treatment Comparison Guide — Patients from USA, UAE, Iraq, Yemen, and Uzbekistan comparing itemized USD pricing for Autologous, Matched Sibling, and Haploidentical Bone Marrow Transplants in India.",
+    metaTitle: "Bone Marrow Transplant Cost in India (2026): Full Guide",
+    exactMetaTitle: true,
+    metaDescription: "Compare Autologous & Allogeneic BMT costs in India (~$15,000–$35,000). Get a free doctor opinion, hospital estimate & fast medical visa help via WhatsApp.",
     category: "Oncology & Hematology",
     treatmentId: "bone-marrow-transplant",
     badge: "2026 BMT Cost Breakdown",
@@ -2097,6 +2116,11 @@ export const blogsData: BlogPost[] = [
         paragraphs: [
           "Total pricing for Bone Marrow Transplant in India depends primarily on stem cell donor compatibility, pre-transplant disease status, conditioning intensity, and inpatient isolation duration. Across leading JCI- and NABH-accredited Delhi NCR institutions such as Medanta – The Medicity, Indraprastha Apollo Hospital, and Fortis Memorial Research Institute, international patients receive clear, written institutional package estimates before boarding their flight.",
           "To understand basic marrow biology before selecting a transplant option, review our foundational What is Bone Marrow guide, or jump directly to our Bone Marrow Transplant in India specialty hub for hospital and specialist profiles."
+        ],
+        bulletPoints: [
+          "Autologous BMT (Own Stem Cells): ~$15,000 – $18,000 USD | Hospital Isolation: ~25–30 days | Total India Stay: 5–6 weeks",
+          "Matched Sibling Allogeneic BMT (10/10 Donor): ~$22,000 – $30,000 USD | HEPA Isolation: ~35–40 days | Total India Stay: 6–8 weeks",
+          "Haploidentical Allogeneic BMT (50% Family Match): ~$32,000 – $45,000 USD | HEPA Isolation: ~40–45 days | Total India Stay: 7–8 weeks"
         ],
         costTable: [
           { procedure: "Autologous Bone Marrow Transplant (30 Days)", indiaCostUsd: "$15,000 – $18,000", westernCostUsd: "$140,000 – $220,000", savingsPercentage: "89%" },
@@ -2151,6 +2175,18 @@ export const blogsData: BlogPost[] = [
     ],
     faqs: [
       {
+        question: "What is the approximate Bone Marrow Transplant cost in India for international and US patients?",
+        answer: "An all-inclusive BMT package at JCI/NABH-accredited Delhi NCR hospitals ranges from $15,000–$18,000 for Autologous BMT, $22,000–$30,000 for Matched Sibling Allogeneic BMT, and $32,000–$45,000 for Haploidentical BMT—saving 85%–90% compared to $140,000–$520,000 in the USA."
+      },
+      {
+        question: "What is the typical hospital stay and recovery duration for BMT in India?",
+        answer: "Inpatient HEPA-filtered isolation typically lasts 25–30 days for Autologous BMT and 35–45 days for Allogeneic BMT. Including pre-transplant evaluation and post-discharge weekly blood monitoring, international families should plan 5–6 weeks (Autologous) or 6–8 weeks (Allogeneic) total stay in Delhi NCR."
+      },
+      {
+        question: "How can I get an itemized BMT quote and Indian medical visa assistance?",
+        answer: "Share the patient's diagnosis, recent CBC, bone marrow biopsy report, and age via WhatsApp (+91 96485 78320) to Nadwa Healthcare. Within 24–48 hours, you receive free specialist opinions, itemized hospital estimates, and complimentary Medical (MED) & Attendant (MED-X) Visa Invitation Letters."
+      },
+      {
         question: "Why is Haploidentical BMT ($32,000–$45,000) costlier than Matched Sibling BMT ($22,000–$30,000)?",
         answer: "Haploidentical (half-matched) transplants require extra donor-specific antibody testing, post-transplant cyclophosphamide (PTCy) or T-cell modulation protocols, stronger antiviral/CMV prophylaxis, and slightly longer 40–45 day isolation monitoring."
       },
@@ -2161,14 +2197,6 @@ export const blogsData: BlogPost[] = [
       {
         question: "How much should a family budget for living costs in Delhi NCR during BMT recovery?",
         answer: "While the patient is inside the hospital isolation room (Weeks 2–5), the donor and caregiver can stay in a clean furnished apartment near the hospital for $35–$65 per day including kitchen access."
-      },
-      {
-        question: "Do patients from Iraq, Yemen, UAE, or Uzbekistan pay Nadwa Healthcare any service fee?",
-        answer: "No. Nadwa Healthcare charges zero service or markup fees. You pay all hospital charges directly to the hospital billing counter in USD or INR."
-      },
-      {
-        question: "Can I get a written cost estimate before testing family HLA compatibility in India?",
-        answer: "Yes. Share the patient's diagnosis, recent CBC, bone marrow biopsy report, and age via WhatsApp (+91 96485 78320) to receive doctor opinions and itemized Autologous vs Allogeneic quotes within 24–48 hours."
       }
     ]
   },

@@ -52,8 +52,17 @@ export const Doctors: React.FC<DoctorsProps> = ({ onOpenConsultation }) => {
   return (
     <main className="bg-white min-h-screen w-full max-w-full min-w-0">
       <SEOHead
-        title="Best Doctors & Top Surgeons in India | Nadwa Healthcare"
-        description={t("doctorsPage.desc", "Consult renowned Indian medical specialists and surgeons across Delhi NCR.")}
+        title={
+          currentLang === "en"
+            ? "Top Indian Doctors for International Patients | Fees & Consultation"
+            : "Best Doctors & Top Surgeons in India | Nadwa Healthcare"
+        }
+        exactTitle={currentLang === "en"}
+        description={
+          currentLang === "en"
+            ? "Connect with India's leading doctors like Dr. Naresh Trehan, Dr. Ashok Rajgopal, Dr. Ashok Seth & Dr. Aditya Gupta. Book appointments & online opinions via WhatsApp."
+            : t("doctorsPage.desc", "Consult renowned Indian medical specialists and surgeons across Delhi NCR.")
+        }
         canonicalUrl={`https://www.nadwahealthcare.com${localizeUrl('/doctors')}`}
       />
 
