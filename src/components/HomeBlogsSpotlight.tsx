@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen } from "lucide-react";
-import { blogsData } from "../data/blogsData";
+import { homeBlogsSummary } from "../data/homeBlogsSummary";
 import { Image } from "./Image";
 import { useLanguage } from "../context/LanguageContext";
 
@@ -39,7 +39,7 @@ export const HomeBlogsSpotlight: React.FC<HomeBlogsSpotlightProps> = ({ onOpenCo
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {blogsData.slice(0, 3).map((blog) => (
+          {homeBlogsSummary.map((blog) => (
             <article
               key={blog.id}
               className="bg-white rounded-3xl border border-slate-200 shadow-xs hover:shadow-xl hover:border-teal-400 transition-all duration-300 flex flex-col overflow-hidden group"

@@ -8,6 +8,7 @@ import { WhyChooseSection } from "../components/WhyChooseSection";
 import { TreatmentCard } from "../components/TreatmentCard";
 import { HospitalCard } from "../components/HospitalCard";
 import { DoctorCard } from "../components/DoctorCard";
+import { DeferredSection } from "../components/DeferredSection";
 import { treatmentsData } from "../data/treatmentsData";
 import { hospitalsData } from "../data/hospitalsData";
 import { doctorsData } from "../data/doctorsData";
@@ -175,9 +176,11 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
       </section>
 
       {/* 4.5 Dedicated Free Medical Visa for India Section */}
-      <Suspense fallback={null}>
-        <MedicalVisaSection onOpenConsultation={() => onOpenConsultation("Medical Visa Assistance")} />
-      </Suspense>
+      <DeferredSection minHeightClass="min-h-[520px]">
+        <Suspense fallback={<div className="min-h-[520px] w-full bg-slate-50/40" />}>
+          <MedicalVisaSection onOpenConsultation={() => onOpenConsultation("Medical Visa Assistance")} />
+        </Suspense>
+      </DeferredSection>
 
       {/* 5. Delhi NCR Hospital Directory Spotlight */}
       <section className="py-16 sm:py-24 bg-slate-50/70 border-y border-slate-200/80 content-auto">
@@ -419,14 +422,18 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
       </section>
 
       {/* 8.5 Medical Travel Guides & Blogs Spotlight */}
-      <Suspense fallback={null}>
-        <HomeBlogsSpotlight onOpenConsultation={onOpenConsultation} />
-      </Suspense>
+      <DeferredSection minHeightClass="min-h-[560px]">
+        <Suspense fallback={<div className="min-h-[560px] w-full bg-white border-t border-slate-100" />}>
+          <HomeBlogsSpotlight onOpenConsultation={onOpenConsultation} />
+        </Suspense>
+      </DeferredSection>
 
       {/* 8.8 Comprehensive Medical Tourism SEO Knowledge Base & FAQs */}
-      <Suspense fallback={null}>
-        <HomeSeoOverview />
-      </Suspense>
+      <DeferredSection minHeightClass="min-h-[640px]">
+        <Suspense fallback={<div className="min-h-[640px] w-full bg-slate-50/80 border-t border-slate-200" />}>
+          <HomeSeoOverview />
+        </Suspense>
+      </DeferredSection>
 
       {/* 9. Prominent Consultation & Medical Enquiry Section */}
       <section className="py-16 sm:py-24 bg-gradient-to-b from-slate-50 to-teal-50/40 relative content-auto">
@@ -446,9 +453,11 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
           </div>
 
           <div className="max-w-md mx-auto">
-            <Suspense fallback={<div className="h-[430px] rounded-3xl bg-[#ebf9f6] border border-[#bae8dc] animate-pulse" />}>
-              <EnquiryForm />
-            </Suspense>
+            <DeferredSection minHeightClass="min-h-[430px]">
+              <Suspense fallback={<div className="h-[430px] rounded-3xl bg-[#ebf9f6] border border-[#bae8dc] animate-pulse" />}>
+                <EnquiryForm />
+              </Suspense>
+            </DeferredSection>
           </div>
         </div>
       </section>
@@ -469,9 +478,11 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
             </p>
           </div>
 
-          <Suspense fallback={<div className="h-64 rounded-2xl bg-slate-50 animate-pulse" />}>
-            <FAQAccordion limit={5} showSearch={false} />
-          </Suspense>
+          <DeferredSection minHeightClass="min-h-[256px]">
+            <Suspense fallback={<div className="h-64 rounded-2xl bg-slate-50 animate-pulse" />}>
+              <FAQAccordion limit={5} showSearch={false} />
+            </Suspense>
+          </DeferredSection>
 
           <div className="mt-8 text-center">
             <Link

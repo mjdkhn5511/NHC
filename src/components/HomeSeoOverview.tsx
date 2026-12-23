@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { ChevronDown, HelpCircle, BookOpen } from "lucide-react";
 import { useLanguage } from "../context/LanguageContext";
-import { HOME_SEO_OVERVIEW } from "../data/seoContentData";
+import { HOME_SEO_OVERVIEW } from "../data/homeSeoOverviewData";
 
 export const HomeSeoOverview: React.FC = () => {
   const { currentLang } = useLanguage();
