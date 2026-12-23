@@ -2289,6 +2289,22 @@ function getCriticalDoctorDetailsHtml(doc: any, lang: 'en' | 'ar' | 'fr' | 'ru')
                     <div class="text-xs text-slate-700">
                       <strong>${isAr ? 'المستشفى:' : isFr ? 'Hôpital :' : isRu ? 'Клиника:' : 'Hospital:'}</strong> ${escapeHtml(displayHospitalHeading)} (${loc.city})
                     </div>
+                    ${doc.opdFeeInr && doc.opdFeeUsd ? `
+                    <div class="mt-2 p-3.5 rounded-2xl bg-teal-50/80 border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-start">
+                      <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-teal-800 block">
+                          ${isAr ? 'رسوم الاستشارة التقديرية (OPD)' : isFr ? 'Tarif de consultation indicatif (OPD)' : isRu ? 'Ориентировочная стоимость консультации' : 'OPD Consultation Fee (Est.)'}
+                        </span>
+                        <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">
+                          ${escapeHtml(doc.opdFeeInr)} <span class="text-xs font-semibold text-teal-800">(${escapeHtml(doc.opdFeeUsd)})</span>
+                        </div>
+                        ${doc.consultationSummary ? `<p class="text-[11px] text-slate-600 mt-0.5 leading-snug">${escapeHtml(doc.consultationSummary)}</p>` : ''}
+                      </div>
+                      <a href="https://wa.me/919648578320?text=${encodeURIComponent(`Hello NHC, I would like to confirm OPD fees and book an appointment with ${doc.name} at ${doc.hospitalName.split('–')[0].trim()}.`)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs whitespace-nowrap inline-flex items-center justify-center shrink-0">
+                        ${isAr ? 'تأكيد الرسوم والحجز' : isFr ? 'Confirmer & Réserver' : isRu ? 'Уточнить и записаться' : 'Confirm Fee & Book'}
+                      </a>
+                    </div>
+                    ` : ''}
                   </div>
                 </div>
 
@@ -3292,11 +3308,12 @@ export function prerenderSSGPlugin(): Plugin {
       let templateHtml = fs.readFileSync(indexPath, 'utf-8');
 
       const doctorCustomTitles: Record<string, string> = {
-        'dr-ashok-rajgopal': 'Dr. Ashok Rajgopal: Appointment, Fees & Medanta Gurugram',
-        'dr-naresh-trehan': 'Dr. Naresh Trehan: Appointment, OPD Fees & Medanta',
-        'dr-ashok-seth': 'Dr. Ashok Seth: Appointment, OPD Fees & Fortis Escorts',
+        'dr-ashok-rajgopal': 'Dr. Ashok Rajgopal OPD Fees (2026) | Medanta Appointment',
+        'dr-naresh-trehan': 'Dr. Naresh Trehan OPD Fees (2026) | Medanta Appointment',
+        'dr-ashok-seth': 'Dr. Ashok Seth OPD Fees (2026) | Fortis Escorts Booking',
         'dr-arvinder-soin': 'Dr. Arvinder Soin: Liver Appointment & Medanta Gurugram',
-        'dr-subhash-gupta': 'Dr. Subhash Gupta: Liver Transplant & Max Saket OPD',
+        'dr-subhash-gupta': 'Dr. Subhash Gupta OPD Fees (2026) | Max Saket Booking',
+        'dr-aditya-gupta': 'Dr. Aditya Gupta OPD Fees (2026) | Artemis Neuro Booking',
         'dr-rana-patir': 'Dr. Rana Patir: Spine & Neuro Appointment | Fortis FMRI',
         'dr-anant-kumar': 'Dr. Anant Kumar: Kidney Transplant & Max Hospital Saket',
         'dr-rajesh-ahlawat': 'Dr. Rajesh Ahlawat: Kidney & Urology | Medanta Gurugram',
@@ -3307,6 +3324,14 @@ export function prerenderSSGPlugin(): Plugin {
         'dr-subhash-jangid': 'Dr. Subhash Jangid: Knee Replacement | Fortis FMRI OPD',
         'dr-gaurav-kharya': 'Dr. Gaurav Kharya: Bone Marrow Transplant | Apollo Delhi',
         'dr-dharma-choudhary': 'Dr. Dharma Choudhary: BMT & Stem Cell | BLK-Max Delhi'
+      };
+
+      const doctorCustomDescriptions: Record<string, string> = {
+        'dr-ashok-rajgopal': 'Dr. Ashok Rajgopal consultation fee at Medanta Gurugram (₹2,000–₹3,000 / $25–$40). Knee replacement cost ($3k–$4.2k) & priority WhatsApp booking.',
+        'dr-naresh-trehan': 'Dr. Naresh Trehan consultation fee at Medanta Gurugram (₹2,500–₹3,500 / $30–$45). Bypass (CABG) cost ($4.2k–$6.8k) & priority WhatsApp booking.',
+        'dr-ashok-seth': 'Dr. Ashok Seth consultation fee at Fortis Escorts Delhi (₹2,500–₹3,500 / $30–$45). Angioplasty, TAVR costs & priority WhatsApp appointment.',
+        'dr-subhash-gupta': 'Dr. Subhash Gupta consultation fee at Max Saket Delhi (₹2,000–₹3,000 / $25–$40). Living donor liver transplant cost & WhatsApp appointment.',
+        'dr-aditya-gupta': 'Dr. Aditya Gupta consultation fee at Artemis Gurugram (₹2,000–₹3,000 / $25–$40). CyberKnife, DBS & brain tumor opinion via WhatsApp.'
       };
 
       const pages: PageMetadata[] = [];
@@ -3729,7 +3754,7 @@ export function prerenderSSGPlugin(): Plugin {
           : `${doc.name} Appointment & Fees | ${hospShort}`.slice(0, 58);
 
         const pageTitle = doctorCustomTitles[doc.slug] || defaultDoctorTitle;
-        const pageDescription = `Book direct appointment with ${doc.name} at ${hospShort}. Check consultation OPD fees, surgery cost estimates, verified reviews & free medical opinion.`.slice(0, 158);
+        const pageDescription = doctorCustomDescriptions[doc.slug] || `Book direct appointment with ${doc.name} at ${hospShort}. Check consultation OPD fees, surgery cost estimates, verified reviews & free medical opinion.`.slice(0, 158);
         const schema = buildPhysicianSchema({
           name: doc.name,
           jobTitle: doc.designation,
@@ -3747,6 +3772,7 @@ export function prerenderSSGPlugin(): Plugin {
         pages.push({
           route: `/doctors/${doc.slug}`,
           title: pageTitle,
+          exactTitle: Boolean(doctorCustomTitles[doc.slug]),
           description: pageDescription,
           canonicalUrl: localizedCanonical,
           ogImage: doc.image,

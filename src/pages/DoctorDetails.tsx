@@ -59,11 +59,12 @@ export const DoctorDetails: React.FC<DoctorDetailsProps> = ({ onOpenConsultation
   const hospShort = doctor.hospitalName.split("–")[0].trim();
 
   const doctorCustomTitles: Record<string, string> = {
-    "dr-ashok-rajgopal": "Dr. Ashok Rajgopal: Appointment, Fees & Medanta Gurugram",
-    "dr-naresh-trehan": "Dr. Naresh Trehan: Appointment, OPD Fees & Medanta",
-    "dr-ashok-seth": "Dr. Ashok Seth: Appointment, OPD Fees & Fortis Escorts",
+    "dr-ashok-rajgopal": "Dr. Ashok Rajgopal OPD Fees (2026) | Medanta Appointment",
+    "dr-naresh-trehan": "Dr. Naresh Trehan OPD Fees (2026) | Medanta Appointment",
+    "dr-ashok-seth": "Dr. Ashok Seth OPD Fees (2026) | Fortis Escorts Booking",
     "dr-arvinder-soin": "Dr. Arvinder Soin: Liver Appointment & Medanta Gurugram",
-    "dr-subhash-gupta": "Dr. Subhash Gupta: Liver Transplant & Max Saket OPD",
+    "dr-subhash-gupta": "Dr. Subhash Gupta OPD Fees (2026) | Max Saket Booking",
+    "dr-aditya-gupta": "Dr. Aditya Gupta OPD Fees (2026) | Artemis Neuro Booking",
     "dr-rana-patir": "Dr. Rana Patir: Spine & Neuro Appointment | Fortis FMRI",
     "dr-anant-kumar": "Dr. Anant Kumar: Kidney Transplant & Max Hospital Saket",
     "dr-rajesh-ahlawat": "Dr. Rajesh Ahlawat: Kidney & Urology | Medanta Gurugram",
@@ -76,12 +77,20 @@ export const DoctorDetails: React.FC<DoctorDetailsProps> = ({ onOpenConsultation
     "dr-dharma-choudhary": "Dr. Dharma Choudhary: BMT & Stem Cell | BLK-Max Delhi"
   };
 
+  const doctorCustomDescriptions: Record<string, string> = {
+    "dr-ashok-rajgopal": "Dr. Ashok Rajgopal consultation fee at Medanta Gurugram (₹2,000–₹3,000 / $25–$40). Knee replacement cost ($3k–$4.2k) & priority WhatsApp booking.",
+    "dr-naresh-trehan": "Dr. Naresh Trehan consultation fee at Medanta Gurugram (₹2,500–₹3,500 / $30–$45). Bypass (CABG) cost ($4.2k–$6.8k) & priority WhatsApp booking.",
+    "dr-ashok-seth": "Dr. Ashok Seth consultation fee at Fortis Escorts Delhi (₹2,500–₹3,500 / $30–$45). Angioplasty, TAVR costs & priority WhatsApp appointment.",
+    "dr-subhash-gupta": "Dr. Subhash Gupta consultation fee at Max Saket Delhi (₹2,000–₹3,000 / $25–$40). Living donor liver transplant cost & WhatsApp appointment.",
+    "dr-aditya-gupta": "Dr. Aditya Gupta consultation fee at Artemis Gurugram (₹2,000–₹3,000 / $25–$40). CyberKnife, DBS & brain tumor opinion via WhatsApp."
+  };
+
   const defaultTitle = `${doctor.name}: Appointment, OPD Fees & ${hospShort}`.length <= 58
     ? `${doctor.name}: Appointment, OPD Fees & ${hospShort}`
     : `${doctor.name} Appointment & Fees | ${hospShort}`.slice(0, 58);
 
   let seoTitle = doctorCustomTitles[doctor.slug] || defaultTitle;
-  let seoDesc = `Book direct consultation with ${doctor.name} at ${hospShort}. Check OPD fees, surgery cost estimates, verified reviews & free medical opinion via Nadwa.`;
+  let seoDesc = doctorCustomDescriptions[doctor.slug] || `Book direct consultation with ${doctor.name} at ${hospShort}. Check OPD fees, surgery cost estimates, verified reviews & free medical opinion via Nadwa.`;
 
   const localizedDoctorSeo = currentLang !== "en"
     ? getLocalizedDoctorSeoMeta(doctor, currentLang, localizedDoctor.designation, localizedDoctor.specialty)
@@ -117,6 +126,7 @@ export const DoctorDetails: React.FC<DoctorDetailsProps> = ({ onOpenConsultation
     <div className="bg-white min-h-screen w-full max-w-full min-w-0">
       <SEOHead
         title={seoTitle}
+        exactTitle={currentLang === "en" && Boolean(doctorCustomTitles[doctor.slug])}
         description={seoDesc}
         canonicalUrl={localizedCanonicalUrl}
         schemaData={doctorSchema}
@@ -229,6 +239,34 @@ export const DoctorDetails: React.FC<DoctorDetailsProps> = ({ onOpenConsultation
                       {displayHospitalHeading} →
                     </Link>
                   </div>
+
+                  {doctor.opdFeeInr && doctor.opdFeeUsd && (
+                    <div className="mt-2 p-3.5 rounded-2xl bg-teal-50/80 border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-start">
+                      <div>
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-teal-800 block">
+                          {currentLang === "ar" ? "رسوم الاستشارة التقديرية (OPD)" : currentLang === "fr" ? "Tarif de consultation indicatif (OPD)" : currentLang === "ru" ? "Ориентировочная стоимость консультации" : "OPD Consultation Fee (Est.)"}
+                        </span>
+                        <div className="text-sm sm:text-base font-extrabold text-slate-900 mt-0.5">
+                          {doctor.opdFeeInr}{" "}
+                          <span className="text-xs font-semibold text-teal-800">({doctor.opdFeeUsd})</span>
+                        </div>
+                        {doctor.consultationSummary && (
+                          <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                            {doctor.consultationSummary}
+                          </p>
+                        )}
+                      </div>
+                      <a
+                        href={getWhatsAppUrl(`Hello NHC, I would like to confirm OPD fees and book an appointment with ${doctor.name} at ${hospShort}.`)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs whitespace-nowrap inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5 shrink-0" />
+                        <span>{currentLang === "ar" ? "تأكيد الرسوم والحجز" : currentLang === "fr" ? "Confirmer & Réserver" : currentLang === "ru" ? "Уточнить и записаться" : "Confirm Fee & Book"}</span>
+                      </a>
+                    </div>
+                  )}
                 </div>
               </div>
 

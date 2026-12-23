@@ -25,6 +25,9 @@ export interface DoctorItem {
   awardsAndAchievements: string[];
   memberships: string[];
   featured: boolean;
+  opdFeeInr?: string;
+  opdFeeUsd?: string;
+  consultationSummary?: string;
   highlights?: DoctorHighlight[];
   faqs?: DoctorFAQ[];
 }
@@ -60,6 +63,9 @@ export const doctorsData: DoctorItem[] = [
       "Society of Thoracic Surgeons (STS, USA)",
       "International Society for Minimally Invasive Cardiac Surgery"
     ],
+    opdFeeInr: "₹2,500 – ₹3,500",
+    opdFeeUsd: "$30 – $45 USD",
+    consultationSummary: "Indicative in-person OPD fee at Medanta Gurugram. Priority appointments & online heart second opinions via WhatsApp.",
     faqs: [
       {
         question: "What are Dr. Naresh Trehan's OPD consultation fees and appointment schedule at Medanta Gurugram?",
@@ -106,6 +112,9 @@ export const doctorsData: DoctorItem[] = [
       "Fellow of American College of Cardiology (FACC)",
       "Society for Cardiovascular Angiography and Interventions (FSCAI)"
     ],
+    opdFeeInr: "₹2,500 – ₹3,500",
+    opdFeeUsd: "$30 – $45 USD",
+    consultationSummary: "Indicative in-person OPD fee at Fortis Escorts, New Delhi. Angiogram second opinions & priority booking via WhatsApp.",
     faqs: [
       {
         question: "What are Dr. Ashok Seth's OPD consultation fees at Fortis Escorts Heart Institute?",
@@ -179,6 +188,9 @@ export const doctorsData: DoctorItem[] = [
       "International Hepato-Pancreato-Biliary Association (IHPBA)",
       "Royal College of Physicians and Surgeons of Glasgow"
     ],
+    opdFeeInr: "₹2,000 – ₹3,000",
+    opdFeeUsd: "$25 – $40 USD",
+    consultationSummary: "Indicative in-person OPD fee at Max Hospital, Saket. Liver transplant donor-recipient reviews & booking via WhatsApp.",
     faqs: [
       {
         question: "What are Dr. Subhash Gupta's consultation fees at Max Super Speciality Hospital Saket?",
@@ -238,6 +250,9 @@ export const doctorsData: DoctorItem[] = [
       "Fellow of the International Medical Sciences Academy (FIMSA)",
       "Indian Orthopaedic Association (IOA)"
     ],
+    opdFeeInr: "₹2,000 – ₹3,000",
+    opdFeeUsd: "$25 – $40 USD",
+    consultationSummary: "Indicative in-person OPD fee at Medanta Gurugram. Knee & hip X-ray reviews & priority booking via WhatsApp.",
     faqs: [
       {
         question: "What are Dr. Ashok Rajgopal's OPD consultation fees and appointment process at Medanta Gurugram?",
@@ -674,7 +689,24 @@ export const doctorsData: DoctorItem[] = [
       "Neurological Society of India",
       "International Stereotactic Radiosurgery Society (ISRS)"
     ],
-    featured: false
+    featured: false,
+    opdFeeInr: "₹2,000 – ₹3,000",
+    opdFeeUsd: "$25 – $40 USD",
+    consultationSummary: "Indicative in-person OPD fee at Artemis Hospital, Gurugram. CyberKnife, DBS & brain tumor opinions via WhatsApp.",
+    faqs: [
+      {
+        question: "What are Dr. Aditya Gupta's OPD consultation fees at Artemis Hospital Gurugram?",
+        answer: "An indicative in-person OPD consultation with Dr. Aditya Gupta at Artemis Hospital (Gurugram) ranges from INR 2,000 to INR 3,000 ($25 – $40 USD). Confirm exact current slot availability and fees via WhatsApp (+91 96485 78320) with Nadwa Healthcare."
+      },
+      {
+        question: "What neurosurgical procedures does Dr. Aditya Gupta specialize in?",
+        answer: "Dr. Aditya Gupta specializes in CyberKnife robotic radiosurgery, Deep Brain Stimulation (DBS) for Parkinson's disease, brain tumor surgery, acoustic neuroma/skull base surgery, epilepsy surgery, and endoscopic pituitary surgery."
+      },
+      {
+        question: "How can international patients book an online opinion or appointment with Dr. Aditya Gupta?",
+        answer: "Send recent brain/spine MRI scans and medical reports on WhatsApp (+91 96485 78320). Nadwa Healthcare coordinates free pre-travel case reviews, priority OPD appointments, and complimentary Medical Visa Invitation Letters (VIL) within 24–48 hours."
+      }
+    ]
   },
   {
     id: "dr-randhir-sud",
