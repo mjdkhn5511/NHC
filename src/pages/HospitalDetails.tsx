@@ -63,9 +63,13 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
   );
 
   const hospMeta = getHospitalPostalMeta(hospital.slug, hospital.city, hospital.locationDetail, hospital.image);
-  const hospitalSchema = {
-    "@context": "https://schema.org",
+  const localizedCanonicalUrl = currentLang === "en"
+    ? `https://www.nadwahealthcare.com/hospitals/${hospital.slug}`
+    : `https://www.nadwahealthcare.com/${currentLang}/hospitals/${hospital.slug}`;
+
+  const hospitalNode = {
     "@type": "Hospital",
+    "@id": `${localizedCanonicalUrl}#hospital`,
     "name": hospital.name,
     "telephone": hospMeta.telephone,
     "address": {
@@ -78,22 +82,48 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
     },
     "medicalSpecialty": hospital.specialties,
     "description": localizedHospital.shortDesc,
-    "url": currentLang === "en" ? `https://www.nadwahealthcare.com/hospitals/${hospital.slug}` : `https://www.nadwahealthcare.com/${currentLang}/hospitals/${hospital.slug}`,
+    "url": localizedCanonicalUrl,
     "image": hospMeta.image
   };
 
-  const localizedCanonicalUrl = currentLang === "en"
-    ? `https://www.nadwahealthcare.com/hospitals/${hospital.slug}`
-    : `https://www.nadwahealthcare.com/${currentLang}/hospitals/${hospital.slug}`;
+  const hospitalSchema = localizedHospital.faqs && localizedHospital.faqs.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@graph": [
+          hospitalNode,
+          {
+            "@type": "FAQPage",
+            "@id": `${localizedCanonicalUrl}#faq`,
+            "mainEntity": localizedHospital.faqs.map((f) => ({
+              "@type": "Question",
+              "name": f.question,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": f.answer
+              }
+            }))
+          }
+        ]
+      }
+    : { "@context": "https://schema.org", ...hospitalNode };
+
+  const hospitalCustomSeo: Record<string, { title: string; description: string }> = {
+    "medanta-the-medicity": {
+      title: "Medanta – The Medicity Delhi NCR (2026) | Doctors & Fees",
+      description: "Medanta Gurugram (Delhi NCR) JCI/NABH hospital: 1,250+ beds, Dr. Naresh Trehan, Dr. Ashok Rajgopal & Dr. Soin. Free estimate & WhatsApp booking."
+    }
+  };
 
   const localizedHospSeo = getLocalizedHospitalSeoMeta(hospital, currentLang, localizedHospital.city, localizedHospital.bedCapacity);
   const displayHospitalHeading = getBilingualHospitalName(hospital.name, currentLang);
+  const enCustomHospSeo = currentLang === "en" ? hospitalCustomSeo[hospital.slug] : undefined;
 
   return (
     <div className="bg-white min-h-screen w-full max-w-full min-w-0">
       <SEOHead
-        title={localizedHospSeo.title}
-        description={localizedHospSeo.description}
+        title={enCustomHospSeo?.title || localizedHospSeo.title}
+        exactTitle={Boolean(enCustomHospSeo)}
+        description={enCustomHospSeo?.description || localizedHospSeo.description}
         canonicalUrl={localizedCanonicalUrl}
         schemaData={hospitalSchema}
         ogImage={hospital.image.startsWith("http") ? hospital.image : `https://www.nadwahealthcare.com${hospital.image}`}

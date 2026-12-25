@@ -3781,31 +3781,63 @@ export function prerenderSSGPlugin(): Plugin {
       });
 
       // F. All 10 Hospitals (Dynamic Profiles)
+      const hospitalCustomSeo: Record<string, { title: string; description: string }> = {
+        'medanta-the-medicity': {
+          title: 'Medanta – The Medicity Delhi NCR (2026) | Doctors & Fees',
+          description: 'Medanta Gurugram (Delhi NCR) JCI/NABH hospital: 1,250+ beds, Dr. Naresh Trehan, Dr. Ashok Rajgopal & Dr. Soin. Free estimate & WhatsApp booking.'
+        }
+      };
+
       hospitalsData.forEach((hosp) => {
         const hospMeta = getHospitalPostalMeta(hosp.slug, hosp.city, hosp.locationDetail, hosp.image);
+        const hospUrl = `https://www.nadwahealthcare.com/hospitals/${hosp.slug}`;
+        const customHospSeo = hospitalCustomSeo[hosp.slug];
+        const hospitalNode = {
+          '@type': 'Hospital',
+          '@id': `${hospUrl}#hospital`,
+          'name': hosp.name,
+          'telephone': hospMeta.telephone,
+          'address': {
+            '@type': 'PostalAddress',
+            'streetAddress': hospMeta.streetAddress,
+            'addressLocality': hospMeta.addressLocality,
+            'addressRegion': hospMeta.addressRegion,
+            'postalCode': hospMeta.postalCode,
+            'addressCountry': hospMeta.addressCountry
+          },
+          'description': hosp.fullOverview,
+          'url': hospUrl,
+          'image': hospMeta.image
+        };
+        const hospSchema = hosp.faqs && hosp.faqs.length > 0
+          ? {
+              '@context': 'https://schema.org',
+              '@graph': [
+                hospitalNode,
+                {
+                  '@type': 'FAQPage',
+                  '@id': `${hospUrl}#faq`,
+                  'mainEntity': hosp.faqs.map((f) => ({
+                    '@type': 'Question',
+                    'name': f.question,
+                    'acceptedAnswer': {
+                      '@type': 'Answer',
+                      'text': f.answer
+                    }
+                  }))
+                }
+              ]
+            }
+          : { '@context': 'https://schema.org', ...hospitalNode };
+
         pages.push({
           route: `/hospitals/${hosp.slug}`,
-          title: `${hosp.name} - ${hosp.city} | Nadwa Healthcare`.slice(0, 58),
-          description: `${hosp.name} in ${hosp.locationDetail}. ${hosp.bedCapacity}, accredited by ${hosp.accreditation.join(', ')}. Free patient coordination and medical visa assistance.`,
-          canonicalUrl: `https://www.nadwahealthcare.com/hospitals/${hosp.slug}`,
+          title: customHospSeo?.title || `${hosp.name} - ${hosp.city} | Nadwa Healthcare`.slice(0, 58),
+          exactTitle: Boolean(customHospSeo),
+          description: customHospSeo?.description || `${hosp.name} in ${hosp.locationDetail}. ${hosp.bedCapacity}, accredited by ${hosp.accreditation.join(', ')}. Free patient coordination and medical visa assistance.`,
+          canonicalUrl: hospUrl,
           ogImage: hosp.image,
-          schema: {
-            '@context': 'https://schema.org',
-            '@type': 'Hospital',
-            'name': hosp.name,
-            'telephone': hospMeta.telephone,
-            'address': {
-              '@type': 'PostalAddress',
-              'streetAddress': hospMeta.streetAddress,
-              'addressLocality': hospMeta.addressLocality,
-              'addressRegion': hospMeta.addressRegion,
-              'postalCode': hospMeta.postalCode,
-              'addressCountry': hospMeta.addressCountry
-            },
-            'description': hosp.fullOverview,
-            'url': `https://www.nadwahealthcare.com/hospitals/${hosp.slug}`,
-            'image': hospMeta.image
-          }
+          schema: hospSchema
         });
       });
 
