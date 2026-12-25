@@ -3311,7 +3311,7 @@ export function prerenderSSGPlugin(): Plugin {
         'dr-ashok-rajgopal': 'Dr. Ashok Rajgopal OPD Fees (2026) | Medanta Appointment',
         'dr-naresh-trehan': 'Dr. Naresh Trehan OPD Fees (2026) | Medanta Appointment',
         'dr-ashok-seth': 'Dr. Ashok Seth OPD Fees (2026) | Fortis Escorts Booking',
-        'dr-arvinder-soin': 'Dr. Arvinder Soin: Liver Appointment & Medanta Gurugram',
+        'dr-arvinder-soin': 'Dr. Arvinder Soin OPD Fees (2026) | Medanta Liver',
         'dr-subhash-gupta': 'Dr. Subhash Gupta OPD Fees (2026) | Max Saket Booking',
         'dr-aditya-gupta': 'Dr. Aditya Gupta OPD Fees (2026) | Artemis Neuro Booking',
         'dr-rana-patir': 'Dr. Rana Patir: Spine & Neuro Appointment | Fortis FMRI',
@@ -3331,7 +3331,8 @@ export function prerenderSSGPlugin(): Plugin {
         'dr-naresh-trehan': 'Dr. Naresh Trehan consultation fee at Medanta Gurugram (₹2,500–₹3,500 / $30–$45). Bypass (CABG) cost ($4.2k–$6.8k) & priority WhatsApp booking.',
         'dr-ashok-seth': 'Dr. Ashok Seth consultation fee at Fortis Escorts Delhi (₹2,500–₹3,500 / $30–$45). Angioplasty, TAVR costs & priority WhatsApp appointment.',
         'dr-subhash-gupta': 'Dr. Subhash Gupta consultation fee at Max Saket Delhi (₹2,000–₹3,000 / $25–$40). Living donor liver transplant cost & WhatsApp appointment.',
-        'dr-aditya-gupta': 'Dr. Aditya Gupta consultation fee at Artemis Gurugram (₹2,000–₹3,000 / $25–$40). CyberKnife, DBS & brain tumor opinion via WhatsApp.'
+        'dr-aditya-gupta': 'Dr. Aditya Gupta consultation fee at Artemis Gurugram (₹2,000–₹3,000 / $25–$40). CyberKnife, DBS & brain tumor opinion via WhatsApp.',
+        'dr-arvinder-soin': 'Dr. Arvinder Singh Soin (Medanta Gurugram) liver transplant specialist: est. OPD fee ₹2,000–₹3,000 ($25–$40), LDLT costs & WhatsApp booking.'
       };
 
       const pages: PageMetadata[] = [];
@@ -3785,6 +3786,10 @@ export function prerenderSSGPlugin(): Plugin {
         'medanta-the-medicity': {
           title: 'Medanta – The Medicity Delhi NCR (2026) | Doctors & Fees',
           description: 'Medanta Gurugram (Delhi NCR) JCI/NABH hospital: 1,250+ beds, Dr. Naresh Trehan, Dr. Ashok Rajgopal & Dr. Soin. Free estimate & WhatsApp booking.'
+        },
+        'fortis-escorts-heart-institute': {
+          title: 'Fortis Escorts Heart Institute (FEHI) Delhi | 2026 Guide',
+          description: 'Fortis Escorts Heart Institute (FEHI), Okhla Delhi: JCI/NABH cardiac hospital, Dr. Ashok Seth, bypass (CABG), TAVR costs & WhatsApp booking.'
         }
       };
 

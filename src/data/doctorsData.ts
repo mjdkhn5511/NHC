@@ -157,7 +157,24 @@ export const doctorsData: DoctorItem[] = [
       "Association of Surgeons of Great Britain and Ireland",
       "Fellow of Royal Colleges of Surgeons (Edinburgh and Glasgow)"
     ],
-    featured: true
+    featured: true,
+    opdFeeInr: "₹2,000 – ₹3,000",
+    opdFeeUsd: "$25 – $40 USD",
+    consultationSummary: "Indicative in-person OPD fee at Medanta Gurugram. Living donor liver transplant evaluations via WhatsApp.",
+    faqs: [
+      {
+        question: "What are Dr. Arvinder Singh Soin's OPD consultation fees at Medanta Gurugram?",
+        answer: "An indicative in-person OPD consultation with Dr. Arvinder Singh Soin at Medanta – The Medicity (Sector 38, Gurugram) ranges from INR 2,000 to INR 3,000 ($25 – $40 USD). Confirm exact slot availability via WhatsApp (+91 96485 78320) with Nadwa Healthcare."
+      },
+      {
+        question: "What is the cost of a Living Donor Liver Transplant (LDLT) under Dr. Arvinder Soin?",
+        answer: "A standard Living Donor Liver Transplant package in Delhi NCR typically ranges from $28,000 to $38,000 USD—covering pre-transplant evaluation, donor and recipient surgery, ICU stay, and 3–4 weeks of inpatient hospital care."
+      },
+      {
+        question: "How can international patients book an opinion or visa letter for Dr. Arvinder Soin?",
+        answer: "Share liver function tests, CT/MRI scans, and MELD score via WhatsApp (+91 96485 78320). Nadwa Healthcare coordinates free specialist evaluations and official Visa Invitation Letters (VIL) within 24–48 hours."
+      }
+    ]
   },
   {
     id: "dr-subhash-gupta",

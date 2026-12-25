@@ -111,6 +111,10 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
     "medanta-the-medicity": {
       title: "Medanta – The Medicity Delhi NCR (2026) | Doctors & Fees",
       description: "Medanta Gurugram (Delhi NCR) JCI/NABH hospital: 1,250+ beds, Dr. Naresh Trehan, Dr. Ashok Rajgopal & Dr. Soin. Free estimate & WhatsApp booking."
+    },
+    "fortis-escorts-heart-institute": {
+      title: "Fortis Escorts Heart Institute (FEHI) Delhi | 2026 Guide",
+      description: "Fortis Escorts Heart Institute (FEHI), Okhla Delhi: JCI/NABH cardiac hospital, Dr. Ashok Seth, bypass (CABG), TAVR costs & WhatsApp booking."
     }
   };
 
