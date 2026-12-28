@@ -294,18 +294,13 @@
     },
     {
       "source": "/treatments/bmt-hematology",
-      "destination": "/treatments/cancer-treatment",
-      "permanent": true
+      "destination": "/treatments/bone-marrow-transplant",
+      "statusCode": 301
     },
     {
       "source": "/treatments/bmt",
-      "destination": "/treatments/cancer-treatment",
-      "permanent": true
-    },
-    {
-      "source": "/treatments/bone-marrow-transplant",
-      "destination": "/treatments/cancer-treatment",
-      "permanent": true
+      "destination": "/treatments/bone-marrow-transplant",
+      "statusCode": 301
     },
     {
       "source": "/treatments/gastroenterology",
