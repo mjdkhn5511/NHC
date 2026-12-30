@@ -103,7 +103,6 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
   const cta1 = isAr ? 'احصل على استشارة مجانية' : isFr ? 'Consultation gratuite' : isRu ? 'Бесплатная консультация' : 'Get Free Consultation';
   const cta2 = isAr ? 'استعرض التخصصات' : isFr ? 'Explorer les soins' : isRu ? 'Направления лечения' : 'Explore Treatments';
 
-  const badgeVisa = isAr ? 'مساعدة مجانية 100% في التأشيرة الطبية' : isFr ? 'Assistance visa médical 100% gratuite' : isRu ? '100% бесплатная помощь с визой в Индию' : '100% Free Medical Visa for India Assistance';
   const badgeVil = isAr ? '⚡ خطاب دعوة المستشفى (VIL) في 24–48 ساعة' : isFr ? '⚡ Lettre officielle d\'invitation (VIL) en 24–48h' : isRu ? '⚡ Официальное приглашение клиники (VIL) за 24–48 ч' : '⚡ Fast 24–48h Hospital Invitation Letter (VIL)';
   const badgeZero = isAr ? '🛡️ بدون رسوم خدمة' : isFr ? '🛡️ Zéro frais de service' : isRu ? '🛡️ Без скрытых комиссий' : '🛡️ Zero Service Fee';
 
@@ -202,10 +201,6 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
               <span class="inline-flex items-center gap-1.5 min-h-[34px] text-teal-900 bg-teal-50 px-3.5 py-1.5 rounded-full border border-teal-300 font-bold shadow-xs">
                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                 <span>Serving International Patients Worldwide</span>
-              </span>
-              <span class="inline-flex items-center gap-1.5 min-h-[34px] text-emerald-900 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-300 font-bold shadow-xs">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                ${badgeVisa}
               </span>
               <span class="inline-flex items-center gap-1.5 min-h-[34px] text-teal-900 bg-teal-50 px-3.5 py-1.5 rounded-full border border-teal-200 font-bold shadow-xs">
                 ${badgeVil}

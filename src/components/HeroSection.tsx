@@ -63,10 +63,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConsultation }) 
               <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
               <span>Serving International Patients Worldwide</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 min-h-[34px] text-emerald-900 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-300 font-bold shadow-xs">
-              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-              {t("hero.badgeVisa", "100% Free Medical Visa for India Assistance")}
-            </span>
             <span className="inline-flex items-center gap-1.5 min-h-[34px] text-teal-900 bg-teal-50 px-3 py-1.5 rounded-full border border-teal-200 font-bold shadow-xs">
               <span>{t("hero.badgeVil", "⚡ Fast 24–48h Hospital Invitation Letter (VIL)")}</span>
             </span>
