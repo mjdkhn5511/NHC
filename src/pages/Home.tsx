@@ -55,6 +55,27 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
       {/* 1. Hero Section matching reference image layout */}
       <HeroSection onOpenConsultation={() => onOpenConsultation()} />
 
+      {/* 1.5 Mobile-only Consultation Form directly below Hero */}
+      <section className="lg:hidden py-8 px-4 sm:px-6 bg-gradient-to-b from-slate-50 to-teal-50/40 border-b border-slate-200/80">
+        <div className="max-w-md mx-auto">
+          <div className="text-center mb-5">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-teal-100 text-teal-800 mb-2 border border-teal-200">
+              <FileCheck className="w-3.5 h-3.5" />
+              {t("homeEnquiry.badge", "Start Your Medical Query")}
+            </div>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              {t("homeEnquiry.title", "Get Your Free")}{" "}
+              <span className="text-teal-700">{t("homeEnquiry.titleHighlight", "Hospital & Treatment Estimate")}</span>
+            </h2>
+          </div>
+          <DeferredSection minHeightClass="min-h-[430px]" rootMargin="150px 0px">
+            <Suspense fallback={<div className="h-[430px] rounded-3xl bg-[#ebf9f6] border border-[#bae8dc] animate-pulse" />}>
+              <EnquiryForm />
+            </Suspense>
+          </DeferredSection>
+        </div>
+      </section>
+
       {/* 2. Trust and Benefits Band (Dark Teal Band matching reference) */}
       <TrustFeatureBand />
 
@@ -435,8 +456,8 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
         </Suspense>
       </DeferredSection>
 
-      {/* 9. Prominent Consultation & Medical Enquiry Section */}
-      <section className="py-16 sm:py-24 bg-gradient-to-b from-slate-50 to-teal-50/40 relative content-auto">
+      {/* 9. Prominent Consultation & Medical Enquiry Section (Desktop) */}
+      <section className="hidden lg:block py-16 sm:py-24 bg-gradient-to-b from-slate-50 to-teal-50/40 relative content-auto">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-800 mb-2 border border-teal-200">
