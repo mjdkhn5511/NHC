@@ -175,10 +175,10 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
 
     <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full min-w-0">
       <!-- 1. Hero Section -->
-      <section class="relative overflow-hidden bg-white pt-8 pb-12 lg:pt-12 lg:pb-14 bg-medical-dots">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section class="relative overflow-hidden bg-white pt-12 pb-16 lg:pt-20 lg:pb-24 lg:min-h-[600px] lg:flex lg:items-center bg-medical-dots">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div class="lg:col-span-7 text-center lg:text-start">
+            <div class="lg:col-span-7 text-center">
               <div class="inline-flex items-center gap-2 px-4 py-1.5 min-h-[34px] rounded-full bg-teal-50 border border-teal-200/80 text-teal-900 text-xs sm:text-sm font-bold tracking-wide shadow-sm mb-6">
                 <span class="w-5 h-5 rounded-full bg-teal-700 text-white flex items-center justify-center text-[10px]">✦</span>
                 <span>${badgeText}</span>
@@ -186,10 +186,10 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
               <h1 class="text-3xl sm:text-5xl lg:text-5xl xl:text-[3.4rem] font-extrabold text-slate-900 tracking-tight leading-[1.15]">
                 ${h1Html}
               </h1>
-              <p class="mt-5 text-sm sm:text-lg text-slate-700 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              <p class="mt-5 text-sm sm:text-lg text-slate-700 max-w-2xl mx-auto leading-relaxed">
                 ${subText}
               </p>
-              <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+              <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
                 <a href="${prefix}/treatments" class="w-full sm:w-auto min-h-[54px] inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-600/25">
                   <span>${cta1}</span>
                 </a>
@@ -197,7 +197,7 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
                   <span>${cta2}</span>
                 </a>
               </div>
-              <div class="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 text-xs sm:text-sm">
+              <div class="mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs sm:text-sm">
                 <span class="inline-flex items-center gap-1.5 min-h-[34px] text-teal-900 bg-teal-50 px-3.5 py-1.5 rounded-full border border-teal-300 font-bold shadow-xs">
                   <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                   <span>Serving International Patients Worldwide</span>

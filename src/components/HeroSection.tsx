@@ -15,14 +15,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConsultation }) 
   const { t, localizeUrl, isRTL } = useLanguage();
 
   return (
-    <section className="relative overflow-hidden bg-white pt-8 pb-12 lg:pt-12 lg:pb-14 bg-medical-dots">
+    <section className="relative overflow-hidden bg-white pt-12 pb-16 lg:pt-20 lg:pb-24 lg:min-h-[600px] lg:flex lg:items-center bg-medical-dots">
       {/* Soft gradient background orbs */}
       <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-gradient-to-b from-teal-50/60 to-emerald-50/20 rounded-full blur-3xl pointer-events-none -z-10" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Column: Headline, Copy, CTAs & Trust Pills */}
-          <div className="lg:col-span-7 text-center lg:text-start">
+          <div className="lg:col-span-7 text-center">
             {/* Top Pill Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 min-h-[34px] rounded-full bg-teal-50 border border-teal-200/80 text-teal-900 text-xs sm:text-sm font-bold tracking-wide shadow-sm mb-6">
               <span className="w-5 h-5 rounded-full bg-teal-700 text-white flex items-center justify-center text-[10px]">
@@ -41,12 +41,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConsultation }) 
             </h1>
 
             {/* Supporting Text */}
-            <p className="mt-5 text-sm sm:text-lg text-slate-700 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            <p className="mt-5 text-sm sm:text-lg text-slate-700 max-w-2xl mx-auto leading-relaxed">
               {t("hero.subheading", "Your trusted partner for hospital selection, doctor coordination and personalized medical assistance in India. Get help navigating your treatment journey with care and confidence.")}
             </p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
               <button
                 onClick={onOpenConsultation}
                 className="w-full sm:w-auto min-h-[54px] inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-700/25 hover:shadow-teal-700/40 transition-colors duration-200 cursor-pointer"
@@ -64,7 +64,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConsultation }) 
             </div>
 
             {/* Trust Badges */}
-            <div className="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 text-xs sm:text-sm">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs sm:text-sm">
               <span className="inline-flex items-center gap-1.5 min-h-[34px] text-teal-900 bg-teal-50 px-3.5 py-1.5 rounded-full border border-teal-300 font-bold shadow-xs">
                 <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                 <span>Serving International Patients Worldwide</span>
