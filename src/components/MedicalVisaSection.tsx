@@ -36,14 +36,11 @@ export const MedicalVisaSection: React.FC<MedicalVisaSectionProps> = ({ onOpenCo
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-12">
           <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             <span className="text-teal-700">{t("medicalVisa.titleHighlight", "Medical Visa for India")}</span>{" "}
             {t("medicalVisa.titleRest", "— Free Assistance & Hospital Invitation Letters")}
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-            {t("medicalVisa.desc", "Planning medical treatment in India? We provide 100% Free Medical Visa for India guidance. We coordinate your official Hospital Visa Invitation Letter (VIL) directly from top JCI & NABH accredited hospitals in Delhi NCR with zero service charges.")}
-          </p>
         </div>
 
         {/* 3 Step Process Grid */}
