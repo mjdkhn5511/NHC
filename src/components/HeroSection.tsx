@@ -80,7 +80,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConsultation }) 
 
           {/* Right Column: Desktop Consultation Form inside Hero */}
           <div className="hidden lg:block lg:col-span-5">
-            <div className="max-w-md mx-auto lg:ml-auto min-h-[430px]">
+            <div className="max-w-[360px] mx-auto lg:ml-auto min-h-[430px]">
               <Suspense
                 fallback={
                   <div className="h-[430px] rounded-3xl bg-[#ebf9f6] border border-[#bae8dc] shadow-md" />

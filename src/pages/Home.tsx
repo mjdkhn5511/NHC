@@ -57,7 +57,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
 
       {/* 1.5 Mobile-only Consultation Form directly below Hero */}
       <section className="lg:hidden py-8 px-4 sm:px-6 bg-gradient-to-b from-slate-50 to-teal-50/40 border-b border-slate-200/80">
-        <div className="max-w-md mx-auto">
+        <div className="max-w-[360px] mx-auto">
           <div className="text-center mb-5">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-teal-100 text-teal-800 mb-2 border border-teal-200">
               <FileCheck className="w-3.5 h-3.5" />

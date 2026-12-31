@@ -212,7 +212,7 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
               </div>
             </div>
             <div class="hidden lg:block lg:col-span-5">
-              <div class="max-w-md mx-auto lg:ml-auto min-h-[430px] rounded-3xl bg-[#ebf9f6] border border-[#bae8dc] shadow-md p-6 flex flex-col justify-center">
+              <div class="max-w-[360px] mx-auto lg:ml-auto min-h-[430px] rounded-3xl bg-[#ebf9f6] border border-[#bae8dc] shadow-md p-6 flex flex-col justify-center">
                 <div class="text-center mb-4">
                   <p class="font-extrabold text-xl text-[#055245]">${isAr ? 'احجز موعدك الآن' : isFr ? 'Prenez Rendez-vous' : isRu ? 'Запишитесь на приём' : 'Book an Appointment Now'}</p>
                   <p class="font-bold text-sm text-slate-900 mt-1">${isAr ? 'استشر كبار الأطباء في الهند' : isFr ? 'Consultez les meilleurs spécialistes' : isRu ? 'Консультация ведущих врачей Индии' : 'Consult Top Indian Specialists'}</p>
