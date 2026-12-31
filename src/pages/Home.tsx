@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Building2, Stethoscope, Compass, ArrowUpRight } from "lucide-react";
 import { SEOHead } from "../components/SEOHead";
 import { HeroSection } from "../components/HeroSection";
-import { TrustFeatureBand } from "../components/TrustFeatureBand";
 import { WhyChooseSection } from "../components/WhyChooseSection";
 import { TreatmentCard } from "../components/TreatmentCard";
 import { HospitalCard } from "../components/HospitalCard";
@@ -107,9 +106,6 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
           </DeferredSection>
         </div>
       </section>
-
-      {/* 2. Trust and Benefits Band (Dark Teal Band matching reference) */}
-      <TrustFeatureBand />
 
       {/* 3. Why Choose NadwaHealthcare Section */}
       <WhyChooseSection onConsult={() => onOpenConsultation()} />
