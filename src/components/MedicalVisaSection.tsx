@@ -14,18 +14,15 @@ export const MedicalVisaSection: React.FC<MedicalVisaSectionProps> = ({ onOpenCo
   const steps = [
     {
       num: "01",
-      title: t("medicalVisa.step1Title", "Send Passport & Reports"),
-      desc: t("medicalVisa.step1Desc", "Share patient passport copy, attendant passport, and latest medical reports via WhatsApp or our enquiry form.")
+      title: t("medicalVisa.step1Title", "Send Passport & Reports")
     },
     {
       num: "02",
-      title: t("medicalVisa.step2Title", "Get Official Hospital VIL (Free)"),
-      desc: t("medicalVisa.step2Desc", "We coordinate with top accredited Delhi NCR hospitals to issue your official Visa Invitation Letter in 24–48 hours with ₹0 fee.")
+      title: t("medicalVisa.step2Title", "Get Official Hospital VIL (Free)")
     },
     {
       num: "03",
-      title: t("medicalVisa.step3Title", "Apply Online & Fly to India"),
-      desc: t("medicalVisa.step3Desc", "Submit your online Indian e-Medical Visa. We arrange complimentary airport pickup and hotel coordination upon landing.")
+      title: t("medicalVisa.step3Title", "Apply Online & Fly to India")
     }
   ];
 
@@ -44,26 +41,23 @@ export const MedicalVisaSection: React.FC<MedicalVisaSectionProps> = ({ onOpenCo
         </div>
 
         {/* 3 Step Process Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
           {steps.map((s, idx) => (
             <div 
               key={idx}
-              className="relative p-6 sm:p-7 rounded-2xl bg-white border border-slate-200 shadow-md hover:shadow-xl hover:border-teal-400 transition-all duration-200 group"
+              className="relative p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-teal-400 transition-all duration-200 group"
             >
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-3xl font-black text-slate-300 group-hover:text-teal-700 transition-colors">
+              <div className="flex items-center justify-between mb-2.5">
+                <span className="text-2xl font-black text-slate-300 group-hover:text-teal-700 transition-colors">
                   {s.num}
                 </span>
-                <span className="w-auto px-2.5 h-8 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center font-bold text-xs border border-teal-200">
+                <span className="w-auto px-2.5 h-7 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center font-bold text-xs border border-teal-200">
                   {t("medicalVisa.stepLabel", "Step")} {idx + 1}
                 </span>
               </div>
-              <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-teal-700 transition-colors">
+              <h3 className="text-base font-bold text-slate-900 group-hover:text-teal-700 transition-colors leading-snug">
                 {s.title}
               </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                {s.desc}
-              </p>
             </div>
           ))}
         </div>
