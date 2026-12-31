@@ -50,49 +50,47 @@ export const WhyChooseSection: React.FC<{ onConsult: () => void }> = ({ onConsul
   ];
 
   return (
-    <section className="py-8 sm:py-12 bg-slate-50/70 relative overflow-hidden bg-medical-dots content-auto">
+    <section className="py-8 sm:py-10 bg-slate-50/70 relative overflow-hidden bg-medical-dots content-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header matching reference style */}
-        <div className="text-center max-w-3xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-800 mb-3 border border-teal-200">
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-6">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-800 mb-2 border border-teal-200">
             {t("whyChoose.badge", "Why Choose Us")}
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
             {t("whyChoose.title", "Why Choose")}{" "}
             <span className="text-teal-700">{t("whyChoose.titleHighlight", "NadwaHealthcare")}</span>?
           </h2>
-          <p className="mt-3 text-xs sm:text-base text-slate-600 leading-relaxed">
+          <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
             {t("whyChoose.subtitle", "We provide structured, compassionate, and ethically grounded medical travel assistance. We bridge international patients with India's premier clinicians while ensuring transparent support at every milestone.")}
           </p>
         </div>
 
-        {/* 8-Card Grid matching reference image card design */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Compact 8-Card Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {reasons.map((r, index) => {
             const Icon = r.icon;
             return (
               <div
                 key={index}
-                className="bg-white rounded-3xl p-6 border border-slate-200/90 hover:border-teal-400 shadow-sm hover:shadow-xl hover:shadow-teal-900/5 transition-all duration-300 flex flex-col justify-between group"
+                className="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 hover:border-teal-400 shadow-sm hover:shadow-md hover:shadow-teal-900/5 transition-all duration-200 flex items-center gap-3.5 group"
               >
-                <div>
-                  <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-800 border border-teal-200/80 group-hover:bg-teal-700 group-hover:text-white transition-all duration-300 flex items-center justify-center mb-4">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 group-hover:text-teal-800 transition-colors">
-                    {r.title}
-                  </h3>
+                <div className="w-10 h-10 shrink-0 rounded-xl bg-teal-50 text-teal-800 border border-teal-200/80 group-hover:bg-teal-700 group-hover:text-white transition-all duration-200 flex items-center justify-center">
+                  <Icon className="w-5 h-5" />
                 </div>
+                <h3 className="text-sm font-bold text-slate-900 group-hover:text-teal-800 transition-colors leading-snug">
+                  {r.title}
+                </h3>
               </div>
             );
           })}
         </div>
 
-        {/* CTA Just Below the Cards (matches reference layout) */}
-        <div className="mt-8 text-center">
+        {/* CTA Just Below the Cards */}
+        <div className="mt-6 text-center">
           <button
             onClick={onConsult}
-            className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-700/25 hover:shadow-teal-700/40 transition-all duration-200 transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-teal-700/25 hover:shadow-teal-700/40 transition-all duration-200 transform hover:-translate-y-0.5"
           >
             <span>{t("whyChoose.ctaButton", "Get Free Assistance from NHC")}</span>
             <HeartHandshake className="w-5 h-5" />
@@ -100,7 +98,7 @@ export const WhyChooseSection: React.FC<{ onConsult: () => void }> = ({ onConsul
         </div>
 
         {/* Ethical Transparency Box */}
-        <div className="mt-8 p-6 rounded-3xl bg-white border border-teal-100 shadow-sm max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="mt-6 p-4 sm:p-5 rounded-2xl bg-white border border-teal-100 shadow-sm max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-1 text-center sm:text-left">
             <h4 className="text-sm font-bold text-slate-900">
               {t("whyChoose.pledgeTitle", "Our Ethical Patient Pledge")}
