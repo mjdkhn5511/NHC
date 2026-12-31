@@ -1,4 +1,4 @@
-import React, { useState, Suspense, lazy } from "react";
+import React, { useState, useEffect, Suspense, lazy } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Building2, Stethoscope, Compass, ArrowUpRight } from "lucide-react";
 import { SEOHead } from "../components/SEOHead";
@@ -31,10 +31,46 @@ interface HomeProps {
 export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
   const { currentLang, t, localizeUrl, isRTL } = useLanguage();
   const [treatmentFilter, setTreatmentFilter] = useState<string>("all");
+  const [carouselIndex, setCarouselIndex] = useState<number>(0);
+  const [visibleCards, setVisibleCards] = useState<number>(3);
+  const [isCarouselPaused, setIsCarouselPaused] = useState<boolean>(false);
 
   const filteredTreatments = treatmentFilter === "all"
-    ? treatmentsData.slice(0, 6)
+    ? treatmentsData
     : treatmentsData.filter((t) => t.id === treatmentFilter || t.badge.toLowerCase().includes(treatmentFilter));
+
+  const maxCarouselIndex = Math.max(0, filteredTreatments.length - visibleCards);
+  const safeCarouselIndex = Math.min(carouselIndex, maxCarouselIndex);
+  const canSlideTreatments = filteredTreatments.length > visibleCards;
+
+  useEffect(() => {
+    const updateVisibleCards = () => {
+      if (window.innerWidth >= 1024) {
+        setVisibleCards(3);
+      } else if (window.innerWidth >= 768) {
+        setVisibleCards(2);
+      } else {
+        setVisibleCards(1);
+      }
+    };
+    updateVisibleCards();
+    window.addEventListener("resize", updateVisibleCards);
+    return () => window.removeEventListener("resize", updateVisibleCards);
+  }, []);
+
+  useEffect(() => {
+    setCarouselIndex(0);
+  }, [treatmentFilter]);
+
+  useEffect(() => {
+    if (!canSlideTreatments || isCarouselPaused) return;
+    const timer = window.setInterval(() => {
+      setCarouselIndex((prev) => (prev >= maxCarouselIndex ? 0 : prev + 1));
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [canSlideTreatments, isCarouselPaused, maxCarouselIndex]);
+
+  const slideOffsetPercent = (safeCarouselIndex * 100) / visibleCards;
 
   const featuredHospitals = hospitalsData.filter((h) => h.featured).slice(0, 3);
   const featuredDoctors = [
@@ -168,15 +204,61 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
             </button>
           </div>
 
-          {/* Grid of Treatment Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {filteredTreatments.map((treatment) => (
-              <TreatmentCard
-                key={treatment.id}
-                treatment={treatment}
-                onConsult={(title) => onOpenConsultation(title)}
-              />
-            ))}
+          {/* Auto-Sliding Treatments Carousel */}
+          <div
+            className="relative"
+            onMouseEnter={() => setIsCarouselPaused(true)}
+            onMouseLeave={() => setIsCarouselPaused(false)}
+            onFocus={() => setIsCarouselPaused(true)}
+            onBlur={() => setIsCarouselPaused(false)}
+            onTouchStart={() => setIsCarouselPaused(true)}
+            onTouchEnd={() => setIsCarouselPaused(false)}
+            aria-roledescription="carousel"
+            aria-label={t("homeTreatments.titleHighlight", "Medical Treatments")}
+          >
+            <div className="overflow-hidden -mx-3 sm:-mx-4 py-2">
+              <div
+                className="flex items-stretch transition-transform duration-500 ease-out will-change-transform"
+                style={{
+                  transform: `translateX(${isRTL ? slideOffsetPercent : -slideOffsetPercent}%)`
+                }}
+              >
+                {filteredTreatments.map((treatment) => (
+                  <div
+                    key={treatment.id}
+                    className="w-full md:w-1/2 lg:w-1/3 shrink-0 px-3 sm:px-4"
+                  >
+                    <TreatmentCard
+                      treatment={treatment}
+                      onConsult={(title) => onOpenConsultation(title)}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Pagination Dots */}
+            {canSlideTreatments && (
+              <div className="mt-6 flex items-center justify-center">
+                <div className="flex items-center gap-2" role="tablist" aria-label="Treatment carousel slides">
+                  {Array.from({ length: maxCarouselIndex + 1 }).map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      role="tab"
+                      aria-selected={safeCarouselIndex === idx}
+                      aria-label={`Go to slide ${idx + 1}`}
+                      onClick={() => setCarouselIndex(idx)}
+                      className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                        safeCarouselIndex === idx
+                          ? "w-7 bg-teal-700"
+                          : "w-2.5 bg-slate-300 hover:bg-teal-400"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Centered CTA Just Below Cards */}
