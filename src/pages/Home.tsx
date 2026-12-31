@@ -117,7 +117,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
       {/* 4. Treatments Showcase Grid (Reference Card Style) */}
       <section className="py-16 sm:py-24 bg-white relative content-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div className="mb-8">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-50 text-teal-700 mb-2 border border-teal-200">
                 {t("homeTreatments.badge", "World-Class Clinical Specialties")}
@@ -126,18 +126,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
                 {t("homeTreatments.title", "Explore Premier")}{" "}
                 <span className="text-teal-700">{t("homeTreatments.titleHighlight", "Medical Treatments")}</span>
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-slate-600 max-w-xl">
-                {t("homeTreatments.desc", "Advanced clinical protocols, robotic technologies, and internationally acclaimed multidisciplinary care across Delhi NCR's top institutes.")}
-              </p>
             </div>
-
-            <Link
-              to={localizeUrl("/treatments")}
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-teal-700 hover:text-teal-800 transition-colors group"
-            >
-              <span>{t("homeTreatments.viewAll", "View All 12 Specialties")}</span>
-              <ArrowRight className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${isRTL ? "rotate-180" : ""}`} />
-            </Link>
           </div>
 
           {/* Treatment Category Filter Tabs */}
