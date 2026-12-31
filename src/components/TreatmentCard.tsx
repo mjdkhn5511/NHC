@@ -9,9 +9,10 @@ import { Image } from "./Image";
 interface TreatmentCardProps {
   treatment: TreatmentItem;
   onConsult?: (treatmentTitle: string) => void;
+  hideDescription?: boolean;
 }
 
-export const TreatmentCard: React.FC<TreatmentCardProps> = ({ treatment, onConsult }) => {
+export const TreatmentCard: React.FC<TreatmentCardProps> = ({ treatment, onConsult, hideDescription = false }) => {
   const { currentLang, t, localizeUrl } = useLanguage();
   const localizedTreatment = getLocalizedTreatment(treatment, currentLang);
 
@@ -41,9 +42,11 @@ export const TreatmentCard: React.FC<TreatmentCardProps> = ({ treatment, onConsu
               {localizedTreatment.title}
             </h3>
           </Link>
-          <p className="mt-2 text-xs sm:text-sm text-slate-700 line-clamp-2 leading-relaxed">
-            {localizedTreatment.shortDesc}
-          </p>
+          {!hideDescription && (
+            <p className="mt-2 text-xs sm:text-sm text-slate-700 line-clamp-2 leading-relaxed">
+              {localizedTreatment.shortDesc}
+            </p>
+          )}
 
           <div className="mt-3 flex items-center gap-2 text-[11px] text-slate-600 font-medium">
             <span className="font-bold text-teal-800 bg-teal-50 border border-teal-200/60 px-2 py-0.5 rounded-md">

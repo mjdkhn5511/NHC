@@ -127,7 +127,7 @@ export const MedicalDisclaimer: React.FC = () => {
       />
 
       {/* Header Banner */}
-      <header className="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
+      <header className="bg-[#08221E] text-white py-8 lg:py-10 bg-dark-dots border-b border-teal-900/60">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: c.breadcrumb }]} />
           <div className="mt-4">
@@ -146,7 +146,7 @@ export const MedicalDisclaimer: React.FC = () => {
       </header>
 
       {/* Main Content */}
-      <article className="py-14 lg:py-20">
+      <article className="py-8 lg:py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-xs sm:text-sm text-slate-600 leading-relaxed text-start">
           {/* Important Highlight Box */}
           <section className="p-6 rounded-3xl bg-amber-50 border-2 border-amber-300/80 shadow-sm space-y-3">

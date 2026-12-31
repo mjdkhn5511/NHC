@@ -38,7 +38,7 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
 
   if (!hospital) {
     return (
-      <div className="py-24 text-center max-w-xl mx-auto px-4">
+      <div className="py-12 text-center max-w-xl mx-auto px-4">
         <h2 className="text-2xl font-bold text-slate-900">
           {currentLang === "ar" ? "لم يتم العثور على المستشفى" : currentLang === "fr" ? "Hôpital introuvable" : currentLang === "ru" ? "Госпиталь не найден" : "Hospital Profile Not Found"}
         </h2>
@@ -189,7 +189,7 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
       </section>
 
       {/* Main Content Body */}
-      <section className="py-12 lg:py-16">
+      <section className="py-8 lg:py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             {/* Left 2 Cols: Details */}
@@ -415,7 +415,7 @@ export const HospitalDetails: React.FC<HospitalDetailsProps> = ({ onOpenConsulta
           </div>
 
           {/* Other Recommended Hospitals */}
-          <div className="mt-16 pt-12 border-t border-slate-200">
+          <div className="mt-8 pt-8 border-t border-slate-200">
             <h3 className="text-xl font-bold text-slate-900 mb-6">
               {t("hospitalDetails.otherTitle", "Other Premier Delhi NCR Hospitals")}
             </h3>

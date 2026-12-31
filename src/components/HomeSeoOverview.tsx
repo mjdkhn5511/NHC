@@ -13,7 +13,7 @@ export const HomeSeoOverview: React.FC = () => {
   };
 
   return (
-    <section className="py-16 sm:py-24 bg-slate-50/80 border-t border-slate-200 content-auto">
+    <section className="py-8 sm:py-12 bg-slate-50/80 border-t border-slate-200 content-auto">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
@@ -53,7 +53,7 @@ export const HomeSeoOverview: React.FC = () => {
         </div>
 
         {/* Deep FAQs Section */}
-        <div className="mt-14 pt-10 border-t border-slate-200">
+        <div className="mt-8 pt-10 border-t border-slate-200">
           <div className="text-center mb-8">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-200 text-slate-700 mb-2">
               <HelpCircle className="w-3.5 h-3.5 text-slate-600" />

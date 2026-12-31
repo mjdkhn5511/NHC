@@ -115,7 +115,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
       <WhyChooseSection onConsult={() => onOpenConsultation()} />
 
       {/* 4. Treatments Showcase Grid (Reference Card Style) */}
-      <section className="py-16 sm:py-24 bg-white relative content-auto">
+      <section className="py-8 sm:py-12 bg-white relative content-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
             <div>
@@ -220,6 +220,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
                     <TreatmentCard
                       treatment={treatment}
                       onConsult={(title) => onOpenConsultation(title)}
+                      hideDescription
                     />
                   </div>
                 ))}
@@ -251,7 +252,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
           </div>
 
           {/* Centered CTA Just Below Cards */}
-          <div className="mt-12 text-center">
+          <div className="mt-8 text-center">
             <Link
               to={localizeUrl("/treatments")}
               className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-700/25 hover:shadow-teal-700/40 transition-all duration-200 transform hover:-translate-y-0.5"
@@ -264,14 +265,14 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
       </section>
 
       {/* 4.5 Dedicated Free Medical Visa for India Section */}
-      <DeferredSection minHeightClass="min-h-[520px]">
-        <Suspense fallback={<div className="min-h-[520px] w-full bg-slate-50/40" />}>
+      <DeferredSection minHeightClass="min-h-[380px]">
+        <Suspense fallback={<div className="min-h-[380px] w-full bg-slate-50/40" />}>
           <MedicalVisaSection onOpenConsultation={() => onOpenConsultation("Medical Visa Assistance")} />
         </Suspense>
       </DeferredSection>
 
       {/* 5. Delhi NCR Hospital Directory Spotlight */}
-      <section className="py-16 sm:py-24 bg-slate-50/70 border-y border-slate-200/80 content-auto">
+      <section className="py-8 sm:py-12 bg-slate-50/70 border-y border-slate-200/80 content-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
@@ -308,7 +309,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
           </div>
 
           {/* Centered CTAs Just Below Cards */}
-          <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               to={localizeUrl("/hospitals")}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs sm:text-sm tracking-wide shadow-xl shadow-teal-700/25 hover:shadow-teal-700/40 transition-all duration-200 transform hover:-translate-y-0.5"
@@ -328,7 +329,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
       </section>
 
       {/* 6. Medical Specialists Spotlight */}
-      <section className="py-16 sm:py-24 bg-white content-auto">
+      <section className="py-8 sm:py-12 bg-white content-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
@@ -365,7 +366,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
           </div>
 
           {/* Centered CTA Just Below Cards */}
-          <div className="mt-12 text-center">
+          <div className="mt-8 text-center">
             <Link
               to={localizeUrl("/doctors")}
               className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-700/25 hover:shadow-teal-700/40 transition-all duration-200 transform hover:-translate-y-0.5"
@@ -378,9 +379,9 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
       </section>
 
       {/* 7. Patient Journey Timeline Preview */}
-      <section className="py-16 sm:py-24 bg-[#08221E] text-white relative overflow-hidden bg-dark-dots content-auto">
+      <section className="py-8 sm:py-12 bg-[#08221E] text-white relative overflow-hidden bg-dark-dots content-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-8">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-500/20 text-teal-300 border border-teal-500/30 mb-3">
               {t("homeJourney.badge", "11-Step Structured Framework")}
             </span>
@@ -429,7 +430,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
       </section>
 
       {/* 8. Verified Patient Experience Cases */}
-      <section className="py-16 sm:py-24 bg-white content-auto">
+      <section className="py-8 sm:py-12 bg-white content-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
@@ -497,7 +498,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
           </div>
 
           {/* Centered CTA Just Below Cards */}
-          <div className="mt-12 text-center">
+          <div className="mt-8 text-center">
             <Link
               to={localizeUrl("/patient-stories")}
               className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-700/25 hover:shadow-teal-700/40 transition-all duration-200 transform hover:-translate-y-0.5"
@@ -524,7 +525,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
       </DeferredSection>
 
       {/* 10. Frequently Asked Questions Preview */}
-      <section className="py-16 sm:py-24 bg-white border-t border-slate-100 content-auto">
+      <section className="py-8 sm:py-12 bg-white border-t border-slate-100 content-auto">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-100 text-slate-700 mb-2">

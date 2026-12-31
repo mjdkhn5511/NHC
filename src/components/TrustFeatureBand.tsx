@@ -56,7 +56,7 @@ export const TrustFeatureBand: React.FC = () => {
   ];
 
   return (
-    <section className="bg-[#08221E] py-14 lg:py-20 text-white relative overflow-hidden bg-dark-dots content-auto">
+    <section className="bg-[#08221E] py-8 lg:py-12 text-white relative overflow-hidden bg-dark-dots content-auto">
       {/* Decorative subtle ambient glows */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-emerald-600/10 rounded-full blur-3xl pointer-events-none" />

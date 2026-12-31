@@ -23,7 +23,7 @@ export const PatientStories: React.FC<PatientStoriesProps> = ({ onOpenConsultati
       />
 
       {/* Header Banner */}
-      <section className="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
+      <section className="bg-[#08221E] text-white py-8 lg:py-10 bg-dark-dots border-b border-teal-900/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: t("nav.patientStories", "Patient Stories") }]} />
           <div className="mt-4 max-w-3xl">
@@ -51,7 +51,7 @@ export const PatientStories: React.FC<PatientStoriesProps> = ({ onOpenConsultati
       </div>
 
       {/* Case Studies Grid */}
-      <section className="py-14 lg:py-20">
+      <section className="py-8 lg:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {patientStoriesData.map((rawStory) => {
@@ -118,7 +118,7 @@ export const PatientStories: React.FC<PatientStoriesProps> = ({ onOpenConsultati
           </div>
 
           {/* Submit Your Story / Future Patient Records Section */}
-          <div className="mt-16 p-8 rounded-3xl bg-teal-50/60 border border-teal-200 text-center max-w-2xl mx-auto space-y-4">
+          <div className="mt-8 p-8 rounded-3xl bg-teal-50/60 border border-teal-200 text-center max-w-2xl mx-auto space-y-4">
             <HeartHandshake className="w-10 h-10 text-teal-700 mx-auto" />
             <h3 className="text-lg font-bold text-slate-900">
               {currentLang === "ar" ? "هل تلقيت علاجك في الهند سابقاً عبر ندوة؟" : currentLang === "fr" ? "Avez-vous déjà été soigné en Inde via NadwaHealthcare ?" : currentLang === "ru" ? "Вы проходили лечение в Индии с помощью NadwaHealthcare?" : "Are You a Former Patient Who Received Care in India?"}

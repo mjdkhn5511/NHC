@@ -50,10 +50,10 @@ export const WhyChooseSection: React.FC<{ onConsult: () => void }> = ({ onConsul
   ];
 
   return (
-    <section className="py-16 sm:py-24 bg-slate-50/70 relative overflow-hidden bg-medical-dots content-auto">
+    <section className="py-8 sm:py-12 bg-slate-50/70 relative overflow-hidden bg-medical-dots content-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header matching reference style */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-8">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-800 mb-3 border border-teal-200">
             {t("whyChoose.badge", "Why Choose Us")}
           </div>
@@ -89,7 +89,7 @@ export const WhyChooseSection: React.FC<{ onConsult: () => void }> = ({ onConsul
         </div>
 
         {/* CTA Just Below the Cards (matches reference layout) */}
-        <div className="mt-12 text-center">
+        <div className="mt-8 text-center">
           <button
             onClick={onConsult}
             className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-700/25 hover:shadow-teal-700/40 transition-all duration-200 transform hover:-translate-y-0.5"
@@ -100,7 +100,7 @@ export const WhyChooseSection: React.FC<{ onConsult: () => void }> = ({ onConsul
         </div>
 
         {/* Ethical Transparency Box */}
-        <div className="mt-12 p-6 rounded-3xl bg-white border border-teal-100 shadow-sm max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="mt-8 p-6 rounded-3xl bg-white border border-teal-100 shadow-sm max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center sm:text-left">
             <h4 className="text-sm font-bold text-slate-900">
               {t("whyChoose.pledgeTitle", "Our Ethical Patient Pledge")}

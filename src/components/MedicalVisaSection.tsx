@@ -30,13 +30,13 @@ export const MedicalVisaSection: React.FC<MedicalVisaSectionProps> = ({ onOpenCo
   ];
 
   return (
-    <section className="py-16 sm:py-24 bg-gradient-to-b from-white via-teal-50/30 to-white relative overflow-hidden content-auto">
+    <section className="py-8 sm:py-12 bg-gradient-to-b from-white via-teal-50/30 to-white relative overflow-hidden content-auto">
       {/* Decorative background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-teal-100/40 rounded-full blur-3xl pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-8">
           <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             <span className="text-teal-700">{t("medicalVisa.titleHighlight", "Medical Visa for India")}</span>{" "}
             {t("medicalVisa.titleRest", "— Free Assistance & Hospital Invitation Letters")}
@@ -44,7 +44,7 @@ export const MedicalVisaSection: React.FC<MedicalVisaSectionProps> = ({ onOpenCo
         </div>
 
         {/* 3 Step Process Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           {steps.map((s, idx) => (
             <div 
               key={idx}

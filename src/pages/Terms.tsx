@@ -16,7 +16,7 @@ export const Terms: React.FC = () => {
       />
 
       {/* Header Banner */}
-      <section className="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
+      <section className="bg-[#08221E] text-white py-8 lg:py-10 bg-dark-dots border-b border-teal-900/60">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: "Terms and Conditions" }]} />
           <div className="mt-4">
@@ -35,7 +35,7 @@ export const Terms: React.FC = () => {
       </section>
 
       {/* Legal Text Body */}
-      <section className="py-14 lg:py-20">
+      <section className="py-8 lg:py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-xs sm:text-sm text-slate-600 leading-relaxed">
           <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-3 text-amber-900">
             <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />

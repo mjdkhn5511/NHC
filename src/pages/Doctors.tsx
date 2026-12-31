@@ -67,7 +67,7 @@ export const Doctors: React.FC<DoctorsProps> = ({ onOpenConsultation }) => {
       />
 
       {/* Header */}
-      <header className="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
+      <header className="bg-[#08221E] text-white py-8 lg:py-10 bg-dark-dots border-b border-teal-900/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: t("nav.doctors", "Doctors") }]} />
           <div className="mt-4 max-w-3xl">
@@ -154,7 +154,7 @@ export const Doctors: React.FC<DoctorsProps> = ({ onOpenConsultation }) => {
       </section>
 
       {/* Doctor Cards Grid */}
-      <section className="py-12 lg:py-16 content-auto">
+      <section className="py-8 lg:py-10 content-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-8">
             <p className="text-xs sm:text-sm text-slate-600">
@@ -167,7 +167,7 @@ export const Doctors: React.FC<DoctorsProps> = ({ onOpenConsultation }) => {
           </div>
 
           {filteredDoctors.length === 0 ? (
-            <div className="text-center py-16 bg-slate-50 rounded-3xl border border-dashed border-slate-300">
+            <div className="text-center py-8 bg-slate-50 rounded-3xl border border-dashed border-slate-300">
               <Stethoscope className="w-12 h-12 text-slate-300 mx-auto mb-3" />
               <h3 className="text-base font-bold text-slate-800">{t("doctorsPage.noFound", "No Specialists Found")}</h3>
               <p className="text-xs text-slate-700 mt-1 max-w-sm mx-auto">

@@ -13,7 +13,7 @@ export const SeoGuideSection: React.FC<SeoGuideSectionProps> = ({ dataByLang }) 
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   return (
-    <section className="py-14 sm:py-20 bg-slate-50/80 border-t border-slate-200 content-auto">
+    <section className="py-8 sm:py-12 bg-slate-50/80 border-t border-slate-200 content-auto">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-10">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-800 mb-3 border border-teal-200">

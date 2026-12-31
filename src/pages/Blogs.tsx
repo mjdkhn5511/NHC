@@ -73,7 +73,7 @@ export const Blogs: React.FC<BlogsProps> = ({ onOpenConsultation }) => {
       />
 
       {/* Hero Header */}
-      <section className="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60 relative overflow-hidden">
+      <section className="bg-[#08221E] text-white py-8 lg:py-10 bg-dark-dots border-b border-teal-900/60 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-start">
           <Breadcrumb
             items={[
@@ -113,7 +113,7 @@ export const Blogs: React.FC<BlogsProps> = ({ onOpenConsultation }) => {
       </section>
 
       {/* Main Content Area */}
-      <section className="py-12 sm:py-16 bg-slate-50 min-h-screen">
+      <section className="py-8 sm:py-10 bg-slate-50 min-h-screen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Search & Filter Toolbar */}
@@ -158,7 +158,7 @@ export const Blogs: React.FC<BlogsProps> = ({ onOpenConsultation }) => {
 
           {/* Blogs Grid */}
           {filteredBlogs.length === 0 ? (
-            <div className="text-center py-16 bg-white rounded-3xl border border-slate-200 p-8">
+            <div className="text-center py-8 bg-white rounded-3xl border border-slate-200 p-8">
               <BookOpen className="w-12 h-12 text-slate-300 mx-auto mb-3" />
               <h3 className="text-lg font-bold text-slate-800">
                 {t("blogsPage.noBlogsTitle", "No medical guides found")}
@@ -257,7 +257,7 @@ export const Blogs: React.FC<BlogsProps> = ({ onOpenConsultation }) => {
           )}
 
           {/* Bottom Lead Generation Banner */}
-          <div className="mt-16 rounded-3xl bg-[#08221E] text-white p-6 sm:p-10 border border-teal-900 shadow-2xl relative overflow-hidden">
+          <div className="mt-8 rounded-3xl bg-[#08221E] text-white p-6 sm:p-10 border border-teal-900 shadow-2xl relative overflow-hidden">
             <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6 text-start">
               <div className="max-w-2xl">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-teal-500/20 text-teal-300 border border-teal-400/30 mb-2">

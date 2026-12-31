@@ -37,7 +37,7 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
 
   if (!treatment) {
     return (
-      <div className="py-24 text-center max-w-xl mx-auto px-4">
+      <div className="py-12 text-center max-w-xl mx-auto px-4">
         <h2 className="text-2xl font-bold text-slate-900">Treatment Specialty Not Found</h2>
         <p className="mt-2 text-sm text-slate-600">The requested medical specialty could not be located.</p>
         <Link
@@ -173,7 +173,7 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
       </section>
 
       {/* Main Content Body */}
-      <section className="py-12 lg:py-16">
+      <section className="py-8 lg:py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             {/* Left 2 Cols: Comprehensive Clinical Details */}
@@ -551,7 +551,7 @@ export const TreatmentDetails: React.FC<TreatmentDetailsProps> = ({ onOpenConsul
           </div>
 
           {/* Other Treatments Carousel / Links */}
-          <div className="mt-16 pt-12 border-t border-slate-200 content-auto">
+          <div className="mt-8 pt-8 border-t border-slate-200 content-auto">
             <h3 className="text-xl font-bold text-slate-900 mb-6">
               {t("treatmentDetails.exploreOther", "Explore Other Medical Specialties")}
             </h3>

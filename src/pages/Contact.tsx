@@ -31,7 +31,7 @@ export const Contact: React.FC = () => {
       />
 
       {/* Header Banner */}
-      <header className="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
+      <header className="bg-[#08221E] text-white py-8 lg:py-10 bg-dark-dots border-b border-teal-900/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: t("nav.contact", "Contact Us") }]} />
           <div className="mt-4 max-w-3xl">
@@ -51,7 +51,7 @@ export const Contact: React.FC = () => {
       </header>
 
       {/* Main Contact Grid */}
-      <section className="py-14 lg:py-20 bg-slate-50/60">
+      <section className="py-8 lg:py-12 bg-slate-50/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* Left 5 Cols: Contact Channels & Delhi NCR Office */}

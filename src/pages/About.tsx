@@ -30,7 +30,7 @@ export const About: React.FC<AboutProps> = ({ onOpenConsultation }) => {
       />
 
       {/* Header Banner */}
-      <header className="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
+      <header className="bg-[#08221E] text-white py-8 lg:py-10 bg-dark-dots border-b border-teal-900/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: t("nav.about", "About Us") }]} />
           <div className="mt-4 max-w-3xl">
@@ -50,7 +50,7 @@ export const About: React.FC<AboutProps> = ({ onOpenConsultation }) => {
       </header>
 
       {/* Mission & Vision Section */}
-      <section className="py-16 sm:py-20 bg-white content-auto">
+      <section className="py-8 sm:py-12 bg-white content-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             {/* Mission */}
@@ -83,7 +83,7 @@ export const About: React.FC<AboutProps> = ({ onOpenConsultation }) => {
       </section>
 
       {/* Who We Are & How We Operate */}
-      <section className="py-16 bg-slate-50/70 border-y border-slate-200 content-auto">
+      <section className="py-8 bg-slate-50/70 border-y border-slate-200 content-auto">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -136,7 +136,7 @@ export const About: React.FC<AboutProps> = ({ onOpenConsultation }) => {
       </section>
 
       {/* Delhi NCR Presence */}
-      <section className="py-16 sm:py-20 bg-white content-auto">
+      <section className="py-8 sm:py-12 bg-white content-auto">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <div className="w-14 h-14 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mx-auto">
             <MapPin className="w-7 h-7" />

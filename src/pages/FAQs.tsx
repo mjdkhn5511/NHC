@@ -37,7 +37,7 @@ export const FAQs: React.FC<FAQsProps> = ({ onOpenConsultation }) => {
       />
 
       {/* Header Banner */}
-      <section className="bg-[#08221E] text-white py-12 lg:py-16 bg-dark-dots border-b border-teal-900/60">
+      <section className="bg-[#08221E] text-white py-8 lg:py-10 bg-dark-dots border-b border-teal-900/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Breadcrumb items={[{ label: t("nav.faqs", "FAQs") }]} />
           <div className="mt-4 max-w-3xl">
@@ -57,14 +57,14 @@ export const FAQs: React.FC<FAQsProps> = ({ onOpenConsultation }) => {
       </section>
 
       {/* FAQ Main Content */}
-      <section className="py-14 lg:py-20 bg-slate-50/50">
+      <section className="py-8 lg:py-12 bg-slate-50/50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <FAQAccordion showSearch={true} />
         </div>
       </section>
 
       {/* Still Have Questions Box */}
-      <section className="py-16 bg-white border-t border-slate-200">
+      <section className="py-8 bg-white border-t border-slate-200">
         <div className="max-w-3xl mx-auto px-4 text-center space-y-4">
           <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mx-auto">
             <MessageSquare className="w-6 h-6" />

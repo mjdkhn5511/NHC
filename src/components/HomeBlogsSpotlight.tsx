@@ -13,7 +13,7 @@ export const HomeBlogsSpotlight: React.FC<HomeBlogsSpotlightProps> = ({ onOpenCo
   const { t, localizeUrl, isRTL } = useLanguage();
 
   return (
-    <section className="py-16 sm:py-24 bg-white border-t border-slate-100 content-auto">
+    <section className="py-8 sm:py-12 bg-white border-t border-slate-100 content-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
