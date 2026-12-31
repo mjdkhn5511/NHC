@@ -17,43 +17,35 @@ export const WhyChooseSection: React.FC<{ onConsult: () => void }> = ({ onConsul
   const reasons = [
     {
       icon: HeartHandshake,
-      title: t("whyChoose.r1Title", "Personalized Treatment Coordination"),
-      desc: t("whyChoose.r1Desc", "Every patient is assigned an individual case manager who understands clinical nuances and cultural preferences.")
+      title: t("whyChoose.r1Title", "Personalized Treatment Coordination")
     },
     {
       icon: Hospital,
-      title: t("whyChoose.r2Title", "Premier Hospital & Doctor Selection"),
-      desc: t("whyChoose.r2Desc", "Independent guidance across Delhi NCR’s renowned JCI-accredited institutions without bias toward a single facility.")
+      title: t("whyChoose.r2Title", "Premier Hospital & Doctor Selection")
     },
     {
       icon: FileSpreadsheet,
-      title: t("whyChoose.r3Title", "Medical Report Coordination"),
-      desc: t("whyChoose.r3Desc", "Professional collation and curation of DICOM imaging, pathology slides, and clinical histories for specialist review.")
+      title: t("whyChoose.r3Title", "Medical Report Coordination")
     },
     {
       icon: FileCheck,
-      title: t("whyChoose.r4Title", "Transparent Treatment Estimates"),
-      desc: t("whyChoose.r4Desc", "Direct institutional fee approximations provided by hospital billing desks with zero hidden markups.")
+      title: t("whyChoose.r4Title", "Transparent Treatment Estimates")
     },
     {
       icon: Compass,
-      title: t("whyChoose.r5Title", "Travel & Accommodation Guidance"),
-      desc: t("whyChoose.r5Desc", "Coordination of vetted serviced apartments and hotels located conveniently near your chosen hospital.")
+      title: t("whyChoose.r5Title", "Travel & Accommodation Guidance")
     },
     {
       icon: ShieldCheck,
-      title: t("whyChoose.r6Title", "Medical Visa Documentation Support"),
-      desc: t("whyChoose.r6Desc", "Guidance on hospital Medical Visa Invitation Letters (VIL) required for Indian diplomatic missions.")
+      title: t("whyChoose.r6Title", "Medical Visa Documentation Support")
     },
     {
       icon: Languages,
-      title: t("whyChoose.r7Title", "Language & Translation Assistance"),
-      desc: t("whyChoose.r7Desc", "Multilingual communication in Arabic, French, Russian, and English to eliminate healthcare language barriers.")
+      title: t("whyChoose.r7Title", "Language & Translation Assistance")
     },
     {
       icon: Users,
-      title: t("whyChoose.r8Title", "End-to-End Bedside Accompaniment"),
-      desc: t("whyChoose.r8Desc", "Dedicated patient coordinator visiting during hospitalization to assist with paperwork, discharge, and comfort.")
+      title: t("whyChoose.r8Title", "End-to-End Bedside Accompaniment")
     }
   ];
 
@@ -87,12 +79,9 @@ export const WhyChooseSection: React.FC<{ onConsult: () => void }> = ({ onConsul
                   <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-800 border border-teal-200/80 group-hover:bg-teal-700 group-hover:text-white transition-all duration-300 flex items-center justify-center mb-4">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 mb-2 group-hover:text-teal-800 transition-colors">
+                  <h3 className="text-base font-bold text-slate-900 group-hover:text-teal-800 transition-colors">
                     {r.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                    {r.desc}
-                  </p>
                 </div>
               </div>
             );
