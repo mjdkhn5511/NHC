@@ -176,38 +176,55 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
 
     <main id="main-content" tabindex="-1" class="flex-grow focus:outline-none w-full max-w-full min-w-0">
       <!-- 1. Hero Section -->
-      <section class="relative overflow-hidden bg-white pt-8 pb-12 lg:pt-14 lg:pb-16 bg-medical-dots">
+      <section class="relative overflow-hidden bg-white pt-8 pb-12 lg:pt-12 lg:pb-14 bg-medical-dots">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-4xl mx-auto">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 min-h-[34px] rounded-full bg-teal-50 border border-teal-200/80 text-teal-900 text-xs sm:text-sm font-bold tracking-wide shadow-sm mb-6">
-              <span class="w-5 h-5 rounded-full bg-teal-700 text-white flex items-center justify-center text-[10px]">✦</span>
-              <span>${badgeText}</span>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="lg:col-span-7 text-center lg:text-start">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 min-h-[34px] rounded-full bg-teal-50 border border-teal-200/80 text-teal-900 text-xs sm:text-sm font-bold tracking-wide shadow-sm mb-6">
+                <span class="w-5 h-5 rounded-full bg-teal-700 text-white flex items-center justify-center text-[10px]">✦</span>
+                <span>${badgeText}</span>
+              </div>
+              <h1 class="text-3xl sm:text-5xl lg:text-5xl xl:text-[3.4rem] font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                ${h1Html}
+              </h1>
+              <p class="mt-5 text-sm sm:text-lg text-slate-700 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                ${subText}
+              </p>
+              <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                <a href="${prefix}/treatments" class="w-full sm:w-auto min-h-[54px] inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-600/25">
+                  <span>${cta1}</span>
+                </a>
+                <a href="${prefix}/treatments" class="w-full sm:w-auto min-h-[54px] inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white border border-slate-300 text-slate-800 font-bold text-sm sm:text-base shadow-sm">
+                  <span>${cta2}</span>
+                </a>
+              </div>
+              <div class="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 text-xs sm:text-sm">
+                <span class="inline-flex items-center gap-1.5 min-h-[34px] text-teal-900 bg-teal-50 px-3.5 py-1.5 rounded-full border border-teal-300 font-bold shadow-xs">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span>Serving International Patients Worldwide</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 min-h-[34px] text-teal-900 bg-teal-50 px-3 py-1.5 rounded-full border border-teal-200 font-bold shadow-xs">
+                  ${badgeVil}
+                </span>
+                <span class="inline-flex items-center gap-1.5 min-h-[34px] text-slate-800 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-300 font-bold shadow-xs">
+                  ${badgeZero}
+                </span>
+              </div>
             </div>
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
-              ${h1Html}
-            </h1>
-            <p class="mt-5 text-sm sm:text-lg text-slate-700 max-w-2xl mx-auto leading-relaxed">
-              ${subText}
-            </p>
-            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-              <a href="${prefix}/treatments" class="w-full sm:w-auto min-h-[54px] inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base tracking-wide shadow-xl shadow-teal-600/25">
-                <span>${cta1}</span>
-              </a>
-              <a href="${prefix}/treatments" class="w-full sm:w-auto min-h-[54px] inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white border border-slate-300 text-slate-800 font-bold text-sm sm:text-base shadow-sm">
-                <span>${cta2}</span>
-              </a>
-            </div>
-            <div class="mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs sm:text-sm">
-              <span class="inline-flex items-center gap-1.5 min-h-[34px] text-teal-900 bg-teal-50 px-3.5 py-1.5 rounded-full border border-teal-300 font-bold shadow-xs">
-                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                <span>Serving International Patients Worldwide</span>
-              </span>
-              <span class="inline-flex items-center gap-1.5 min-h-[34px] text-teal-900 bg-teal-50 px-3.5 py-1.5 rounded-full border border-teal-200 font-bold shadow-xs">
-                ${badgeVil}
-              </span>
-              <span class="inline-flex items-center gap-1.5 min-h-[34px] text-slate-800 bg-slate-100 px-3.5 py-1.5 rounded-full border border-slate-300 font-bold shadow-xs">
-                ${badgeZero}
-              </span>
+            <div class="hidden lg:block lg:col-span-5">
+              <div class="max-w-md mx-auto lg:ml-auto min-h-[430px] rounded-3xl bg-[#ebf9f6] border border-[#bae8dc] shadow-md p-6 flex flex-col justify-center">
+                <div class="text-center mb-4">
+                  <p class="font-extrabold text-xl text-[#055245]">${isAr ? 'احجز موعدك الآن' : isFr ? 'Prenez Rendez-vous' : isRu ? 'Запишитесь на приём' : 'Book an Appointment Now'}</p>
+                  <p class="font-bold text-sm text-slate-900 mt-1">${isAr ? 'استشر كبار الأطباء في الهند' : isFr ? 'Consultez les meilleurs spécialistes' : isRu ? 'Консультация ведущих врачей Индии' : 'Consult Top Indian Specialists'}</p>
+                </div>
+                <div class="space-y-3">
+                  <div class="h-11 rounded-xl bg-white border border-slate-200"></div>
+                  <div class="h-11 rounded-xl bg-white border border-slate-200"></div>
+                  <div class="h-11 rounded-xl bg-white border border-slate-200"></div>
+                  <div class="h-11 rounded-xl bg-white border border-slate-200"></div>
+                  <div class="h-12 rounded-xl bg-[#007a52]"></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
