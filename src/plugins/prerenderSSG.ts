@@ -104,7 +104,6 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
   const cta2 = isAr ? 'استعرض التخصصات' : isFr ? 'Explorer les soins' : isRu ? 'Направления лечения' : 'Explore Treatments';
 
   const badgeVil = isAr ? '⚡ خطاب دعوة المستشفى (VIL) في 24–48 ساعة' : isFr ? '⚡ Lettre officielle d\'invitation (VIL) en 24–48h' : isRu ? '⚡ Официальное приглашение клиники (VIL) за 24–48 ч' : '⚡ Fast 24–48h Hospital Invitation Letter (VIL)';
-  const badgeZero = isAr ? '🛡️ بدون رسوم خدمة' : isFr ? '🛡️ Zéro frais de service' : isRu ? '🛡️ Без скрытых комиссий' : '🛡️ Zero Service Fee';
 
   const featSpecialtiesTitle = isAr ? 'التخصصات الطبية المميزة' : isFr ? 'Spécialités médicales de pointe' : isRu ? 'Ведущие медицинские направления' : 'Advanced Medical Specialties';
   const featSpecialtiesSubtitle = isAr ? 'نخبة من أكثر التدخلات الجراحية والعلاجية طلباً في مستشفيات دلهي إن سي آر' : isFr ? 'Les interventions et chirurgies les plus demandées à Delhi NCR' : isRu ? 'Наиболее востребованные хирургические и терапевтические направления' : 'Trusted surgeries and care across top hospitals in Delhi NCR';
@@ -205,9 +204,6 @@ function getCriticalHomeHtml(lang: 'en' | 'ar' | 'fr' | 'ru'): string {
                 </span>
                 <span class="inline-flex items-center gap-1.5 min-h-[34px] text-teal-900 bg-teal-50 px-3 py-1.5 rounded-full border border-teal-200 font-bold shadow-xs">
                   ${badgeVil}
-                </span>
-                <span class="inline-flex items-center gap-1.5 min-h-[34px] text-slate-800 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-300 font-bold shadow-xs">
-                  ${badgeZero}
                 </span>
               </div>
             </div>

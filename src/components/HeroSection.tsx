@@ -72,9 +72,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConsultation }) 
               <span className="inline-flex items-center gap-1.5 min-h-[34px] text-teal-900 bg-teal-50 px-3 py-1.5 rounded-full border border-teal-200 font-bold shadow-xs">
                 <span>{t("hero.badgeVil", "⚡ Fast 24–48h Hospital Invitation Letter (VIL)")}</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 min-h-[34px] text-slate-800 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-300 font-bold shadow-xs">
-                <span>{t("hero.badgeZeroFee", "🛡️ Zero Service Fee")}</span>
-              </span>
             </div>
           </div>
 

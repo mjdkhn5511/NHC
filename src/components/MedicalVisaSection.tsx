@@ -1,5 +1,5 @@
 import React from "react";
-import { Clock, ShieldCheck, Users, CheckCircle2, MessageCircle, ArrowRight, Plane, Sparkles } from "lucide-react";
+import { MessageCircle, ArrowRight, Plane } from "lucide-react";
 import { getWhatsAppUrl } from "../config/siteConfig";
 import { useLanguage } from "../context/LanguageContext";
 
@@ -29,29 +29,6 @@ export const MedicalVisaSection: React.FC<MedicalVisaSectionProps> = ({ onOpenCo
     }
   ];
 
-  const highlights = [
-    {
-      icon: CheckCircle2,
-      title: t("medicalVisa.hl1Title", "100% Free Service"),
-      desc: t("medicalVisa.hl1Desc", "Zero agency fee, zero hidden charges for medical visa invitation letters and guidance.")
-    },
-    {
-      icon: Clock,
-      title: t("medicalVisa.hl2Title", "24–48h Express Turnaround"),
-      desc: t("medicalVisa.hl2Desc", "Urgent visa letters prioritized for critical cardiac, cancer, orthopedic, and transplant cases.")
-    },
-    {
-      icon: ShieldCheck,
-      title: t("medicalVisa.hl3Title", "Embassy-Recognized Letters"),
-      desc: t("medicalVisa.hl3Desc", "Valid for all Indian Embassies, Consulates, and the official Government of India e-Visa portal.")
-    },
-    {
-      icon: Users,
-      title: t("medicalVisa.hl4Title", "Medical Attendant Visas"),
-      desc: t("medicalVisa.hl4Desc", "Complete documentation support for patient (M-Visa) and up to two family attendants (MED-X).")
-    }
-  ];
-
   return (
     <section className="py-16 sm:py-24 bg-gradient-to-b from-white via-teal-50/30 to-white relative overflow-hidden content-auto">
       {/* Decorative background glow */}
@@ -60,10 +37,6 @@ export const MedicalVisaSection: React.FC<MedicalVisaSectionProps> = ({ onOpenCo
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-300 mb-3 shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
-            <span>{t("medicalVisa.badge", "100% Free Service • Zero Agency Fee")}</span>
-          </div>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             <span className="text-teal-700">{t("medicalVisa.titleHighlight", "Medical Visa for India")}</span>{" "}
             {t("medicalVisa.titleRest", "— Free Assistance & Hospital Invitation Letters")}
@@ -96,27 +69,6 @@ export const MedicalVisaSection: React.FC<MedicalVisaSectionProps> = ({ onOpenCo
               </p>
             </div>
           ))}
-        </div>
-
-        {/* 4 Feature Badges */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-          {highlights.map((h, i) => {
-            const Icon = h.icon;
-            return (
-              <div 
-                key={i}
-                className="flex items-start gap-3.5 p-4 rounded-xl bg-white/80 backdrop-blur-xs border border-slate-200/90"
-              >
-                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 border border-emerald-200">
-                  <Icon className="w-5 h-5 text-emerald-700" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-slate-900 leading-snug">{h.title}</h4>
-                  <p className="text-xs text-slate-600 mt-1 leading-normal">{h.desc}</p>
-                </div>
-              </div>
-            );
-          })}
         </div>
 
         {/* High-Impact CTA Banner */}

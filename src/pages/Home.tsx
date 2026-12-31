@@ -1,6 +1,6 @@
 import React, { useState, Suspense, lazy } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Building2, Stethoscope, Compass, FileCheck, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Building2, Stethoscope, Compass, ArrowUpRight } from "lucide-react";
 import { SEOHead } from "../components/SEOHead";
 import { HeroSection } from "../components/HeroSection";
 import { TrustFeatureBand } from "../components/TrustFeatureBand";
@@ -59,10 +59,6 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
       <section className="lg:hidden py-8 px-4 sm:px-6 bg-gradient-to-b from-slate-50 to-teal-50/40 border-b border-slate-200/80">
         <div className="max-w-[360px] mx-auto">
           <div className="text-center mb-5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-teal-100 text-teal-800 mb-2 border border-teal-200">
-              <FileCheck className="w-3.5 h-3.5" />
-              {t("homeEnquiry.badge", "Start Your Medical Query")}
-            </div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
               {t("homeEnquiry.title", "Get Your Free")}{" "}
               <span className="text-teal-700">{t("homeEnquiry.titleHighlight", "Hospital & Treatment Estimate")}</span>
