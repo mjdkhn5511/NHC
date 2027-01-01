@@ -1,6 +1,6 @@
 import React, { useState, useEffect, Suspense, lazy } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Building2, Stethoscope, Compass, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SEOHead } from "../components/SEOHead";
 import { HeroSection } from "../components/HeroSection";
 import { WhyChooseSection } from "../components/WhyChooseSection";
@@ -113,7 +113,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
       {/* 4. Treatments Showcase Grid (Reference Card Style) */}
       <section className="py-8 sm:py-12 bg-white relative content-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
+          <div className="mb-6 text-center">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-50 text-teal-700 mb-2 border border-teal-200">
                 {t("homeTreatments.badge", "World-Class Clinical Specialties")}
@@ -126,7 +126,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
           </div>
 
           {/* Treatment Category Filter Tabs */}
-          <div className="flex flex-wrap gap-2 mb-8">
+          <div className="flex flex-wrap justify-center gap-2 mb-6">
             <button
               onClick={() => setTreatmentFilter("all")}
               className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
@@ -270,7 +270,7 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
       {/* 5. Delhi NCR Hospital Directory Spotlight */}
       <section className="py-8 sm:py-12 bg-slate-50/70 border-y border-slate-200/80 content-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+          <div className="flex flex-col items-center text-center mb-8 gap-3">
             <div>
               <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-teal-100 text-teal-800 mb-2 border border-teal-200">
                 {t("homeHospitals.badge", "Accredited Hospital Network")}
@@ -279,19 +279,10 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
                 {t("homeHospitals.title", "Premier Hospitals in")}{" "}
                 <span className="text-teal-700">{t("homeHospitals.titleHighlight", "Delhi NCR")}</span>
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-slate-600 max-w-xl">
+              <p className="mt-2 text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
                 {t("homeHospitals.desc", "JCI and NABH accredited quaternary medical centers in New Delhi, Gurugram, Noida, and Faridabad with dedicated international lounges.")}
               </p>
             </div>
-
-            <Link
-              to={localizeUrl("/hospitals")}
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-teal-700 hover:text-teal-800 transition-colors group"
-            >
-              <Building2 className="w-4 h-4" />
-              <span>{t("homeHospitals.viewAll", "Explore All Hospital Hubs")}</span>
-              <ArrowRight className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${isRTL ? "rotate-180" : ""}`} />
-            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
@@ -340,15 +331,6 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
                 {t("homeDoctors.desc", "Surgeons with international fellowships, national honors (Padma awards), and decades of clinical mastery.")}
               </p>
             </div>
-
-            <Link
-              to={localizeUrl("/doctors")}
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-teal-700 hover:text-teal-800 transition-colors group"
-            >
-              <Stethoscope className="w-4 h-4" />
-              <span>{t("homeDoctors.viewAll", "View Specialist Directory")}</span>
-              <ArrowRight className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${isRTL ? "rotate-180" : ""}`} />
-            </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -441,15 +423,6 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
                 {t("homeStories.desc", "Documented case summaries illustrating treatment pathways, duration of stay, and rehabilitation without exaggerated claims.")}
               </p>
             </div>
-
-            <Link
-              to={localizeUrl("/patient-stories")}
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-teal-700 hover:text-teal-800 transition-colors group"
-            >
-              <Compass className="w-4 h-4" />
-              <span>{t("homeStories.viewAll", "Read Full Case Studies")}</span>
-              <ArrowRight className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${isRTL ? "rotate-180" : ""}`} />
-            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
