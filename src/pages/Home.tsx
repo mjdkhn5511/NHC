@@ -33,6 +33,9 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
   const [carouselIndex, setCarouselIndex] = useState<number>(0);
   const [visibleCards, setVisibleCards] = useState<number>(3);
   const [isCarouselPaused, setIsCarouselPaused] = useState<boolean>(false);
+  const [docCarouselIndex, setDocCarouselIndex] = useState<number>(0);
+  const [visibleDoctorCards, setVisibleDoctorCards] = useState<number>(4);
+  const [isDocCarouselPaused, setIsDocCarouselPaused] = useState<boolean>(false);
 
   const filteredTreatments = treatmentFilter === "all"
     ? treatmentsData
@@ -46,10 +49,16 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
     const updateVisibleCards = () => {
       if (window.innerWidth >= 1024) {
         setVisibleCards(3);
+        setVisibleDoctorCards(4);
       } else if (window.innerWidth >= 768) {
         setVisibleCards(2);
+        setVisibleDoctorCards(2);
+      } else if (window.innerWidth >= 640) {
+        setVisibleCards(1);
+        setVisibleDoctorCards(2);
       } else {
         setVisibleCards(1);
+        setVisibleDoctorCards(1);
       }
     };
     updateVisibleCards();
@@ -75,9 +84,27 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
   const featuredDoctors = [
     doctorsData.find((d) => d.id === "dr-naresh-trehan"),
     doctorsData.find((d) => d.id === "dr-ashok-rajgopal"),
-    doctorsData.find((d) => d.id === "dr-arvinder-singh-soin"),
-    doctorsData.find((d) => d.id === "dr-subhash-gupta")
+    doctorsData.find((d) => d.id === "dr-arvinder-soin"),
+    doctorsData.find((d) => d.id === "dr-subhash-gupta"),
+    doctorsData.find((d) => d.id === "dr-ashok-seth"),
+    doctorsData.find((d) => d.id === "dr-aditya-gupta"),
+    doctorsData.find((d) => d.id === "dr-rana-patir"),
+    doctorsData.find((d) => d.id === "dr-vinod-raina")
   ].filter(Boolean) as typeof doctorsData;
+
+  const maxDocCarouselIndex = Math.max(0, featuredDoctors.length - visibleDoctorCards);
+  const safeDocCarouselIndex = Math.min(docCarouselIndex, maxDocCarouselIndex);
+  const canSlideDoctors = featuredDoctors.length > visibleDoctorCards;
+
+  useEffect(() => {
+    if (!canSlideDoctors || isDocCarouselPaused) return;
+    const timer = window.setInterval(() => {
+      setDocCarouselIndex((prev) => (prev >= maxDocCarouselIndex ? 0 : prev + 1));
+    }, 3500);
+    return () => window.clearInterval(timer);
+  }, [canSlideDoctors, isDocCarouselPaused, maxDocCarouselIndex]);
+
+  const docSlideOffsetPercent = (safeDocCarouselIndex * 100) / visibleDoctorCards;
 
   return (
     <main className="bg-white w-full max-w-full min-w-0">
@@ -333,14 +360,60 @@ export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featuredDoctors.map((doctor) => (
-              <DoctorCard
-                key={doctor.id}
-                doctor={doctor}
-                onRequestConsultation={(name) => onOpenConsultation(`Consultation with ${name}`)}
-              />
-            ))}
+          {/* Auto-Sliding Doctors Carousel */}
+          <div
+            className="relative"
+            onMouseEnter={() => setIsDocCarouselPaused(true)}
+            onMouseLeave={() => setIsDocCarouselPaused(false)}
+            onFocus={() => setIsDocCarouselPaused(true)}
+            onBlur={() => setIsDocCarouselPaused(false)}
+            onTouchStart={() => setIsDocCarouselPaused(true)}
+            onTouchEnd={() => setIsDocCarouselPaused(false)}
+            aria-roledescription="carousel"
+            aria-label={t("homeDoctors.titleHighlight", "Leading Specialists")}
+          >
+            <div className="overflow-hidden -mx-2.5 sm:-mx-3 py-2">
+              <div
+                className="flex items-stretch transition-transform duration-500 ease-out will-change-transform"
+                style={{
+                  transform: `translateX(${isRTL ? docSlideOffsetPercent : -docSlideOffsetPercent}%)`
+                }}
+              >
+                {featuredDoctors.map((doctor) => (
+                  <div
+                    key={doctor.id}
+                    className="w-full sm:w-1/2 lg:w-1/4 shrink-0 px-2.5 sm:px-3"
+                  >
+                    <DoctorCard
+                      doctor={doctor}
+                      onRequestConsultation={(name) => onOpenConsultation(`Consultation with ${name}`)}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {canSlideDoctors && (
+              <div className="mt-5 flex items-center justify-center">
+                <div className="flex items-center gap-2" role="tablist" aria-label="Doctor carousel slides">
+                  {Array.from({ length: maxDocCarouselIndex + 1 }).map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      role="tab"
+                      aria-selected={safeDocCarouselIndex === idx}
+                      aria-label={`Go to doctor slide ${idx + 1}`}
+                      onClick={() => setDocCarouselIndex(idx)}
+                      className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                        safeDocCarouselIndex === idx
+                          ? "w-7 bg-teal-700"
+                          : "w-2.5 bg-slate-300 hover:bg-teal-400"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Centered CTA Just Below Cards */}
