@@ -1008,6 +1008,496 @@ export const doctorsData: DoctorItem[] = [
       "Indian Society of Organ Transplantation (ISOT)"
     ],
     featured: false
+  },
+  {
+    id: "dr-amit-chaurasia",
+    slug: "dr-amit-chaurasia",
+    name: "Dr. Amit Chaurasia",
+    specialty: "Cardiology and Heart Surgery",
+    designation: "Senior Director, Interventional Cardiology",
+    hospitalName: "Artemis Hospital",
+    hospitalSlug: "artemis-hospital",
+    city: "Gurugram",
+    qualifications: "MBBS, MD (Medicine), DM (Cardiology)",
+    experienceYears: "18+ Years",
+    image: "/images/doctors/dr-amit-chaurasia.webp",
+    bio: "Dr. Amit Chaurasia is a senior interventional cardiologist specializing in complex coronary angioplasty, TAVI/TAVR structural heart interventions, and peripheral vascular procedures.",
+    expertise: [
+      "Complex Coronary Angioplasty (CTO & Bifurcation)",
+      "TAVI / TAVR Structural Heart Interventions",
+      "Pacemaker & ICD Implantation",
+      "Peripheral Vascular Interventions"
+    ],
+    awardsAndAchievements: [
+      "Extensive experience in structural and complex coronary interventions",
+      "Speaker at national and international cardiology conferences"
+    ],
+    memberships: [
+      "Cardiological Society of India (CSI)",
+      "Society for Cardiovascular Angiography and Interventions (SCAI)"
+    ],
+    featured: false
+  },
+  {
+    id: "dr-anil-saxena",
+    slug: "dr-anil-saxena",
+    name: "Dr. Anil Saxena",
+    specialty: "Cardiology and Heart Surgery",
+    designation: "Director, Cardiac Pacing & Electrophysiology",
+    hospitalName: "Fortis Escorts Heart Institute",
+    hospitalSlug: "fortis-escorts-heart-institute",
+    city: "New Delhi",
+    qualifications: "MBBS, MD (Medicine), DM (Cardiology)",
+    experienceYears: "30+ Years",
+    image: "/images/doctors/dr-anil-saxena.webp",
+    bio: "Dr. Anil Saxena is a renowned cardiac electrophysiologist with over three decades of experience managing complex heart rhythm disorders, catheter ablations, and implantable cardiac devices.",
+    expertise: [
+      "Radiofrequency & Cryo Catheter Ablation",
+      "Atrial Fibrillation & Ventricular Arrhythmia Management",
+      "Pacemaker, ICD & CRT Implantation",
+      "3D Cardiac Mapping & Electrophysiology Studies"
+    ],
+    awardsAndAchievements: [
+      "Pioneer in cardiac electrophysiology and pacing programs in India",
+      "Over 10,000+ EP procedures and device implants"
+    ],
+    memberships: [
+      "Indian Heart Rhythm Society (IHRS)",
+      "Cardiological Society of India (CSI)",
+      "Heart Rhythm Society (HRS, USA)"
+    ],
+    featured: false
+  },
+  {
+    id: "dr-archit-pandit",
+    slug: "dr-archit-pandit",
+    name: "Dr. Archit Pandit",
+    specialty: "Oncology and Cancer Treatment",
+    designation: "Director, Surgical Oncology",
+    hospitalName: "Max Super Speciality Hospital, Saket",
+    hospitalSlug: "max-super-speciality-hospital-saket",
+    city: "New Delhi",
+    qualifications: "MBBS, MS (General Surgery), M.Ch (Surgical Oncology)",
+    experienceYears: "18+ Years",
+    image: "/images/doctors/dr-archit-pandit.webp",
+    bio: "Dr. Archit Pandit is a specialist in minimally invasive and robotic surgical oncology, treating complex gastrointestinal, gynecological, thoracic, and head & neck cancers.",
+    expertise: [
+      "Robotic & Laparoscopic Cancer Surgery",
+      "Gastrointestinal & Colorectal Oncology",
+      "Gynecologic Oncology & HIPEC",
+      "Head & Neck Cancer Resections"
+    ],
+    awardsAndAchievements: [
+      "Extensive volume in minimally invasive robotic cancer surgeries",
+      "Active contributor to oncology research publications"
+    ],
+    memberships: [
+      "Indian Association of Surgical Oncology (IASO)",
+      "Association of Surgeons of India (ASI)"
+    ],
+    featured: false
+  },
+  {
+    id: "dr-ashutosh-marwah",
+    slug: "dr-ashutosh-marwah",
+    name: "Dr. Ashutosh Marwah",
+    specialty: "Cardiology and Heart Surgery",
+    designation: "Principal Director, Pediatric Cardiology",
+    hospitalName: "Fortis Escorts Heart Institute",
+    hospitalSlug: "fortis-escorts-heart-institute",
+    city: "New Delhi",
+    qualifications: "MBBS, MD (Pediatrics), Fellowship Pediatric Cardiology",
+    experienceYears: "25+ Years",
+    image: "/images/doctors/dr-ashutosh-marwah.webp",
+    bio: "Dr. Ashutosh Marwah is a leading pediatric cardiologist specializing in congenital heart defect diagnosis, fetal echocardiography, and non-surgical catheter closures for children and infants.",
+    expertise: [
+      "Transcatheter Device Closure (ASD, VSD, PDA)",
+      "Fetal & Pediatric Echocardiography",
+      "Neonatal & Congenital Heart Disease Management",
+      "Balloon Valvuloplasty & Pediatric Interventions"
+    ],
+    awardsAndAchievements: [
+      "Over 25 years treating complex congenital heart defects in children",
+      "Trainer and faculty in pediatric interventional cardiology"
+    ],
+    memberships: [
+      "Pediatric Cardiac Society of India (PCSI)",
+      "Indian Academy of Pediatrics (IAP)"
+    ],
+    featured: false
+  },
+  {
+    id: "dr-atul-mathur",
+    slug: "dr-atul-mathur",
+    name: "Dr. Atul Mathur",
+    specialty: "Cardiology and Heart Surgery",
+    designation: "Executive Director, Interventional Cardiology",
+    hospitalName: "Fortis Escorts Heart Institute",
+    hospitalSlug: "fortis-escorts-heart-institute",
+    city: "New Delhi",
+    qualifications: "MBBS, MD, DM (Cardiology), Fellowship (USA)",
+    experienceYears: "30+ Years",
+    image: "/images/doctors/dr-atul-mathur.webp",
+    bio: "Dr. Atul Mathur is a distinguished interventional cardiologist renowned for carotid stenting, complex coronary interventions, and structural heart disease therapies.",
+    expertise: [
+      "Complex Coronary Angioplasty & Stenting",
+      "Carotid Artery Stenting & Stroke Prevention",
+      "TAVI / Structural Heart Procedures",
+      "Peripheral Vascular Interventions"
+    ],
+    awardsAndAchievements: [
+      "Internationally recognized pioneer in carotid stenting",
+      "Over 30 years of clinical leadership in interventional cardiology"
+    ],
+    memberships: [
+      "Cardiological Society of India (CSI)",
+      "American College of Cardiology (FACC)"
+    ],
+    featured: false
+  },
+  {
+    id: "dr-gaurav-dixit",
+    slug: "dr-gaurav-dixit",
+    name: "Dr. Gaurav Dixit",
+    specialty: "Oncology and Cancer Treatment",
+    designation: "Senior Consultant, Hematology & Bone Marrow Transplant",
+    hospitalName: "Artemis Hospital",
+    hospitalSlug: "artemis-hospital",
+    city: "Gurugram",
+    qualifications: "MBBS, MD (Medicine), DM (Clinical Hematology)",
+    experienceYears: "15+ Years",
+    image: "/images/doctors/dr-gaurav-dixit.webp",
+    bio: "Dr. Gaurav Dixit specializes in clinical hematology, hemato-oncology, and autologous/allogeneic bone marrow transplantation for leukemia, lymphoma, myeloma, and thalassemia.",
+    expertise: [
+      "Autologous & Allogeneic Bone Marrow Transplant (BMT)",
+      "Acute & Chronic Leukemia Management",
+      "Multiple Myeloma & Lymphoma Treatment",
+      "Aplastic Anemia & Thalassemia Care"
+    ],
+    awardsAndAchievements: [
+      "Extensive experience in hematological malignancies and BMT",
+      "Published researcher in clinical hematology"
+    ],
+    memberships: [
+      "Indian Society of Hematology and Blood Transfusion (ISHBT)"
+    ],
+    featured: false
+  },
+  {
+    id: "dr-hemant-sharma",
+    slug: "dr-hemant-sharma",
+    name: "Dr. Hemant Sharma",
+    specialty: "Orthopedics and Joint Replacement",
+    designation: "Director, Orthopedics & Joint Replacement",
+    hospitalName: "Marengo Asia Hospitals, Gurugram",
+    hospitalSlug: "marengo-asia-hospital-gurugram",
+    city: "Gurugram",
+    qualifications: "MBBS, MS (Orthopedics), FRCS (UK)",
+    experienceYears: "25+ Years",
+    image: "/images/doctors/dr-hemant-sharma.webp",
+    bio: "Dr. Hemant Sharma is a UK-trained orthopedic and joint replacement surgeon specializing in robotic knee and hip arthroplasty, complex revision joint surgery, and trauma reconstruction.",
+    expertise: [
+      "Robotic Knee & Hip Replacement",
+      "Complex Revision Arthroplasty",
+      "Arthroscopic Sports Injury Surgery",
+      "Fracture & Trauma Reconstruction"
+    ],
+    awardsAndAchievements: [
+      "FRCS fellowship training in the United Kingdom",
+      "Thousands of successful joint replacement procedures"
+    ],
+    memberships: [
+      "Indian Orthopaedic Association (IOA)",
+      "Royal College of Surgeons (UK)"
+    ],
+    featured: false
+  },
+  {
+    id: "dr-hitesh-garg",
+    slug: "dr-hitesh-garg",
+    name: "Dr. Hitesh Garg",
+    specialty: "Neurosurgery and Spine Surgery",
+    designation: "Head, Ortho-Spine Surgery",
+    hospitalName: "Artemis Hospital",
+    hospitalSlug: "artemis-hospital",
+    city: "Gurugram",
+    qualifications: "MBBS, MS (Orthopedics - AIIMS), Fellowship Spine Surgery (USA)",
+    experienceYears: "18+ Years",
+    image: "/images/doctors/dr-hitesh-garg.webp",
+    bio: "Dr. Hitesh Garg is an AIIMS-trained, US-fellowship spine surgeon renowned for minimally invasive spine surgery, scoliosis deformity correction, and cervical/lumbar disc replacement.",
+    expertise: [
+      "Minimally Invasive Spine Surgery (MISS)",
+      "Scoliosis & Spinal Deformity Correction",
+      "Artificial Disc Replacement (Cervical & Lumbar)",
+      "Spinal Fusion & Tumor Surgery"
+    ],
+    awardsAndAchievements: [
+      "Trained at AIIMS New Delhi and Yale University (USA)",
+      "Over 7,000+ successful spine surgeries"
+    ],
+    memberships: [
+      "Association of Spine Surgeons of India (ASSI)",
+      "North American Spine Society (NASS)"
+    ],
+    featured: false
+  },
+  {
+    id: "dr-krishna-s-iyer",
+    slug: "dr-krishna-s-iyer",
+    name: "Dr. Krishna S. Iyer",
+    specialty: "Cardiology and Heart Surgery",
+    designation: "Executive Director, Pediatric & Congenital Heart Surgery",
+    hospitalName: "Fortis Escorts Heart Institute",
+    hospitalSlug: "fortis-escorts-heart-institute",
+    city: "New Delhi",
+    qualifications: "MBBS, MS, M.Ch (Cardiothoracic Surgery - AIIMS)",
+    experienceYears: "35+ Years",
+    image: "/images/doctors/dr-krishna-s-iyer.webp",
+    bio: "Dr. Krishna S. Iyer is one of India's most celebrated pediatric cardiac surgeons, having pioneered dedicated congenital heart surgery programs and operated on over 14,000 children.",
+    expertise: [
+      "Complex Neonatal & Infant Open-Heart Surgery",
+      "Arterial Switch, Tetralogy of Fallot & Fontan Procedures",
+      "Congenital Valve Repair & Reconstruction",
+      "Pediatric Cardiothoracic Critical Care"
+    ],
+    awardsAndAchievements: [
+      "Over 14,000+ pediatric congenital heart surgeries performed",
+      "Pioneer of dedicated pediatric cardiac surgery in India"
+    ],
+    memberships: [
+      "Pediatric Cardiac Society of India (PCSI)",
+      "Indian Association of Cardiovascular-Thoracic Surgeons (IACTS)"
+    ],
+    featured: true
+  },
+  {
+    id: "dr-kuldeep-arora",
+    slug: "dr-kuldeep-arora",
+    name: "Dr. Kuldeep Arora",
+    specialty: "Cardiology and Heart Surgery",
+    designation: "Unit Head & Senior Consultant, Interventional Cardiology",
+    hospitalName: "Artemis Hospital",
+    hospitalSlug: "artemis-hospital",
+    city: "Gurugram",
+    qualifications: "MBBS, MD (Medicine), DM (Cardiology)",
+    experienceYears: "20+ Years",
+    image: "/images/doctors/dr-kuldeep-arora.webp",
+    bio: "Dr. Kuldeep Arora is a senior interventional cardiologist recognized for trans-radial coronary angioplasty, complex bifurcation stenting, and preventive heart care.",
+    expertise: [
+      "Trans-Radial Coronary Angioplasty",
+      "Complex Coronary Interventions & CTO",
+      "Pacemaker & Cardiac Device Therapy",
+      "Preventive Cardiology & Heart Failure"
+    ],
+    awardsAndAchievements: [
+      "Over 12,000+ cardiac interventional procedures performed",
+      "Awarded for excellence in interventional cardiology"
+    ],
+    memberships: [
+      "Cardiological Society of India (CSI)",
+      "European Society of Cardiology (FESC)"
+    ],
+    featured: false
+  },
+  {
+    id: "dr-manju-aggarwal",
+    slug: "dr-manju-aggarwal",
+    name: "Dr. Manju Aggarwal",
+    specialty: "Kidney and Urology",
+    designation: "Chief, Medical Services & Chairperson, Nephrology & Kidney Transplant",
+    hospitalName: "Artemis Hospital",
+    hospitalSlug: "artemis-hospital",
+    city: "Gurugram",
+    qualifications: "MBBS, MD (Medicine), DNB (Nephrology)",
+    experienceYears: "30+ Years",
+    image: "/images/doctors/dr-manju-aggarwal.webp",
+    bio: "Dr. Manju Aggarwal is a highly respected nephrologist and kidney transplant specialist with over 30 years of expertise in ABO-incompatible transplants, chronic kidney disease, and dialysis.",
+    expertise: [
+      "Kidney Transplantation (ABO-Incompatible & High-Risk)",
+      "Chronic Kidney Disease (CKD) Management",
+      "Glomerulonephritis & Diabetic Nephropathy",
+      "Hemodialysis & Peritoneal Dialysis"
+    ],
+    awardsAndAchievements: [
+      "Over 30 years of clinical leadership in nephrology & renal transplants",
+      "Internationally trained in renal transplantation"
+    ],
+    memberships: [
+      "Indian Society of Nephrology (ISN)",
+      "Indian Society of Organ Transplantation (ISOT)"
+    ],
+    featured: false
+  },
+  {
+    id: "dr-neeraj-awasthy",
+    slug: "dr-neeraj-awasthy",
+    name: "Dr. Neeraj Awasthy",
+    specialty: "Cardiology and Heart Surgery",
+    designation: "Principal Director, Pediatric Cardiology",
+    hospitalName: "Fortis Escorts Heart Institute",
+    hospitalSlug: "fortis-escorts-heart-institute",
+    city: "New Delhi",
+    qualifications: "MBBS, MD (Pediatrics), FNB (Pediatric Cardiology)",
+    experienceYears: "20+ Years",
+    image: "/images/doctors/dr-neeraj-awasthy.webp",
+    bio: "Dr. Neeraj Awasthy is an expert pediatric cardiologist specializing in congenital heart interventions, fetal echocardiography, and complex cardiac care for newborns and children.",
+    expertise: [
+      "Pediatric Transcatheter Device Closures",
+      "Fetal Echocardiography & Prenatal Counseling",
+      "Congenital Heart Disease Diagnostics",
+      "Pulmonary Hypertension in Children"
+    ],
+    awardsAndAchievements: [
+      "Gold Medalist in Pediatric Cardiology fellowship",
+      "Over 100+ scientific publications in pediatric cardiology"
+    ],
+    memberships: [
+      "Pediatric Cardiac Society of India (PCSI)",
+      "Indian Academy of Pediatrics (IAP)"
+    ],
+    featured: false
+  },
+  {
+    id: "dr-rakesh-durkhure",
+    slug: "dr-rakesh-durkhure",
+    name: "Dr. Rakesh Durkhure",
+    specialty: "Liver and Gastroenterology",
+    designation: "Director, General, Laparoscopic & Bariatric Surgery",
+    hospitalName: "Marengo Asia Hospitals, Gurugram",
+    hospitalSlug: "marengo-asia-hospital-gurugram",
+    city: "Gurugram",
+    qualifications: "MBBS, MS (General Surgery), FMAS, FIAGES",
+    experienceYears: "22+ Years",
+    image: "/images/doctors/dr-rakesh-durkhure.webp",
+    bio: "Dr. Rakesh Durkhure is an experienced laparoscopic, GI, and bariatric surgeon specializing in minimally invasive gallbladder, hernia, colorectal, and weight-loss surgeries.",
+    expertise: [
+      "Laparoscopic Gallbladder & Hernia Surgery",
+      "Bariatric & Metabolic Weight-Loss Surgery",
+      "Minimally Invasive GI & Colorectal Procedures",
+      "Laser Proctology"
+    ],
+    awardsAndAchievements: [
+      "Thousands of successful laparoscopic and bariatric surgeries",
+      "Faculty trainer for minimal access surgical techniques"
+    ],
+    memberships: [
+      "Association of Minimal Access Surgeons of India (AMASI)",
+      "Indian Association of Gastrointestinal Endo-Surgeons (IAGES)"
+    ],
+    featured: false
+  },
+  {
+    id: "dr-s-jayalakshmi",
+    slug: "dr-s-jayalakshmi",
+    name: "Dr. S. Jayalakshmi",
+    specialty: "Oncology and Cancer Treatment",
+    designation: "Senior Consultant, Radiation Oncology",
+    hospitalName: "Artemis Hospital",
+    hospitalSlug: "artemis-hospital",
+    city: "Gurugram",
+    qualifications: "MBBS, MD (Radiation Oncology)",
+    experienceYears: "22+ Years",
+    image: "/images/doctors/dr-s-jayalakshmi.webp",
+    bio: "Dr. S. Jayalakshmi is a senior radiation oncologist specializing in precision radiotherapy including IMRT, IGRT, SBRT, and CyberKnife radiosurgery for brain, breast, lung, and GI cancers.",
+    expertise: [
+      "CyberKnife & Stereotactic Radiosurgery (SRS/SBRT)",
+      "IMRT & IGRT Precision Radiotherapy",
+      "Breast, Gynecological & Head-Neck Radiation",
+      "Brachytherapy & Palliative Radiation Care"
+    ],
+    awardsAndAchievements: [
+      "Over 22 years of expertise in high-precision radiation oncology",
+      "Extensive experience in image-guided and stereotactic therapies"
+    ],
+    memberships: [
+      "Association of Radiation Oncologists of India (AROI)"
+    ],
+    featured: false
+  },
+  {
+    id: "dr-seema-dhir",
+    slug: "dr-seema-dhir",
+    name: "Dr. Seema Dhir",
+    specialty: "Liver and Gastroenterology",
+    designation: "Director, Internal Medicine",
+    hospitalName: "Artemis Hospital",
+    hospitalSlug: "artemis-hospital",
+    city: "Gurugram",
+    qualifications: "MBBS, MD (Internal Medicine)",
+    experienceYears: "25+ Years",
+    image: "/images/doctors/dr-seema-dhir.webp",
+    bio: "Dr. Seema Dhir is a senior internal medicine specialist managing complex multi-system illnesses, infectious diseases, metabolic disorders, and pre-operative evaluations for international patients.",
+    expertise: [
+      "Complex Multi-System & Lifestyle Disorders",
+      "Diabetes, Hypertension & Thyroid Management",
+      "Infectious Disease Diagnosis & Care",
+      "Comprehensive Health & Pre-Surgical Evaluation"
+    ],
+    awardsAndAchievements: [
+      "Over 25 years of dedicated clinical practice in internal medicine"
+    ],
+    memberships: [
+      "Association of Physicians of India (API)"
+    ],
+    featured: false
+  },
+  {
+    id: "dr-sk-rajan",
+    slug: "dr-sk-rajan",
+    name: "Dr. S. K. Rajan",
+    specialty: "Neurosurgery and Spine Surgery",
+    designation: "Chief, Neuro-Spine Surgery & Additional Director",
+    hospitalName: "Artemis Hospital",
+    hospitalSlug: "artemis-hospital",
+    city: "Gurugram",
+    qualifications: "MBBS, MS (Surgery), M.Ch (Neurosurgery - GB Pant)",
+    experienceYears: "22+ Years",
+    image: "/images/doctors/dr-sk-rajan.webp",
+    bio: "Dr. S. K. Rajan is a renowned neuro-spine surgeon specializing in complex spinal deformity correction, minimally invasive brain and spine surgery, and skull-base microsurgery.",
+    expertise: [
+      "Minimally Invasive & Robotic Spine Surgery",
+      "Complex Cervical & Lumbar Reconstruction",
+      "Spinal Cord & Brain Tumor Microsurgery",
+      "Skull-Base & Craniovertebral Junction Surgery"
+    ],
+    awardsAndAchievements: [
+      "Over 10,000+ brain and spine surgeries performed",
+      "Fellowship trained internationally in spine surgery"
+    ],
+    memberships: [
+      "Neurological Society of India (NSI)",
+      "Association of Spine Surgeons of India (ASSI)"
+    ],
+    featured: false
+  },
+  {
+    id: "dr-zs-meharwal",
+    slug: "dr-zs-meharwal",
+    name: "Dr. Z. S. Meharwal",
+    specialty: "Cardiology and Heart Surgery",
+    designation: "Executive Director & Head, Adult Cardiac Surgery",
+    hospitalName: "Fortis Escorts Heart Institute",
+    hospitalSlug: "fortis-escorts-heart-institute",
+    city: "New Delhi",
+    qualifications: "MBBS, MS, M.Ch (Cardiothoracic Surgery), Fellowship (UK)",
+    experienceYears: "35+ Years",
+    image: "/images/doctors/dr-zs-meharwal.webp",
+    bio: "Dr. Z. S. Meharwal is one of India's most distinguished cardiac surgeons, having performed over 30,000 open-heart surgeries including beating-heart CABG, valve replacements, and heart transplants.",
+    expertise: [
+      "Beating-Heart Coronary Bypass Surgery (CABG)",
+      "Complex Valve Repair & Replacement",
+      "Heart Transplantation & LVAD Implantation",
+      "Aortic Aneurysm & Carotid Endarterectomy"
+    ],
+    awardsAndAchievements: [
+      "Over 30,000+ cardiac surgeries performed",
+      "Pioneer in heart transplant and LVAD programs in North India"
+    ],
+    memberships: [
+      "Indian Association of Cardiovascular-Thoracic Surgeons (IACTS)",
+      "Society of Thoracic Surgeons (STS, USA)"
+    ],
+    featured: true
   }
 ];
 

@@ -546,6 +546,359 @@ export const hospitalsData: HospitalItem[] = [
     ],
     distanceFromAirport: "Approx. 40 km from Indira Gandhi International Airport (DEL)",
     featured: false
+  },
+  {
+    id: "apollo-gurugram",
+    slug: "apollo-hospital-gurugram",
+    name: "Apollo Hospital, Gurugram",
+    city: "Gurugram",
+    locationDetail: "Sector 82 / Gurugram, Delhi NCR",
+    hospitalType: "Quaternary Care Multi-Speciality",
+    bedCapacity: "250+ Beds (Critical Care ICUs)",
+    accreditation: ["NABH Certified", "NABL Accredited"],
+    image: "/images/hospitals/apollo-hospital-gurugram.webp",
+    shortDesc: "A modern Apollo Hospitals center in Gurugram offering multi-specialty tertiary and quaternary care with dedicated international patient coordination.",
+    fullOverview: "Apollo Hospital, Gurugram brings the trusted clinical protocols of the Apollo Hospitals Group to the fast-growing Gurugram corridor in Delhi NCR. Equipped with modular operation theatres, advanced diagnostic imaging, and critical care units, the hospital serves both domestic and international patients seeking cardiac, orthopedic, oncology, neurology, and minimally invasive surgical care.",
+    overviewParagraphs: [
+      "Supported by Apollo's multidisciplinary clinical standards, Apollo Hospital Gurugram delivers integrated inpatient and outpatient care across cardiology, orthopedics, neurosciences, gastroenterology, urology, and women's health.",
+      "Accessible from Indira Gandhi International Airport (DEL) via NH-48, international visitors receive dedicated coordination for Medical Visa Invitation Letters (VIL), airport transfers, language interpretation, and transparent cost estimates via Nadwa Healthcare."
+    ],
+    faqs: [
+      {
+        question: "How far is Apollo Hospital Gurugram from Delhi Airport (DEL)?",
+        answer: "Apollo Hospital Gurugram is accessible from Indira Gandhi International Airport (DEL) via NH-48 in approximately 35–45 minutes depending on traffic."
+      },
+      {
+        question: "Can international patients request a Medical Visa Invitation Letter for Apollo Gurugram?",
+        answer: "Yes. Share your passport copy and medical reports through Nadwa Healthcare to receive a free doctor evaluation and official hospital Visa Invitation Letter (VIL) within 24–48 hours."
+      }
+    ],
+    specialties: [
+      "Cardiology and Interventional Heart Care",
+      "Orthopedics and Joint Replacement",
+      "Neurology and Spine Care",
+      "Gastroenterology and Minimal Access Surgery",
+      "Kidney Care and Urology"
+    ],
+    internationalFacilities: [
+      "Dedicated International Patient Helpdesk",
+      "Visa Invitation Letter (VIL) & FRRO Coordination",
+      "Arabic, Russian & French Language Support",
+      "Airport Pickup & Nearby Lodging Assistance"
+    ],
+    keyHighlights: [
+      "Backed by the Apollo Hospitals clinical network",
+      "Modern modular operating theatres and critical care units",
+      "Transparent package estimates for overseas patients"
+    ],
+    distanceFromAirport: "Approx. 28 km from Indira Gandhi International Airport (DEL)",
+    featured: false
+  },
+  {
+    id: "blk-max-delhi",
+    slug: "blk-max-super-speciality-hospital",
+    name: "BLK-Max Super Speciality Hospital",
+    city: "New Delhi",
+    locationDetail: "Pusa Road, Rajendra Place, New Delhi 110005",
+    hospitalType: "Quaternary Care Multi-Speciality",
+    bedCapacity: "650+ Beds (125+ Critical Care Beds)",
+    accreditation: ["JCI Accredited", "NABH Certified", "NABL Accredited"],
+    image: "/images/hospitals/blk-max-super-speciality-hospital.webp",
+    shortDesc: "One of Delhi's largest JCI and NABH accredited quaternary care hospitals, internationally renowned for Bone Marrow Transplants, Oncology, Liver & Kidney Transplants, and Cardiac Sciences.",
+    fullOverview: "BLK-Max Super Speciality Hospital on Pusa Road, Central New Delhi, is a flagship 650-bed quaternary care institution operated by Max Healthcare. Spread across 5 acres with 17 modular operation theatres and one of India's largest dedicated Bone Marrow Transplant (BMT) units, BLK-Max attracts thousands of international patients annually from the Middle East, CIS, and Africa.",
+    overviewParagraphs: [
+      "Accredited by JCI, NABH, and NABL, BLK-Max houses high-volume Centers of Excellence in Cancer Care, Bone Marrow & Stem Cell Transplantation, Liver & Kidney Transplants, Cardiac Sciences, Neurosciences, and Robotic Joint Replacement.",
+      "Located approximately 16 km (30–35 minutes) from Indira Gandhi International Airport (DEL), the hospital provides a full-service International Patient Lounge, native Arabic/Russian/French interpreters, halal meal options, and rapid Visa Invitation Letter processing."
+    ],
+    faqs: [
+      {
+        question: "What is BLK-Max Super Speciality Hospital best known for?",
+        answer: "BLK-Max is widely known for Bone Marrow Transplants (BMT), Comprehensive Oncology, Living Donor Liver & Kidney Transplants, Cardiac Bypass & Valve Surgery, and Robotic Orthopedics."
+      },
+      {
+        question: "How far is BLK-Max Hospital from Indira Gandhi International Airport (DEL)?",
+        answer: "BLK-Max on Pusa Road, New Delhi is approximately 16 km (30 to 35 minutes) from Delhi International Airport (DEL)."
+      }
+    ],
+    specialties: [
+      "Bone Marrow Transplant (BMT) and Hematology",
+      "Oncology and Cancer Centre (CyberKnife & Radiation)",
+      "Liver and Kidney Transplantation",
+      "Cardiology and Cardiothoracic Surgery",
+      "Orthopedics and Robotic Joint Replacement",
+      "Neurosurgery and Spine Surgery"
+    ],
+    internationalFacilities: [
+      "Dedicated International Patient Lounge & Case Managers",
+      "Multilingual Interpreters (Arabic, Russian, French, Uzbek)",
+      "24–48 Hour Free Visa Invitation Letter (VIL) Support",
+      "Halal & Regional Dietary Customization"
+    ],
+    keyHighlights: [
+      "JCI & NABH accredited 650-bed Central Delhi flagship hospital",
+      "One of India's largest HEPA-filtered Bone Marrow Transplant units",
+      "17 state-of-the-art modular operating theatres"
+    ],
+    distanceFromAirport: "Approx. 16 km from Indira Gandhi International Airport (DEL)",
+    featured: true
+  },
+  {
+    id: "fortis-shalimar-bagh",
+    slug: "fortis-hospital-shalimar-bagh",
+    name: "Fortis Hospital, Shalimar Bagh",
+    city: "New Delhi",
+    locationDetail: "A-Block, Shalimar Bagh, New Delhi 110088",
+    hospitalType: "Multi-Speciality Research Hospital",
+    bedCapacity: "260+ Beds",
+    accreditation: ["NABH Certified", "NABL Accredited"],
+    image: "/images/hospitals/fortis-hospital-shalimar-bagh.webp",
+    shortDesc: "A leading NABH-accredited multi-specialty hospital in North Delhi known for oncology, cardiac sciences, kidney transplants, and neurosciences.",
+    fullOverview: "Fortis Hospital, Shalimar Bagh is a well-established multi-specialty tertiary care hospital serving North Delhi and international patients seeking high-quality cancer treatment, cardiac surgery, renal transplantation, and minimally invasive orthopedic procedures under Fortis Healthcare protocols.",
+    overviewParagraphs: [
+      "Accredited by NABH and NABL, the hospital features dedicated ICUs, advanced radiation oncology infrastructure, dialysis units, and laparoscopic surgical suites staffed by experienced specialists.",
+      "Located around 25 km from Indira Gandhi International Airport (DEL), international patients receive complete travel coordination including Visa Invitation Letters, interpreter assistance, and transparent treatment packages via Nadwa Healthcare."
+    ],
+    faqs: [
+      {
+        question: "Which specialties are strongest at Fortis Hospital Shalimar Bagh?",
+        answer: "Fortis Shalimar Bagh is well regarded for Medical & Surgical Oncology, Cardiac Sciences, Urology & Kidney Transplants, Neurosciences, and Orthopedics."
+      }
+    ],
+    specialties: [
+      "Oncology and Radiation Therapy",
+      "Cardiology and Interventional Procedures",
+      "Kidney Transplant and Urology",
+      "Orthopedics and Spine Care",
+      "Neurology and Neurosurgery"
+    ],
+    internationalFacilities: [
+      "Dedicated International Patient Coordinator",
+      "Visa Invitation Letter (VIL) & FRRO Guidance",
+      "Interpreter Services (Arabic, Russian, French)",
+      "Airport Transfer & Accommodation Assistance"
+    ],
+    keyHighlights: [
+      "Part of the nationally recognized Fortis Healthcare network",
+      "Strong oncology and renal transplant programs",
+      "NABH accredited safety and infection-control standards"
+    ],
+    distanceFromAirport: "Approx. 25 km from Indira Gandhi International Airport (DEL)",
+    featured: false
+  },
+  {
+    id: "fortis-escorts-faridabad",
+    slug: "fortis-escorts-hospital-faridabad",
+    name: "Fortis Escorts Hospital, Faridabad",
+    city: "Faridabad",
+    locationDetail: "Neelam Bata Road, NIT, Faridabad, Delhi NCR 121001",
+    hospitalType: "Multi-Speciality Research Hospital",
+    bedCapacity: "210+ Beds",
+    accreditation: ["NABH Certified", "NABL Accredited"],
+    image: "/images/hospitals/fortis-escorts-hospital-faridabad.webp",
+    shortDesc: "A premier NABH-accredited multi-specialty hospital in Faridabad offering advanced cardiac care, orthopedics, oncology, and kidney transplantation.",
+    fullOverview: "Fortis Escorts Hospital, Faridabad is one of the oldest and most respected multi-specialty tertiary care hospitals in the Faridabad region of Delhi NCR. Offering affordable yet internationally benchmarked medical care, the hospital is a trusted destination for cardiac interventions, joint replacements, cancer treatment, and renal care.",
+    overviewParagraphs: [
+      "Backed by Fortis Escorts clinical heritage and NABH/NABL accreditation, the facility provides 24/7 emergency cardiac care, catheterization labs, modern ICUs, and multidisciplinary tumor boards.",
+      "Accessible from Indira Gandhi International Airport (DEL) via the Delhi–Faridabad corridor, overseas patients receive streamlined Visa Invitation Letters and dedicated case coordination through Nadwa Healthcare."
+    ],
+    faqs: [
+      {
+        question: "Is Fortis Escorts Faridabad suitable for cardiac and orthopedic surgery?",
+        answer: "Yes. It is widely known in Faridabad and Delhi NCR for cardiology, interventional procedures, joint replacement, oncology, and renal sciences."
+      }
+    ],
+    specialties: [
+      "Cardiology and Cardiothoracic Care",
+      "Orthopedics and Joint Replacement",
+      "Medical and Surgical Oncology",
+      "Nephrology and Urology",
+      "Gastroenterology and General Surgery"
+    ],
+    internationalFacilities: [
+      "International Patient Support Desk",
+      "Medical Visa Invitation Letter (VIL) Assistance",
+      "Language Interpretation Support",
+      "Affordable Nearby Guest House & Hotel Options"
+    ],
+    keyHighlights: [
+      "Long-standing Fortis Escorts clinical legacy in Faridabad",
+      "Cost-effective tertiary care packages for international patients",
+      "Comprehensive cardiac catheterization and ICU infrastructure"
+    ],
+    distanceFromAirport: "Approx. 35 km from Indira Gandhi International Airport (DEL)",
+    featured: false
+  },
+  {
+    id: "marengo-asia-gurugram",
+    slug: "marengo-asia-hospital-gurugram",
+    name: "Marengo Asia Hospitals, Gurugram",
+    city: "Gurugram",
+    locationDetail: "Golf Course Extension Road, Sector 56, Gurugram, Delhi NCR 122011",
+    hospitalType: "Quaternary Care Multi-Speciality",
+    bedCapacity: "250+ Beds",
+    accreditation: ["NABH Certified", "NABL Accredited"],
+    image: "/images/hospitals/marengo-asia-hospital-gurugram.webp",
+    shortDesc: "A modern quaternary care hospital in Sector 56, Gurugram delivering advanced cardiac, orthopedic, oncology, neuro, and organ transplant care.",
+    fullOverview: "Marengo Asia Hospitals, Gurugram (formerly W Pratiksha Hospital) is a contemporary quaternary care institution located on Golf Course Extension Road in Sector 56, Gurugram. It combines modern smart-hospital architecture with high-precision surgical care across cardiology, orthopedics, oncology, neurosciences, gastroenterology, and transplants.",
+    overviewParagraphs: [
+      "Accredited by NABH and NABL, Marengo Asia Gurugram emphasizes patient-first clinical pathways, minimally invasive surgeries, laminar airflow modular operating suites, and multidisciplinary care boards.",
+      "Located approx. 21 km (25–30 minutes) from Indira Gandhi International Airport (DEL), the hospital provides a dedicated International Patient Desk with multilingual coordinators, airport pickups, and rapid Visa Invitation Letter issuance."
+    ],
+    faqs: [
+      {
+        question: "How far is Marengo Asia Hospitals Gurugram from Delhi Airport (DEL)?",
+        answer: "Marengo Asia Hospitals in Sector 56, Gurugram is approximately 21 km (25–30 minutes) from Indira Gandhi International Airport (DEL)."
+      }
+    ],
+    specialties: [
+      "Cardiology and Cardiac Surgery",
+      "Orthopedics and Robotic Joint Replacement",
+      "Oncology and Cancer Surgery",
+      "Neurology and Spine Surgery",
+      "Gastroenterology and Liver Care"
+    ],
+    internationalFacilities: [
+      "Dedicated International Patient Desk",
+      "Arabic, Russian, French & Uzbek Coordinators",
+      "Free Medical Visa Invitation Letter (VIL) Support",
+      "Airport Pickup & Nearby Serviced Apartments"
+    ],
+    keyHighlights: [
+      "Prime Golf Course Extension Road location in Gurugram",
+      "Modern smart-hospital infrastructure & modular OTs",
+      "Strong focus on minimally invasive & robotic-assisted care"
+    ],
+    distanceFromAirport: "Approx. 21 km from Indira Gandhi International Airport (DEL)",
+    featured: false
+  },
+  {
+    id: "max-noida",
+    slug: "max-super-speciality-hospital-noida",
+    name: "Max Super Speciality Hospital, Noida",
+    city: "Noida",
+    locationDetail: "Sector 128, Noida, Delhi NCR 201304",
+    hospitalType: "Quaternary Care Multi-Speciality",
+    bedCapacity: "500+ Beds",
+    accreditation: ["NABH Certified", "NABL Accredited"],
+    image: "/images/hospitals/max-super-speciality-hospital-noida.webp",
+    shortDesc: "A leading multi-specialty quaternary care hospital in Noida delivering advanced oncology, cardiac sciences, liver & kidney transplants, and neurosciences.",
+    fullOverview: "Max Super Speciality Hospital, Noida brings Max Healthcare's flagship quaternary clinical standards to Noida and East Delhi NCR. Equipped with advanced diagnostic imaging, robotic surgical systems, modular operating rooms, and specialized ICUs, the hospital serves international patients seeking high-precision cancer, cardiac, neuro, and organ transplant care.",
+    overviewParagraphs: [
+      "Accredited by NABH and NABL, the hospital features integrated Centers of Excellence across Oncology, Cardiac Sciences, Neurosciences, Renal Sciences, Gastroenterology, and Orthopedics.",
+      "Accessible from Indira Gandhi International Airport (DEL) via the DND Flyway and Noida-Greater Noida Expressway, international visitors benefit from dedicated concierge care, Visa Invitation Letters, and multilingual interpreters."
+    ],
+    faqs: [
+      {
+        question: "What treatments are offered at Max Super Speciality Hospital Noida?",
+        answer: "Key specialties include Oncology & Radiation, Cardiac Surgery & Interventional Cardiology, Liver & Kidney Transplants, Neurosurgery & Spine Surgery, and Robotic Joint Replacement."
+      }
+    ],
+    specialties: [
+      "Oncology and Cancer Care",
+      "Cardiology and Cardiothoracic Surgery",
+      "Liver and Kidney Transplants",
+      "Neurosurgery and Spine Surgery",
+      "Orthopedics and Joint Replacement"
+    ],
+    internationalFacilities: [
+      "International Patient Concierge Desk",
+      "Multilingual Interpreters (Arabic, Russian, French)",
+      "Medical Visa Invitation Letter (VIL) Coordination",
+      "Airport Transfers & Hotel Support in Noida"
+    ],
+    keyHighlights: [
+      "Operated by Max Healthcare, one of India's top hospital networks",
+      "Advanced robotic surgery and diagnostic imaging suites",
+      "Seamless connectivity via Noida Expressway"
+    ],
+    distanceFromAirport: "Approx. 32 km from Indira Gandhi International Airport (DEL)",
+    featured: false
+  },
+  {
+    id: "silverstreak-gurugram",
+    slug: "silverstreak-multispeciality-hospital",
+    name: "Silverstreak Multispeciality Hospital",
+    city: "Gurugram",
+    locationDetail: "Sector 87, New Gurugram, Delhi NCR 122505",
+    hospitalType: "Multi-Speciality Research Hospital",
+    bedCapacity: "200+ Beds",
+    accreditation: ["NABH Certified", "NABL Accredited"],
+    image: "/images/hospitals/silverstreak-multispeciality-hospital.webp",
+    shortDesc: "A modern NABH-accredited multispeciality hospital in New Gurugram offering advanced orthopedic, cardiac, gastro, urology, and critical care services.",
+    fullOverview: "Silverstreak Multispeciality Hospital in Sector 87, New Gurugram is a modern tertiary care hospital designed for accessible, transparent, and patient-focused medical treatment. With advanced diagnostic labs, modular operation theatres, and experienced surgical teams, the hospital serves both local and international patients looking for high-value care in Gurugram.",
+    overviewParagraphs: [
+      "The hospital offers specialized inpatient and surgical care across Orthopedics & Joint Replacement, Cardiology, Gastroenterology, Urology, General & Laparoscopic Surgery, and Critical Care.",
+      "Overseas patients receive dedicated coordination for treatment estimates, Medical Visa Invitation Letters, and airport pickup through Nadwa Healthcare."
+    ],
+    faqs: [
+      {
+        question: "Where is Silverstreak Multispeciality Hospital located?",
+        answer: "Silverstreak Multispeciality Hospital is located in Sector 87, New Gurugram (Delhi NCR), connected via NH-48 and Dwarka Expressway."
+      }
+    ],
+    specialties: [
+      "Orthopedics and Joint Replacement",
+      "Cardiology and Internal Medicine",
+      "General and Laparoscopic Surgery",
+      "Urology and Kidney Care",
+      "Gastroenterology and Hepatology"
+    ],
+    internationalFacilities: [
+      "Dedicated International Patient Assistance",
+      "Visa Invitation Letter (VIL) Coordination",
+      "Transparent Institutional Cost Estimates",
+      "Airport Transfer & Accommodation Guidance"
+    ],
+    keyHighlights: [
+      "Modern hospital campus in Sector 87, New Gurugram",
+      "Cost-effective multi-specialty surgical packages",
+      "NABH certified quality and patient safety protocols"
+    ],
+    distanceFromAirport: "Approx. 29 km from Indira Gandhi International Airport (DEL)",
+    featured: false
+  },
+  {
+    id: "yatharth-noida",
+    slug: "yatharth-super-speciality-hospital-noida",
+    name: "Yatharth Super Speciality Hospital, Noida",
+    city: "Noida",
+    locationDetail: "Sector 110, Noida, Delhi NCR 201304",
+    hospitalType: "Multi-Speciality Research Hospital",
+    bedCapacity: "400+ Beds",
+    accreditation: ["NABH Certified", "NABL Accredited"],
+    image: "/images/hospitals/yatharth-super-speciality-hospital-noida.webp",
+    shortDesc: "A leading 400-bed NABH-accredited super speciality hospital in Sector 110, Noida known for cardiac care, neurosciences, orthopedics, and affordable international packages.",
+    fullOverview: "Yatharth Super Speciality Hospital in Sector 110, Noida is one of the prominent multi-specialty tertiary hospitals in Noida. With 400+ beds, modern ICUs, advanced cath labs, and experienced medical teams, Yatharth attracts international patients from CIS nations, Africa, and the Middle East seeking reliable, cost-effective medical and surgical care.",
+    overviewParagraphs: [
+      "Accredited by NABH and NABL, Yatharth Noida delivers comprehensive clinical care in Cardiology, Neurosurgery & Spine Surgery, Orthopedics, Oncology, Urology, Kidney Transplant, and Gastroenterology.",
+      "Overseas patients benefit from a responsive International Patient Desk offering Visa Invitation Letters, interpreter coordination, airport pickups, and affordable recovery lodging nearby."
+    ],
+    faqs: [
+      {
+        question: "Why do international patients choose Yatharth Super Speciality Hospital Noida?",
+        answer: "Yatharth offers NABH-accredited tertiary care, experienced specialists, modern ICUs, and highly competitive surgical package pricing compared to West and Gulf countries."
+      }
+    ],
+    specialties: [
+      "Cardiology and Cardiothoracic Surgery",
+      "Neurosurgery and Spine Surgery",
+      "Orthopedics and Joint Replacement",
+      "Urology and Kidney Care",
+      "Oncology and Minimal Access Surgery"
+    ],
+    internationalFacilities: [
+      "Dedicated International Patient Desk",
+      "Arabic, Russian & Uzbek Language Support",
+      "Free Medical Visa Invitation Letter (VIL) Support",
+      "Airport Pickup & Recovery Lodging Support"
+    ],
+    keyHighlights: [
+      "400+ bed multi-specialty hospital in Sector 110, Noida",
+      "Highly competitive packages for international patients",
+      "Comprehensive critical care and surgical infrastructure"
+    ],
+    distanceFromAirport: "Approx. 34 km from Indira Gandhi International Airport (DEL)",
+    featured: false
   }
 ];
 
